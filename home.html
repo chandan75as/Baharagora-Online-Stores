@@ -1,1323 +1,144 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0B111E" />
-  <title>Vendor Dashboard - Baharagora Online Stores</title>
-  <style>
-    :root {
-      --obs: #0B111E;
-      --obs2: #131C2E;
-      --emd: #064E3B;
-      --em: #047857;
-      --eml: #10B981;
-      --emt: #ECFDF5;
-      --gold: #D97706;
-      --goldl: #FEF3C7;
-      --dng: #DC2626;
-      --dngt: #FEF2F2;
-      --bg: #F8FAFC;
-      --w: #FFFFFF;
-      --txt: #0F172A;
-      --mut: #64748B;
-      --bd: #E2E8F0;
-      --sh: 0 2px 10px rgba(11, 17, 30, 0.06);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
-      background: var(--bg);
-      color: var(--txt);
-      line-height: 1.45;
-      padding-bottom: 84px;
-    }
-
-    /* Sticky Top Header */
-    .hd {
-      position: sticky;
-      top: 0;
-      z-index: 120;
-      background: linear-gradient(180deg, var(--obs), var(--obs2));
-      color: var(--w);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      box-shadow: 0 6px 20px rgba(11, 17, 30, 0.22);
-    }
-
-    .hdi {
-      max-width: 1000px;
-      margin: 0 auto;
-      padding: 12px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .bl {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      min-width: 0;
-    }
-
-    .logo {
-      height: 38px;
-      width: 38px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(16, 185, 129, 0.45);
-      padding: 4px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .logo img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
-    }
-
-    .bt {
-      font-size: 15px;
-      font-weight: 800;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .bs {
-      font-size: 11px;
-      color: #6EE7B7;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .hd-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    .lang-btn {
-      background: rgba(16, 185, 129, 0.18);
-      border: 1px solid rgba(16, 185, 129, 0.45);
-      color: #A7F3D0;
-      font-size: 11.5px;
-      font-weight: 800;
-      padding: 7px 10px;
-      border-radius: 9px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .out-btn {
-      background: rgba(220, 38, 38, 0.16);
-      border: 1px solid rgba(248, 113, 113, 0.4);
-      color: #FCA5A5;
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 7px 10px;
-      border-radius: 9px;
-      cursor: pointer;
-    }
-
-    .ct {
-      max-width: 1000px;
-      margin: 0 auto;
-      padding: 14px 12px 24px;
-    }
-
-    @media (min-width: 768px) {
-      .ct {
-        padding: 22px 20px 32px;
-      }
-    }
-
-    /* Store Status Banner */
-    .store-hero {
-      background: linear-gradient(135deg, var(--obs) 0%, var(--emd) 100%);
-      color: var(--w);
-      border-radius: 20px;
-      padding: 18px;
-      margin-bottom: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      box-shadow: 0 10px 26px rgba(11, 17, 30, 0.16);
-    }
-
-    .live-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(16, 185, 129, 0.2);
-      border: 1px solid rgba(16, 185, 129, 0.45);
-      color: #A7F3D0;
-      margin-bottom: 6px;
-    }
-
-    .live-pill.pending {
-      background: rgba(245, 158, 11, 0.2);
-      border-color: rgba(245, 158, 11, 0.45);
-      color: #FDE68A;
-    }
-
-    .stats-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
-    .stat-card {
-      background: var(--w);
-      border: 1px solid var(--bd);
-      border-radius: 14px;
-      padding: 12px 8px;
-      text-align: center;
-      box-shadow: var(--sh);
-    }
-
-    .stat-num {
-      font-size: 17px;
-      font-weight: 800;
-      color: var(--obs);
-    }
-
-    .stat-lbl {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--mut);
-      margin-top: 2px;
-    }
-
-    /* Tab Panels */
-    .tab-view {
-      display: none;
-    }
-
-    .tab-view.active {
-      display: block;
-    }
-
-    .box {
-      background: var(--w);
-      border: 1px solid var(--bd);
-      border-radius: 18px;
-      padding: 16px;
-      margin-bottom: 16px;
-      box-shadow: var(--sh);
-    }
-
-    .sec-hd {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-    }
-
-    .sec-tt {
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--txt);
-    }
-
-    .badge-cnt {
-      font-size: 11.5px;
-      font-weight: 800;
-      color: var(--em);
-      background: var(--emt);
-      padding: 3px 10px;
-      border-radius: 999px;
-    }
-
-    .fg {
-      margin-bottom: 11px;
-    }
-
-    .fl {
-      display: block;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--mut);
-      margin-bottom: 4px;
-    }
-
-    .finp, .fsel {
-      width: 100%;
-      padding: 11px 12px;
-      border-radius: 11px;
-      border: 1px solid var(--bd);
-      font-size: 13.5px;
-      background: var(--bg);
-      color: var(--txt);
-      outline: none;
-    }
-
-    .finp:focus, .fsel:focus {
-      border-color: var(--em);
-      background: var(--w);
-    }
-
-    .row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    /* Image URL Preview Row */
-    .img-url-wrap {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .img-preview {
-      width: 44px;
-      height: 44px;
-      border-radius: 10px;
-      border: 1px solid var(--bd);
-      background: var(--bg);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      flex-shrink: 0;
-    }
-
-    .img-preview img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: none;
-    }
-
-    /* Bulk Tier Offer Box */
-    .tier-box {
-      background: var(--emt);
-      border: 1px dashed rgba(4, 120, 87, 0.35);
-      border-radius: 13px;
-      padding: 11px 12px;
-      margin-bottom: 11px;
-    }
-
-    .tier-head {
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--emd);
-      margin-bottom: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .check-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--txt);
-      margin: 4px 0 13px;
-      cursor: pointer;
-    }
-
-    .check-row input {
-      width: 17px;
-      height: 17px;
-      accent-color: var(--em);
-    }
-
-    .pbtn {
-      width: 100%;
-      background: var(--em);
-      color: var(--w);
-      border: none;
-      padding: 13px;
-      border-radius: 12px;
-      font-size: 14px;
-      font-weight: 800;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-
-    .pbtn:active {
-      background: var(--emd);
-    }
-
-    /* Product List Cards */
-    .prod-list {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-    }
-
-    @media (min-width: 640px) {
-      .prod-list {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-
-    .prod-item {
-      background: var(--bg);
-      border: 1px solid var(--bd);
-      border-radius: 14px;
-      padding: 11px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .prod-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    .prod-thumb {
-      width: 52px;
-      height: 52px;
-      border-radius: 11px;
-      background: var(--w);
-      border: 1px solid var(--bd);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      flex-shrink: 0;
-    }
-
-    .prod-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .p-name {
-      font-size: 13.5px;
-      font-weight: 800;
-      color: var(--txt);
-      line-height: 1.3;
-    }
-
-    .p-meta {
-      font-size: 12px;
-      color: var(--mut);
-      margin-top: 2px;
-    }
-
-    .bazaar-tag {
-      display: inline-block;
-      font-size: 10px;
-      font-weight: 800;
-      color: var(--gold);
-      background: var(--goldl);
-      padding: 1px 6px;
-      border-radius: 5px;
-      margin-top: 3px;
-    }
-
-    .bulk-tag {
-      display: inline-block;
-      font-size: 10.5px;
-      font-weight: 800;
-      color: var(--emd);
-      background: var(--emt);
-      border: 1px solid rgba(4, 120, 87, 0.25);
-      padding: 2px 7px;
-      border-radius: 5px;
-      margin-top: 3px;
-    }
-
-    .del-btn {
-      background: var(--dngt);
-      color: var(--dng);
-      border: 1px solid rgba(220, 38, 38, 0.25);
-      font-size: 11.5px;
-      font-weight: 800;
-      padding: 7px 10px;
-      border-radius: 9px;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    /* Orders List */
-    .ord-card {
-      background: var(--w);
-      border: 1px solid var(--bd);
-      border-radius: 16px;
-      padding: 15px;
-      margin-bottom: 12px;
-      box-shadow: var(--sh);
-    }
-
-    .ord-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-
-    .ord-id {
-      font-size: 14px;
-      font-weight: 800;
-    }
-
-    .ord-st {
-      font-size: 11px;
-      font-weight: 800;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: var(--emt);
-      color: var(--emd);
-    }
-
-    .ord-info {
-      font-size: 12.5px;
-      color: var(--mut);
-      margin-bottom: 6px;
-    }
-
-    .ord-items {
-      background: var(--bg);
-      border-radius: 10px;
-      padding: 9px 11px;
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 10px;
-    }
-
-    .ord-actions {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .st-select {
-      padding: 8px 10px;
-      border-radius: 9px;
-      border: 1px solid var(--bd);
-      font-size: 12.5px;
-      font-weight: 700;
-      background: var(--w);
-    }
-
-    .empty-box {
-      text-align: center;
-      padding: 34px 16px;
-      color: var(--mut);
-      font-size: 13px;
-      background: var(--w);
-      border: 1px dashed #CBD5E1;
-      border-radius: 16px;
-    }
-
-    /* Bottom Navigation */
-    .bnav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      z-index: 160;
-      background: var(--w);
-      border-top: 1px solid var(--bd);
-      box-shadow: 0 -4px 20px rgba(11, 17, 30, 0.08);
-      padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
-    }
-
-    .bni {
-      max-width: 640px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-    }
-
-    .nbtn {
-      background: transparent;
-      border: none;
-      border-radius: 12px;
-      padding: 7px 4px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      color: var(--mut);
-      font-size: 11.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .nbtn.active {
-      color: var(--emd);
-      background: var(--emt);
-    }
-
-    .nbtn.active svg {
-      stroke: var(--em);
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 78px;
-      left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      background: var(--obs);
-      color: var(--w);
-      padding: 9px 18px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 700;
-      opacity: 0;
-      pointer-events: none;
-      transition: 0.25s;
-      z-index: 300;
-      white-space: nowrap;
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-  </style>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/><meta name="theme-color" content="#0B111E"/>
+<title>Products - Baharagora Online Stores</title>
+<style>
+:root{--obs:#0B111E;--obs2:#131C2E;--emd:#064E3B;--em:#047857;--eml:#10B981;--emt:#ECFDF5;--gold:#D97706;--goldl:#FEF3C7;--dng:#DC2626;--dngt:#FEF2F2;--bg:#F8FAFC;--w:#FFFFFF;--txt:#0F172A;--mut:#64748B;--bd:#E2E8F0;--sh:0 2px 10px rgba(11,17,30,.06)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;background:var(--bg);color:var(--txt);line-height:1.45;padding-bottom:84px}
+a{text-decoration:none;color:inherit}
+.hd{position:sticky;top:0;z-index:120;background:linear-gradient(180deg,var(--obs),var(--obs2));color:var(--w);box-shadow:0 6px 20px rgba(11,17,30,.22)}
+.hdi{max-width:1000px;margin:0 auto;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.bl{display:flex;align-items:center;gap:9px;min-width:0}
+.logo{height:38px;width:38px;border-radius:10px;background:rgba(255,255,255,.08);border:1px solid rgba(16,185,129,.45);padding:4px;flex-shrink:0}
+.logo img{width:100%;height:100%;object-fit:contain;display:block}
+.bt{font-size:15px;font-weight:800}.bs{font-size:11px;color:#6EE7B7}
+.hd-act{display:flex;gap:6px;flex-shrink:0}
+.lbtn{background:rgba(16,185,129,.18);border:1px solid rgba(16,185,129,.45);color:#A7F3D0;font-size:11.5px;font-weight:800;padding:7px 10px;border-radius:9px;cursor:pointer}
+.obtn{background:rgba(220,38,38,.16);border:1px solid rgba(248,113,113,.4);color:#FCA5A5;font-size:11.5px;font-weight:700;padding:7px 10px;border-radius:9px;cursor:pointer}
+.ct{max-width:1000px;margin:0 auto;padding:14px 12px 24px}
+.shero{background:linear-gradient(135deg,var(--obs),var(--emd));color:var(--w);border-radius:20px;padding:18px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.shero-logo{width:54px;height:54px;border-radius:14px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0}
+.shero-logo svg{width:32px;height:32px}
+.lpill{display:inline-block;font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;background:rgba(16,185,129,.2);border:1px solid rgba(16,185,129,.45);color:#A7F3D0;margin-bottom:6px}
+.lpill.pending{background:rgba(245,158,11,.2);border-color:rgba(245,158,11,.45);color:#FDE68A}
+.srow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+.scard{background:var(--w);border:1px solid var(--bd);border-radius:14px;padding:12px 8px;text-align:center;box-shadow:var(--sh)}
+.snum{font-size:16px;font-weight:800}.slbl{font-size:11px;font-weight:700;color:var(--mut);margin-top:2px}
+.box{background:var(--w);border:1px solid var(--bd);border-radius:18px;padding:16px;margin-bottom:16px;box-shadow:var(--sh)}
+.shd{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.stt{font-size:16px;font-weight:800}.bcnt{font-size:11.5px;font-weight:800;color:var(--em);background:var(--emt);padding:3px 10px;border-radius:999px}
+.fg{margin-bottom:11px}.fl{display:block;font-size:12px;font-weight:700;color:var(--mut);margin-bottom:4px}
+.finp{width:100%;padding:11px 12px;border-radius:11px;border:1px solid var(--bd);font-size:13.5px;background:var(--bg);outline:none}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.iwrap{display:flex;align-items:center;gap:10px}
+.iprev{width:44px;height:44px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0}
+.iprev img{width:100%;height:100%;object-fit:cover;display:none}
+.tbox{background:var(--emt);border:1px dashed rgba(4,120,87,.35);border-radius:13px;padding:11px 12px;margin-bottom:11px}
+.chk{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;margin:4px 0 13px;cursor:pointer}
+.chk input{width:17px;height:17px;accent-color:var(--em)}
+.form-btns{display:flex;gap:8px}
+.pbtn{flex:1;background:var(--em);color:var(--w);border:none;padding:13px;border-radius:12px;font-size:14px;font-weight:800;cursor:pointer}
+.cbtn{display:none;align-items:center;justify-content:center;background:#E2E8F0;color:var(--txt);border:none;padding:13px 16px;border-radius:12px;font-size:13.5px;font-weight:800;cursor:pointer}
+.plist{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:640px){.plist{grid-template-columns:1fr 1fr}}
+.prod-item{background:var(--bg);border:1px solid var(--bd);border-radius:14px;padding:11px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.prod-left{display:flex;align-items:center;gap:10px;min-width:0}
+.prod-thumb{width:52px;height:52px;border-radius:11px;background:var(--w);border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0}
+.prod-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.p-name{font-size:13.5px;font-weight:800}.p-meta{font-size:12px;color:var(--mut);margin-top:2px}
+.bazaar-tag{display:inline-block;font-size:10px;font-weight:800;color:var(--gold);background:var(--goldl);padding:1px 6px;border-radius:5px;margin-top:3px}
+.bulk-tag{display:inline-block;font-size:10.5px;font-weight:800;color:var(--emd);background:var(--emt);padding:2px 7px;border-radius:5px;margin-top:3px}
+.prod-actions{display:flex;flex-direction:column;gap:5px;flex-shrink:0}
+.edit-btn{background:var(--emt);color:var(--emd);border:1px solid rgba(4,120,87,.3);font-size:11.5px;font-weight:800;padding:6px 10px;border-radius:8px;cursor:pointer}
+.del-btn{background:var(--dngt);color:var(--dng);border:1px solid rgba(220,38,38,.25);font-size:11.5px;font-weight:800;padding:6px 10px;border-radius:8px;cursor:pointer}
+.empty-box{text-align:center;padding:30px 16px;color:var(--mut);font-size:13px;background:var(--bg);border:1px dashed #CBD5E1;border-radius:14px}
+.bnav{position:fixed;bottom:0;left:0;right:0;z-index:160;background:var(--w);border-top:1px solid var(--bd);box-shadow:0 -4px 20px rgba(11,17,30,.08);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+.bni{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.nbtn{border-radius:12px;padding:7px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--mut);font-size:11.5px;font-weight:700}
+.nbtn.a{color:var(--emd);background:var(--emt)}.nbtn.a svg{stroke:var(--em)}
+.toast{position:fixed;bottom:78px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--obs);color:var(--w);padding:9px 18px;border-radius:999px;font-size:12.5px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:300;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
 </head>
-<body>
-
-  <header class="hd">
-    <div class="hdi">
-      <div class="bl">
-        <div class="logo">
-          <img src="https://iili.io/oIW0Ilj.png" alt="Baharagora Online Stores" />
-        </div>
-        <div style="min-width:0;">
-          <div class="bt">Baharagora Online Stores</div>
-          <div class="bs" id="vendorOwnerLabel">दुकानदार डैशबोर्ड</div>
-        </div>
-      </div>
-
-      <div class="hd-actions">
-        <button type="button" class="lang-btn" id="langToggleBtn" onclick="toggleLanguage()">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
-            <circle cx="12" cy="12" r="10"></circle>
-            <line x1="2" y1="12" x2="22" y2="12"></line>
-            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-          </svg>
-          <span id="langBtnText">English</span>
-        </button>
-        <button type="button" class="out-btn" id="logoutBtn" onclick="logoutVendor()">लॉगआउट</button>
-      </div>
+<body data-page="home">
+  <header class="hd"><div class="hdi">
+    <div class="bl">
+      <div class="logo"><img src="https://iili.io/oIW0Ilj.png" alt="Logo"/></div>
+      <div><div class="bt">Baharagora Online Stores</div><div class="bs" id="vendorOwnerLabel">Dashboard</div></div>
     </div>
-  </header>
+    <div class="hd-act">
+      <button type="button" class="lbtn" onclick="BOS.toggleLang()"><span id="langBtnText">English</span></button>
+      <button type="button" class="obtn" id="logoutBtn" onclick="BOS.logout()">लॉगआउट</button>
+    </div>
+  </div></header>
 
   <main class="ct">
-    <!-- Top Store Status Card -->
-    <div class="store-hero">
+    <div class="shero">
       <div>
-        <span class="live-pill pending" id="storeLiveBadge">दुकान रजिस्टर होना बाकी है</span>
-        <h1 style="font-size:19px; font-weight:800; margin-bottom:3px;" id="heroStoreName">आपकी दुकान का नाम</h1>
-        <p style="font-size:12px; color:#CBD5E1;" id="heroStoreMeta">नीचे अपनी दुकान की जानकारी भरकर लाइव करें</p>
+        <span class="lpill pending" id="storeLiveBadge">दुकान रजिस्टर होना बाकी है</span>
+        <h1 style="font-size:18px;font-weight:800;margin-bottom:3px" id="heroStoreName">आपकी दुकान का नाम</h1>
+        <p style="font-size:12px;color:#CBD5E1" id="heroStoreMeta">'मेरी दुकान' पेज पर जाकर जानकारी भरें</p>
       </div>
-      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#6EE7B7" stroke-width="1.9" style="flex-shrink:0;">
-        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-        <polyline points="9 22 9 12 15 12 15 22"></polyline>
-      </svg>
-    </div>
-
-    <!-- Summary Counters -->
-    <div class="stats-row">
-      <div class="stat-card">
-        <div class="stat-num" id="statProducts">0</div>
-        <div class="stat-lbl" data-i18n="statProds">कुल प्रोडक्ट</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-num" id="statOrders">0</div>
-        <div class="stat-lbl" data-i18n="statOrders">आए हुए ऑर्डर</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-num" id="statMinOrder">Rs. 0</div>
-        <div class="stat-lbl" data-i18n="statMin">मिनिमम ऑर्डर</div>
+      <div class="shero-logo" id="heroStoreLogo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#6EE7B7" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
       </div>
     </div>
 
-    <!-- TAB 1: PRODUCTS MANAGEMENT -->
-    <section id="tab-products" class="tab-view active">
-      <div class="box">
-        <div class="sec-hd">
-          <h2 class="sec-tt" data-i18n="addProdTitle">नया प्रोडक्ट जोड़ें</h2>
+    <div class="srow">
+      <div class="scard"><div class="snum" id="statProducts">0</div><div class="slbl" data-i18n="statProds">कुल प्रोडक्ट</div></div>
+      <div class="scard"><div class="snum" id="statOrders">0</div><div class="slbl" data-i18n="statOrders">आए हुए ऑर्डर</div></div>
+      <div class="scard"><div class="snum" id="statMinOrder">Rs. 0</div><div class="slbl" data-i18n="statMin">मिनिमम ऑर्डर</div></div>
+    </div>
+
+    <div class="box">
+      <div class="shd"><h2 class="stt" id="prodFormTitle" data-i18n="addProdTitle">नया प्रोडक्ट जोड़ें</h2></div>
+      <form onsubmit="BOS.saveProduct(event)">
+        <div class="fg"><label class="fl" data-i18n="lblProdName">प्रोडक्ट का नाम</label><input id="pName" class="finp" placeholder="e.g. Miniket Rice, Mustard Oil" required/></div>
+        <div class="fg">
+          <label class="fl" data-i18n="lblImgUrl">प्रोडक्ट फोटो लिंक (Image URL - Optional)</label>
+          <div class="iwrap">
+            <input id="pImgUrl" type="url" class="finp" placeholder="https://iili.io/example.png" oninput="BOS.previewImg(this.value)"/>
+            <div class="iprev"><svg id="imgPreviewSvg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><img id="imgPreviewTag" alt="Preview"/></div>
+          </div>
         </div>
-        <form onsubmit="addProduct(event)">
-          <div class="fg">
-            <label class="fl" for="pName" data-i18n="lblProdName">प्रोडक्ट का नाम</label>
-            <input id="pName" class="finp" placeholder="e.g. Miniket Rice, Mustard Oil, Cake" required />
-          </div>
-
-          <div class="fg">
-            <label class="fl" for="pImgUrl" data-i18n="lblImgUrl">प्रोडक्ट फोटो लिंक (Image URL - Optional)</label>
-            <div class="img-url-wrap">
-              <input id="pImgUrl" type="url" class="finp" placeholder="https://iili.io/example.png" oninput="previewProductImg(this.value)" />
-              <div class="img-preview" id="imgPreviewBox">
-                <svg id="imgPreviewSvg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2">
-                  <rect x="3" y="3" width="18" height="18" rx="2"></rect>
-                  <circle cx="8.5" cy="8.5" r="1.5"></circle>
-                  <polyline points="21 15 16 10 5 21"></polyline>
-                </svg>
-                <img id="imgPreviewTag" alt="Preview" />
-              </div>
-            </div>
-          </div>
-
-          <div class="row-2">
-            <div class="fg">
-              <label class="fl" for="pUnit" data-i18n="lblUnit">मात्रा / पैक (Unit)</label>
-              <input id="pUnit" class="finp" placeholder="e.g. 1 Piece, 1 kg, 500 g" required />
-            </div>
-            <div class="fg">
-              <label class="fl" for="pPrice" data-i18n="lblSinglePrice">1 पीस की कीमत (Rs.)</label>
-              <input id="pPrice" type="number" min="1" class="finp" placeholder="e.g. 50" required />
-            </div>
-          </div>
-
-          <!-- Bulk / Quantity Tier Offer (e.g., 5 pcs @ Rs. 45 each) -->
-          <div class="tier-box">
-            <div class="tier-head">
-              <span data-i18n="bulkTitle">ज्यादा पीस लेने पर छूट (Bulk Offer - Optional)</span>
-            </div>
-            <div class="row-2">
-              <div class="fg" style="margin-bottom:0;">
-                <label class="fl" for="pBulkQty" data-i18n="lblBulkQty">कम से कम पीस (Min Qty)</label>
-                <input id="pBulkQty" type="number" min="2" class="finp" style="background:#FFF;" placeholder="e.g. 5" />
-              </div>
-              <div class="fg" style="margin-bottom:0;">
-                <label class="fl" for="pBulkPrice" data-i18n="lblBulkPrice">प्रति पीस रेट (Rs. / Pc)</label>
-                <input id="pBulkPrice" type="number" min="1" class="finp" style="background:#FFF;" placeholder="e.g. 45" />
-              </div>
-            </div>
-          </div>
-
-          <label class="check-row">
-            <input type="checkbox" id="pBazaar" checked />
-            <span data-i18n="lblBazaar">Bazaar Rate बैज दिखाएं (सही बाज़ार दाम)</span>
-          </label>
-
-          <button type="submit" class="pbtn">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-              <line x1="12" y1="5" x2="12" y2="19"></line>
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-            </svg>
-            <span data-i18n="btnPublishProd">प्रोडक्ट लाइव करें</span>
-          </button>
-        </form>
-      </div>
-
-      <div class="box">
-        <div class="sec-hd">
-          <h2 class="sec-tt" data-i18n="myProdsTitle">आपकी दुकान के प्रोडक्ट्स</h2>
-          <span class="badge-cnt" id="prodCountBadge">0</span>
+        <div class="r2">
+          <div class="fg"><label class="fl" data-i18n="lblUnit">मात्रा / पैक (Unit)</label><input id="pUnit" class="finp" placeholder="e.g. 1 Piece, 1 kg" required/></div>
+          <div class="fg"><label class="fl" data-i18n="lblSinglePrice">1 पीस की कीमत (Rs.)</label><input id="pPrice" type="number" min="1" class="finp" placeholder="e.g. 50" required/></div>
         </div>
-        <div id="productsListWrap"></div>
-      </div>
-    </section>
-
-    <!-- TAB 2: INCOMING ORDERS -->
-    <section id="tab-orders" class="tab-view">
-      <div class="sec-hd">
-        <h2 class="sec-tt" data-i18n="custOrdersTitle">ग्राहकों के ऑर्डर</h2>
-        <span class="badge-cnt" id="orderCountBadge">0</span>
-      </div>
-      <div id="ordersListWrap"></div>
-    </section>
-
-    <!-- TAB 3: REGISTER / UPDATE STORE -->
-    <section id="tab-store" class="tab-view">
-      <div class="box">
-        <div class="sec-hd">
-          <h2 class="sec-tt" data-i18n="regStoreTitle">अपनी दुकान रजिस्टर / अपडेट करें</h2>
+        <div class="tbox">
+          <div style="font-size:12px;font-weight:800;color:var(--emd);margin-bottom:8px" data-i18n="bulkTitle">ज्यादा पीस लेने पर छूट (Bulk Offer - Optional)</div>
+          <div class="r2">
+            <div><label class="fl" data-i18n="lblBulkQty">कम से कम पीस (Min Qty)</label><input id="pBulkQty" type="number" min="2" class="finp" style="background:#FFF" placeholder="e.g. 5"/></div>
+            <div><label class="fl" data-i18n="lblBulkPrice">प्रति पीस रेट (Rs. / Pc)</label><input id="pBulkPrice" type="number" min="1" class="finp" style="background:#FFF" placeholder="e.g. 45"/></div>
+          </div>
         </div>
-        <form onsubmit="saveStoreProfile(event)">
-          <div class="fg">
-            <label class="fl" for="sName" data-i18n="lblStoreName">दुकान का नाम</label>
-            <input id="sName" class="finp" placeholder="e.g. Shaw General Store" required />
-          </div>
+        <label class="chk"><input type="checkbox" id="pBazaar" checked/><span data-i18n="lblBazaar">Bazaar Rate बैज दिखाएं</span></label>
+        <div class="form-btns">
+          <button type="submit" class="pbtn" id="prodSubmitBtn" data-i18n="btnPublish">प्रोडक्ट लाइव करें</button>
+          <button type="button" class="cbtn" id="cancelEditBtn" onclick="BOS.cancelEdit()">कैंसिल</button>
+        </div>
+      </form>
+    </div>
 
-          <div class="row-2">
-            <div class="fg">
-              <label class="fl" for="sCat" data-i18n="lblStoreCat">दुकान की कैटेगरी</label>
-              <select id="sCat" class="fsel" required>
-                <option value="Grocery">Grocery / Kirana</option>
-                <option value="Bakery">Bakery / Sweets</option>
-                <option value="Beverages">Water &amp; Drinks</option>
-                <option value="Pharmacy">Medical / Pharmacy</option>
-                <option value="Fresh">Fresh Fruits &amp; Veggies</option>
-                <option value="Electronics">Electronics</option>
-              </select>
-            </div>
-            <div class="fg">
-              <label class="fl" for="sPhone" data-i18n="lblStorePhone">दुकानदार मोबाइल नंबर</label>
-              <input id="sPhone" type="tel" pattern="[0-9]{10}" maxlength="10" class="finp" placeholder="10 digit mobile" required />
-            </div>
-          </div>
-
-          <div class="row-2">
-            <div class="fg">
-              <label class="fl" for="sArea" data-i18n="lblStoreArea">बहरागोड़ा में पता (Area)</label>
-              <input id="sArea" class="finp" placeholder="e.g. Patpur, Main Road" required />
-            </div>
-            <div class="fg">
-              <label class="fl" for="sTime" data-i18n="lblDelTime">डिलीवरी समय</label>
-              <input id="sTime" class="finp" value="25 mins" required />
-            </div>
-          </div>
-
-          <div class="row-2">
-            <div class="fg">
-              <label class="fl" for="sMinOrder" data-i18n="lblMinOrder">मिनिमम ऑर्डर (Rs. - 0 = कोई सीमा नहीं)</label>
-              <input id="sMinOrder" type="number" min="0" class="finp" value="0" placeholder="e.g. 100" />
-            </div>
-            <div class="fg">
-              <label class="fl" for="sTheme" data-i18n="lblStoreColor">स्टोर कार्ड का रंग</label>
-              <select id="sTheme" class="fsel">
-                <option value="linear-gradient(135deg,#064E3B,#10B981)">Emerald Green</option>
-                <option value="linear-gradient(135deg,#78350F,#F59E0B)">Amber Gold</option>
-                <option value="linear-gradient(135deg,#0F172A,#0284C7)">Ocean Blue</option>
-                <option value="linear-gradient(135deg,#9A3412,#FB923C)">Warm Orange</option>
-                <option value="linear-gradient(135deg,#0B111E,#475569)">Obsidian Slate</option>
-              </select>
-            </div>
-          </div>
-
-          <button type="submit" class="pbtn" data-i18n="btnSaveStore">दुकान सेव और लाइव करें</button>
-        </form>
-      </div>
-    </section>
+    <div class="box">
+      <div class="shd"><h2 class="stt" data-i18n="myProdsTitle">आपकी दुकान के प्रोडक्ट्स</h2><span class="bcnt" id="prodCountBadge">0</span></div>
+      <div id="productsListWrap"></div>
+    </div>
   </main>
 
   <div class="toast" id="toast"></div>
 
-  <!-- Bottom 3-Tab Navigation -->
-  <nav class="bnav">
-    <div class="bni">
-      <button type="button" class="nbtn active" data-tab="products" onclick="switchTab('products')">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
-          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
-          <line x1="3" y1="6" x2="21" y2="6"></line>
-          <path d="M16 10a4 4 0 0 1-8 0"></path>
-        </svg>
-        <span data-i18n="navProducts">प्रोडक्ट्स</span>
-      </button>
+  <nav class="bnav"><div class="bni">
+    <a class="nbtn a" href="home.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg><span data-i18n="navHome">प्रोडक्ट्स</span></a>
+    <a class="nbtn" href="orders.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><span data-i18n="navOrders">ऑर्डर्स</span></a>
+    <a class="nbtn" href="store.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span data-i18n="navStore">मेरी दुकान</span></a>
+  </div></nav>
 
-      <button type="button" class="nbtn" data-tab="orders" onclick="switchTab('orders')">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
-          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-          <polyline points="14 2 14 8 20 8"></polyline>
-          <line x1="16" y1="13" x2="8" y2="13"></line>
-          <line x1="16" y1="17" x2="8" y2="17"></line>
-        </svg>
-        <span data-i18n="navOrders">ऑर्डर्स</span>
-      </button>
-
-      <button type="button" class="nbtn" data-tab="store" onclick="switchTab('store')">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
-          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-          <polyline points="9 22 9 12 15 12 15 22"></polyline>
-        </svg>
-        <span data-i18n="navStore">मेरी दुकान</span>
-      </button>
-    </div>
-  </nav>
-
-  <!-- Firebase SDKs -->
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-
-  <script>
-    const firebaseConfig = {
-      apiKey: "AIzaSyDJpAJnpDwmgoTKFQfPcM-_viLC_2PsIBs",
-      authDomain: "baharagora-market.firebaseapp.com",
-      projectId: "baharagora-market",
-      storageBucket: "baharagora-market.firebasestorage.app",
-      messagingSenderId: "880763988361",
-      appId: "1:880763988361:web:987f88ff6ee4acba955958",
-      measurementId: "G-7J2D6YGGJY"
-    };
-
-    if (!firebase.apps.length) {
-      firebase.initializeApp(firebaseConfig);
-    }
-
-    const auth = firebase.auth();
-    const db = firebase.firestore();
-
-    const DEFAULT_STORE_SVG = '<svg viewBox="0 0 64 64" fill="none"><rect x="12" y="22" width="40" height="30" rx="5" fill="#FFF" fill-opacity=".16" stroke="#FFF" stroke-width="2.5"/><path d="M8 22L14 12H50L56 22H8Z" fill="#A7F3D0" stroke="#FFF" stroke-width="2.5"/><rect x="25" y="34" width="14" height="18" rx="2" fill="#FFF"/></svg>';
-    const FALLBACK_PROD_SVG = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg>';
-
-    // Hindi & English Translation Dictionary
-    const I18N = {
-      hi: {
-        toggleLabel: "English",
-        logout: "लॉगआउट",
-        pendingBadge: "दुकान रजिस्टर होना बाकी है",
-        liveBadge: "BAHARAGORA MARKET पर लाइव",
-        defaultStoreName: "आपकी दुकान का नाम",
-        defaultStoreMeta: "नीचे अपनी दुकान की जानकारी भरकर लाइव करें",
-        statProds: "कुल प्रोडक्ट",
-        statOrders: "आए हुए ऑर्डर",
-        statMin: "मिनिमम ऑर्डर",
-        addProdTitle: "नया प्रोडक्ट जोड़ें",
-        lblProdName: "प्रोडक्ट का नाम",
-        lblImgUrl: "प्रोडक्ट फोटो लिंक (Image URL - Optional)",
-        lblUnit: "मात्रा / पैक (Unit)",
-        lblSinglePrice: "1 पीस की कीमत (Rs.)",
-        bulkTitle: "ज्यादा पीस लेने पर छूट (Bulk Offer - Optional)",
-        lblBulkQty: "कम से कम पीस (Min Qty)",
-        lblBulkPrice: "प्रति पीस रेट (Rs. / Pc)",
-        lblBazaar: "Bazaar Rate बैज दिखाएं (सही बाज़ार दाम)",
-        btnPublishProd: "प्रोडक्ट लाइव करें",
-        myProdsTitle: "आपकी दुकान के प्रोडक्ट्स",
-        custOrdersTitle: "ग्राहकों के ऑर्डर",
-        regStoreTitle: "अपनी दुकान रजिस्टर / अपडेट करें",
-        lblStoreName: "दुकान का नाम",
-        lblStoreCat: "दुकान की कैटेगरी",
-        lblStorePhone: "दुकानदार मोबाइल नंबर",
-        lblStoreArea: "बहरागोड़ा में पता (Area)",
-        lblDelTime: "डिलीवरी समय",
-        lblMinOrder: "मिनिमम ऑर्डर (Rs. - 0 = कोई सीमा नहीं)",
-        lblStoreColor: "स्टोर कार्ड का रंग",
-        btnSaveStore: "दुकान सेव और लाइव करें",
-        navProducts: "प्रोडक्ट्स",
-        navOrders: "ऑर्डर्स",
-        navStore: "मेरी दुकान",
-        emptyProds: "अभी तक कोई प्रोडक्ट नहीं जोड़ा गया है। ऊपर फॉर्म भरकर अपना पहला सामान जोड़ें।",
-        emptyOrders: "अभी आपकी दुकान पर कोई नया ऑर्डर नहीं आया है।",
-        delBtn: "हटाएं",
-        itemsWord: "सामान",
-        ordersWord: "ऑर्डर",
-        noMinText: "कोई मिनिमम नहीं"
-      },
-      en: {
-        toggleLabel: "हिंदी",
-        logout: "Logout",
-        pendingBadge: "Store Registration Pending",
-        liveBadge: "LIVE ON BAHARAGORA MARKET",
-        defaultStoreName: "Your Store Name",
-        defaultStoreMeta: "Fill in your store details below to go live",
-        statProds: "Total Products",
-        statOrders: "Total Orders",
-        statMin: "Min Order",
-        addProdTitle: "Add New Product",
-        lblProdName: "Product Name",
-        lblImgUrl: "Product Image URL (Optional)",
-        lblUnit: "Pack Size / Unit",
-        lblSinglePrice: "1 Piece Price (Rs.)",
-        bulkTitle: "Bulk Quantity Offer (Optional)",
-        lblBulkQty: "Min Quantity (Pcs)",
-        lblBulkPrice: "Offer Price / Pc (Rs.)",
-        lblBazaar: "Show Bazaar Rate badge",
-        btnPublishProd: "Publish Product",
-        myProdsTitle: "Your Store Products",
-        custOrdersTitle: "Customer Orders",
-        regStoreTitle: "Register / Update Your Store",
-        lblStoreName: "Store Name",
-        lblStoreCat: "Store Category",
-        lblStorePhone: "Owner Mobile Number",
-        lblStoreArea: "Area in Baharagora",
-        lblDelTime: "Delivery Time",
-        lblMinOrder: "Minimum Order (Rs. - 0 = No Limit)",
-        lblStoreColor: "Store Card Theme",
-        btnSaveStore: "Save & Go Live",
-        navProducts: "Products",
-        navOrders: "Orders",
-        navStore: "My Store",
-        emptyProds: "No products added yet. Use the form above to add your first item.",
-        emptyOrders: "No incoming orders for your store yet.",
-        delBtn: "Delete",
-        itemsWord: "items",
-        ordersWord: "orders",
-        noMinText: "No Limit"
-      }
-    };
-
-    let currentLang = localStorage.getItem("bos_lang") || "hi";
-    let currentVendor = null;
-    let vendorStore = null;
-    let vendorOrders = [];
-
-    function t(key) {
-      return (I18N[currentLang] && I18N[currentLang][key]) || I18N.hi[key] || key;
-    }
-
-    function applyLanguage() {
-      document.documentElement.lang = currentLang;
-      document.getElementById("langBtnText").textContent = t("toggleLabel");
-      document.getElementById("logoutBtn").textContent = t("logout");
-
-      document.querySelectorAll("[data-i18n]").forEach(el => {
-        const k = el.getAttribute("data-i18n");
-        if (k) el.textContent = t(k);
-      });
-
-      updateDashboardUI();
-      renderOrders();
-    }
-
-    function toggleLanguage() {
-      currentLang = currentLang === "hi" ? "en" : "hi";
-      localStorage.setItem("bos_lang", currentLang);
-      applyLanguage();
-    }
-
-    function previewProductImg(url) {
-      const img = document.getElementById("imgPreviewTag");
-      const svg = document.getElementById("imgPreviewSvg");
-      const clean = (url || "").trim();
-      if (!clean) {
-        img.style.display = "none";
-        svg.style.display = "block";
-        return;
-      }
-      img.onload = () => {
-        svg.style.display = "none";
-        img.style.display = "block";
-      };
-      img.onerror = () => {
-        img.style.display = "none";
-        svg.style.display = "block";
-      };
-      img.src = clean;
-    }
-
-    function showToast(msg) {
-      const el = document.getElementById("toast");
-      el.textContent = msg;
-      el.classList.add("show");
-      setTimeout(() => el.classList.remove("show"), 2200);
-    }
-
-    function switchTab(tabName) {
-      document.querySelectorAll(".tab-view").forEach(v => v.classList.remove("active"));
-      const target = document.getElementById("tab-" + tabName);
-      if (target) target.classList.add("active");
-
-      document.querySelectorAll(".nbtn").forEach(b => {
-        b.classList.toggle("active", b.dataset.tab === tabName);
-      });
-    }
-
-    // Check Vendor Login State
-    auth.onAuthStateChanged(async (user) => {
-      if (!user) {
-        window.location.href = "index.html";
-        return;
-      }
-
-      currentVendor = {
-        uid: user.uid,
-        ownerName: user.displayName || "Baharagora Vendor",
-        email: user.email || ""
-      };
-      document.getElementById("vendorOwnerLabel").textContent = currentVendor.ownerName;
-
-      await loadVendorStore();
-      listenToOrders();
-    });
-
-    async function logoutVendor() {
-      await auth.signOut();
-      localStorage.removeItem("bos_vendor_user");
-      window.location.href = "index.html";
-    }
-
-    async function loadVendorStore() {
-      if (!currentVendor) return;
-      try {
-        const doc = await db.collection("stores").doc(currentVendor.uid).get();
-        if (doc.exists) {
-          vendorStore = { id: doc.id, ...doc.data() };
-          fillStoreForm();
-          updateDashboardUI();
-        } else {
-          switchTab("store");
-          showToast(currentLang === "hi" ? "पहले अपनी दुकान रजिस्टर करें" : "Register your store first");
-        }
-      } catch (err) {
-        showToast(currentLang === "hi" ? "डेटा लोड नहीं हो पाया" : "Failed to load data");
-      }
-    }
-
-    function fillStoreForm() {
-      if (!vendorStore) return;
-      document.getElementById("sName").value = vendorStore.name || "";
-      document.getElementById("sCat").value = vendorStore.category || "Grocery";
-      document.getElementById("sPhone").value = vendorStore.phone || "";
-      document.getElementById("sArea").value = vendorStore.area || "";
-      document.getElementById("sTime").value = vendorStore.time || "25 mins";
-      document.getElementById("sMinOrder").value = vendorStore.minOrder || 0;
-      if (vendorStore.bg) document.getElementById("sTheme").value = vendorStore.bg;
-    }
-
-    function updateDashboardUI() {
-      const badge = document.getElementById("storeLiveBadge");
-      const heroName = document.getElementById("heroStoreName");
-      const heroMeta = document.getElementById("heroStoreMeta");
-      const statProds = document.getElementById("statProducts");
-      const statMin = document.getElementById("statMinOrder");
-
-      if (vendorStore && vendorStore.name) {
-        const minOrd = Number(vendorStore.minOrder || 0);
-        badge.textContent = t("liveBadge");
-        badge.classList.remove("pending");
-        heroName.textContent = vendorStore.name;
-        heroMeta.textContent = `${vendorStore.category} • ${vendorStore.area} • ${vendorStore.time}` +
-          (minOrd > 0 ? ` • Min: Rs. ${minOrd}` : "");
-        statMin.textContent = minOrd > 0 ? `Rs. ${minOrd}` : t("noMinText");
-      } else {
-        badge.textContent = t("pendingBadge");
-        badge.classList.add("pending");
-        heroName.textContent = t("defaultStoreName");
-        heroMeta.textContent = t("defaultStoreMeta");
-        statMin.textContent = "Rs. 0";
-      }
-
-      const products = (vendorStore && vendorStore.products) ? vendorStore.products : [];
-      statProds.textContent = products.length;
-      document.getElementById("prodCountBadge").textContent = `${products.length} ${t("itemsWord")}`;
-
-      const wrap = document.getElementById("productsListWrap");
-      if (!products.length) {
-        wrap.innerHTML = `<div class="empty-box">${t("emptyProds")}</div>`;
-        return;
-      }
-
-      wrap.innerHTML = `<div class="prod-list">${products.map(p => {
-        const hasBulk = p.bulkQty && p.bulkPrice && Number(p.bulkQty) >= 2 && Number(p.bulkPrice) > 0;
-        const bulkText = hasBulk
-          ? (currentLang === "hi"
-              ? `${p.bulkQty}+ पीस लेने पर Rs. ${p.bulkPrice}/पीस`
-              : `Buy ${p.bulkQty}+ pcs @ Rs. ${p.bulkPrice}/pc`)
-          : "";
-
-        return `
-          <div class="prod-item">
-            <div class="prod-left">
-              <div class="prod-thumb">
-                ${p.image
-                  ? `<img src="${p.image}" alt="${p.name}" onerror="this.outerHTML='${FALLBACK_PROD_SVG.replace(/'/g, "\\'")}'" />`
-                  : FALLBACK_PROD_SVG}
-              </div>
-              <div style="min-width:0;">
-                <div class="p-name">${p.name}</div>
-                <div class="p-meta">${p.unit} • <strong>Rs. ${p.price}</strong></div>
-                <div>
-                  ${hasBulk ? `<span class="bulk-tag">${bulkText}</span>` : ""}
-                  ${p.bazaar ? `<span class="bazaar-tag">Bazaar Rate</span>` : ""}
-                </div>
-              </div>
-            </div>
-            <button type="button" class="del-btn" onclick="deleteProduct('${p.id}')">${t("delBtn")}</button>
-          </div>
-        `;
-      }).join("")}</div>`;
-    }
-
-    // Save or Update Store in Firestore ('stores' collection)
-    async function saveStoreProfile(e) {
-      e.preventDefault();
-      if (!currentVendor) return;
-
-      const minOrderVal = Math.max(0, Number(document.getElementById("sMinOrder").value || 0));
-
-      const storeData = {
-        id: currentVendor.uid,
-        uid: currentVendor.uid,
-        ownerName: currentVendor.ownerName,
-        ownerEmail: currentVendor.email,
-        name: document.getElementById("sName").value.trim(),
-        category: document.getElementById("sCat").value,
-        phone: document.getElementById("sPhone").value.trim(),
-        area: document.getElementById("sArea").value.trim(),
-        time: document.getElementById("sTime").value.trim(),
-        minOrder: minOrderVal,
-        bg: document.getElementById("sTheme").value,
-        svg: DEFAULT_STORE_SVG,
-        rating: (vendorStore && vendorStore.rating) ? vendorStore.rating : "4.8",
-        products: (vendorStore && vendorStore.products) ? vendorStore.products : [],
-        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-      };
-
-      try {
-        await db.collection("stores").doc(currentVendor.uid).set(storeData, { merge: true });
-        vendorStore = storeData;
-        updateDashboardUI();
-        showToast(currentLang === "hi" ? "दुकान सेव और लाइव हो गई!" : "Store saved & live!");
-        switchTab("products");
-      } catch (err) {
-        showToast(err.message);
-      }
-    }
-
-    // Add Product with Image URL + Bulk Tier Pricing
-    async function addProduct(e) {
-      e.preventDefault();
-      if (!vendorStore || !vendorStore.name) {
-        showToast(currentLang === "hi" ? "पहले अपनी दुकान रजिस्टर करें" : "Register your store first");
-        switchTab("store");
-        return;
-      }
-
-      const name = document.getElementById("pName").value.trim();
-      const image = document.getElementById("pImgUrl").value.trim();
-      const unit = document.getElementById("pUnit").value.trim();
-      const price = Number(document.getElementById("pPrice").value);
-      const bulkQtyRaw = Number(document.getElementById("pBulkQty").value || 0);
-      const bulkPriceRaw = Number(document.getElementById("pBulkPrice").value || 0);
-      const bazaar = document.getElementById("pBazaar").checked;
-
-      const newProd = {
-        id: "prd-" + Date.now(),
-        name,
-        image,
-        unit,
-        price,
-        bazaar
-      };
-
-      if (bulkQtyRaw >= 2 && bulkPriceRaw > 0) {
-        newProd.bulkQty = bulkQtyRaw;
-        newProd.bulkPrice = bulkPriceRaw;
-      }
-
-      const updatedProducts = [newProd, ...(vendorStore.products || [])];
-
-      try {
-        await db.collection("stores").doc(currentVendor.uid).update({
-          products: updatedProducts,
-          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-        });
-        vendorStore.products = updatedProducts;
-        document.getElementById("pName").value = "";
-        document.getElementById("pImgUrl").value = "";
-        document.getElementById("pUnit").value = "";
-        document.getElementById("pPrice").value = "";
-        document.getElementById("pBulkQty").value = "";
-        document.getElementById("pBulkPrice").value = "";
-        previewProductImg("");
-        updateDashboardUI();
-        showToast(currentLang === "hi" ? "प्रोडक्ट लाइव हो गया!" : "Product published!");
-      } catch (err) {
-        showToast(currentLang === "hi" ? "प्रोडक्ट जोड़ने में समस्या आई" : "Error adding product");
-      }
-    }
-
-    async function deleteProduct(prodId) {
-      if (!vendorStore) return;
-      const updatedProducts = (vendorStore.products || []).filter(p => p.id !== prodId);
-
-      try {
-        await db.collection("stores").doc(currentVendor.uid).update({
-          products: updatedProducts
-        });
-        vendorStore.products = updatedProducts;
-        updateDashboardUI();
-        showToast(currentLang === "hi" ? "प्रोडक्ट हटा दिया गया" : "Product deleted");
-      } catch (err) {
-        showToast(currentLang === "hi" ? "हटाने में समस्या आई" : "Delete failed");
-      }
-    }
-
-    function listenToOrders() {
-      db.collection("orders")
-        .orderBy("createdAt", "desc")
-        .limit(50)
-        .onSnapshot((snap) => {
-          const allOrders = snap.docs.map(d => ({ docId: d.id, ...d.data() }));
-          const myStoreName = (vendorStore && vendorStore.name) ? vendorStore.name.toLowerCase() : "";
-
-          vendorOrders = myStoreName
-            ? allOrders.filter(o =>
-                (o.storeId === currentVendor.uid) ||
-                (Array.isArray(o.items) && o.items.some(it => it.toLowerCase().includes(myStoreName)))
-              )
-            : [];
-
-          renderOrders();
-        }, () => {});
-    }
-
-    function renderOrders() {
-      document.getElementById("statOrders").textContent = vendorOrders.length;
-      document.getElementById("orderCountBadge").textContent = `${vendorOrders.length} ${t("ordersWord")}`;
-
-      const wrap = document.getElementById("ordersListWrap");
-      if (!vendorOrders.length) {
-        wrap.innerHTML = `<div class="empty-box">${t("emptyOrders")}</div>`;
-        return;
-      }
-
-      wrap.innerHTML = vendorOrders.map(o => `
-        <div class="ord-card">
-          <div class="ord-top">
-            <span class="ord-id">Order #${o.id || o.docId}</span>
-            <span class="ord-st">${o.status || "Confirmed"}</span>
-          </div>
-          <div class="ord-info">
-            ${currentLang === "hi" ? "ग्राहक" : "Customer"}: <strong>${o.customer || "Customer"}</strong> • ${currentLang === "hi" ? "मोबाइल" : "Mobile"}: <strong>${o.phone || "-"}</strong><br/>
-            ${currentLang === "hi" ? "पता" : "Address"}: ${o.address || "Baharagora"} • ${o.date || ""}
-          </div>
-          <div class="ord-items">${Array.isArray(o.items) ? o.items.join(", ") : ""}</div>
-          <div class="ord-actions">
-            <strong style="font-size:14.5px; color:var(--emd);">${currentLang === "hi" ? "कुल बिल" : "Total"}: Rs. ${o.total || 0}</strong>
-            <select class="st-select" onchange="updateOrderStatus('${o.docId}', this.value)">
-              <option value="Confirmed • Out in 25 mins" ${o.status === "Confirmed • Out in 25 mins" ? "selected" : ""}>Confirmed</option>
-              <option value="Packing Order" ${o.status === "Packing Order" ? "selected" : ""}>Packing Order</option>
-              <option value="Out for Delivery" ${o.status === "Out for Delivery" ? "selected" : ""}>Out for Delivery</option>
-              <option value="Delivered" ${o.status === "Delivered" ? "selected" : ""}>Delivered</option>
-            </select>
-          </div>
-        </div>
-      `).join("");
-    }
-
-    async function updateOrderStatus(docId, newStatus) {
-      try {
-        await db.collection("orders").doc(docId).update({ status: newStatus });
-        showToast(currentLang === "hi" ? "ऑर्डर स्टेटस अपडेट हो गया" : "Order status updated");
-      } catch (err) {
-        showToast(currentLang === "hi" ? "अपडेट नहीं हो पाया" : "Update failed");
-      }
-    }
-
-    // Apply initial language on load
-    applyLanguage();
-  </script>
+  <script src="vendor.js?v=2"></script>
 </body>
 </html>
