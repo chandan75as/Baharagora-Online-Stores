@@ -8,6 +8,7 @@ listenOrders() {
       this.orders = all.filter(o =>
         (o.storeId === myUid) ||
         (Array.isArray(o.storeIds) && o.storeIds.includes(myUid)) ||
+        (Array.isArray(o.itemsDetailed) && o.itemsDetailed.some(it => it.storeId === myUid)) ||
         (myName && Array.isArray(o.items) && o.items.some(it => String(it).toLowerCase().includes(myName)))
       );
 
