@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0B111E" />
+  <title>Vendor Dashboard - Baharagora Online Stores</title>
+  <style>
+    :root {
+      --obs: #0B111E;
+      --obs2: #131C2E;
+      --emd: #064E3B;
+      --em: #047857;
+      --eml: #10B981;
+      --emt: #ECFDF5;
+      --gold: #D97706;
+      --goldl: #FEF3C7;
+      --dng: #DC2626;
+      --dngt: #FEF2F2;
+      --bg: #F8FAFC;
+      --w: #FFFFFF;
+      --txt: #0F172A;
+      --mut: #64748B;
+      --bd: #E2E8F0;
+      --sh: 0 2px 10px rgba(11, 17, 30, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
+      background: var(--bg);
+      color: var(--txt);
+      line-height: 1.45;
+      padding-bottom: 84px;
+    }
+
+    /* Sticky Top Header */
+    .hd {
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      background: linear-gradient(180deg, var(--obs), var(--obs2));
+      color: var(--w);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 6px 20px rgba(11, 17, 30, 0.22);
+    }
+
+    .hdi {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .bl {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo {
+      height: 40px;
+      width: 40px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .bt {
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .bs {
+      font-size: 11px;
+      color: #6EE7B7;
+    }
+
+    .out-btn {
+      background: rgba(220, 38, 38, 0.16);
+      border: 1px solid rgba(248, 113, 113, 0.4);
+      color: #FCA5A5;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    .ct {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 14px 12px 24px;
+    }
+
+    @media (min-width: 768px) {
+      .ct {
+        padding: 22px 20px 32px;
+      }
+    }
+
+    /* Store Status Banner */
+    .store-hero {
+      background: linear-gradient(135deg, var(--obs) 0%, var(--emd) 100%);
+      color: var(--w);
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 10px 26px rgba(11, 17, 30, 0.16);
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.2);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #A7F3D0;
+      margin-bottom: 6px;
+    }
+
+    .live-pill.pending {
+      background: rgba(245, 158, 11, 0.2);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #FDE68A;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .stat-card {
+      background: var(--w);
+      border: 1px solid var(--bd);
+      border-radius: 14px;
+      padding: 12px 10px;
+      text-align: center;
+      box-shadow: var(--sh);
+    }
+
+    .stat-num {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--obs);
+    }
+
+    .stat-lbl {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--mut);
+      margin-top: 2px;
+    }
+
+    /* Tab Panels */
+    .tab-view {
+      display: none;
+    }
+
+    .tab-view.active {
+      display: block;
+    }
+
+    .box {
+      background: var(--w);
+      border: 1px solid var(--bd);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--sh);
+    }
+
+    .sec-hd {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .sec-tt {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--txt);
+    }
+
+    .badge-cnt {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--em);
+      background: var(--emt);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .fg {
+      margin-bottom: 11px;
+    }
+
+    .fl {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--mut);
+      margin-bottom: 4px;
+    }
+
+    .finp, .fsel {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--bd);
+      font-size: 13.5px;
+      background: var(--bg);
+      color: var(--txt);
+      outline: none;
+    }
+
+    .finp:focus, .fsel:focus {
+      border-color: var(--em);
+      background: var(--w);
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--txt);
+      margin: 6px 0 12px;
+      cursor: pointer;
+    }
+
+    .check-row input {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--em);
+    }
+
+    .pbtn {
+      width: 100%;
+      background: var(--em);
+      color: var(--w);
+      border: none;
+      padding: 13px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .pbtn:active {
+      background: var(--emd);
+    }
+
+    /* Product List Cards */
+    .prod-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .prod-list {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .prod-item {
+      background: var(--bg);
+      border: 1px solid var(--bd);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .p-name {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--txt);
+    }
+
+    .p-meta {
+      font-size: 12px;
+      color: var(--mut);
+      margin-top: 2px;
+    }
+
+    .bazaar-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--gold);
+      background: var(--goldl);
+      padding: 2px 6px;
+      border-radius: 5px;
+      margin-left: 5px;
+    }
+
+    .del-btn {
+      background: var(--dngt);
+      color: var(--dng);
+      border: 1px solid rgba(220, 38, 38, 0.25);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 7px 11px;
+      border-radius: 9px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Orders List */
+    .ord-card {
+      background: var(--w);
+      border: 1px solid var(--bd);
+      border-radius: 16px;
+      padding: 15px;
+      margin-bottom: 12px;
+      box-shadow: var(--sh);
+    }
+
+    .ord-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .ord-id {
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .ord-st {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--emt);
+      color: var(--emd);
+    }
+
+    .ord-info {
+      font-size: 12.5px;
+      color: var(--mut);
+      margin-bottom: 6px;
+    }
+
+    .ord-items {
+      background: var(--bg);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .ord-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .st-select {
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--bd);
+      font-size: 12.5px;
+      font-weight: 700;
+      background: var(--w);
+    }
+
+    .empty-box {
+      text-align: center;
+      padding: 34px 16px;
+      color: var(--mut);
+      font-size: 13px;
+      background: var(--w);
+      border: 1px dashed #CBD5E1;
+      border-radius: 16px;
+    }
+
+    /* Bottom Navigation */
+    .bnav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 160;
+      background: var(--w);
+      border-top: 1px solid var(--bd);
+      box-shadow: 0 -4px 20px rgba(11, 17, 30, 0.08);
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+    }
+
+    .bni {
+      max-width: 640px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .nbtn {
+      background: transparent;
+      border: none;
+      border-radius: 12px;
+      padding: 7px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      color: var(--mut);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .nbtn.active {
+      color: var(--emd);
+      background: var(--emt);
+    }
+
+    .nbtn.active svg {
+      stroke: var(--em);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 78px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--obs);
+      color: var(--w);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.25s;
+      z-index: 300;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hd">
+    <div class="hdi">
+      <div class="bl">
+        <div class="logo">
+          <img src="https://iili.io/oIW0Ilj.png" alt="Baharagora Online Stores" />
+        </div>
+        <div>
+          <div class="bt">Baharagora Online Stores</div>
+          <div class="bs" id="vendorOwnerLabel">दुकानदार डैशबोर्ड</div>
+        </div>
+      </div>
+      <button type="button" class="out-btn" onclick="logoutVendor()">लॉगआउट</button>
+    </div>
+  </header>
+
+  <main class="ct">
+    <!-- Top Store Status Card -->
+    <div class="store-hero">
+      <div>
+        <span class="live-pill pending" id="storeLiveBadge">दुकान रजिस्टर होना बाकी है</span>
+        <h1 style="font-size:19px; font-weight:800; margin-bottom:3px;" id="heroStoreName">आपकी दुकान का नाम</h1>
+        <p style="font-size:12px; color:#CBD5E1;" id="heroStoreMeta">नीचे अपनी दुकान की जानकारी भरकर लाइव करें</p>
+      </div>
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#6EE7B7" stroke-width="1.9" style="flex-shrink:0;">
+        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+        <polyline points="9 22 9 12 15 12 15 22"></polyline>
+      </svg>
+    </div>
+
+    <!-- Summary Counters -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-num" id="statProducts">0</div>
+        <div class="stat-lbl">कुल प्रोडक्ट</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="statOrders">0</div>
+        <div class="stat-lbl">आए हुए ऑर्डर</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="statStatus">ऑफलाइन</div>
+        <div class="stat-lbl">स्टोर स्टेटस</div>
+      </div>
+    </div>
+
+    <!-- TAB 1: PRODUCTS MANAGEMENT -->
+    <section id="tab-products" class="tab-view active">
+      <div class="box">
+        <div class="sec-hd">
+          <h2 class="sec-tt">नया प्रोडक्ट जोड़ें (Add Product)</h2>
+        </div>
+        <form onsubmit="addProduct(event)">
+          <div class="fg">
+            <label class="fl" for="pName">प्रोडक्ट का नाम (Product Name)</label>
+            <input id="pName" class="finp" placeholder="जैसे: Miniket Rice, Mustard Oil, Cake" required />
+          </div>
+          <div class="row-2">
+            <div class="fg">
+              <label class="fl" for="pUnit">मात्रा / पैक (Unit)</label>
+              <input id="pUnit" class="finp" placeholder="जैसे: 1 kg, 500 g, 1 Piece" required />
+            </div>
+            <div class="fg">
+              <label class="fl" for="pPrice">कीमत (Price Rs.)</label>
+              <input id="pPrice" type="number" min="1" class="finp" placeholder="जैसे: 150" required />
+            </div>
+          </div>
+          <label class="check-row">
+            <input type="checkbox" id="pBazaar" checked />
+            <span>Bazaar Rate बैज दिखाएं (सही बाज़ार दाम)</span>
+          </label>
+          <button type="submit" class="pbtn">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            <span>प्रोडक्ट लाइव करें</span>
+          </button>
+        </form>
+      </div>
+
+      <div class="box">
+        <div class="sec-hd">
+          <h2 class="sec-tt">आपकी दुकान के प्रोडक्ट्स</h2>
+          <span class="badge-cnt" id="prodCountBadge">0 सामान</span>
+        </div>
+        <div id="productsListWrap"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: INCOMING ORDERS -->
+    <section id="tab-orders" class="tab-view">
+      <div class="sec-hd">
+        <h2 class="sec-tt">ग्राहकों के ऑर्डर (Customer Orders)</h2>
+        <span class="badge-cnt" id="orderCountBadge">0 ऑर्डर</span>
+      </div>
+      <div id="ordersListWrap"></div>
+    </section>
+
+    <!-- TAB 3: REGISTER / UPDATE STORE -->
+    <section id="tab-store" class="tab-view">
+      <div class="box">
+        <div class="sec-hd">
+          <h2 class="sec-tt">अपनी दुकान रजिस्टर / अपडेट करें</h2>
+        </div>
+        <form onsubmit="saveStoreProfile(event)">
+          <div class="fg">
+            <label class="fl" for="sName">दुकान का नाम (Store Name)</label>
+            <input id="sName" class="finp" placeholder="जैसे: Shaw General Store" required />
+          </div>
+
+          <div class="row-2">
+            <div class="fg">
+              <label class="fl" for="sCat">दुकान की कैटेगरी</label>
+              <select id="sCat" class="fsel" required>
+                <option value="Grocery">Grocery (राशन / किराना)</option>
+                <option value="Bakery">Bakery (केक / मिठाई)</option>
+                <option value="Beverages">Water &amp; Drinks (पानी / कोल्ड ड्रिंक)</option>
+                <option value="Pharmacy">Medical (दवाई दुकान)</option>
+                <option value="Fresh">Fresh (सब्जी / फल)</option>
+                <option value="Electronics">Electronics (इलेक्ट्रॉनिक्स)</option>
+              </select>
+            </div>
+            <div class="fg">
+              <label class="fl" for="sPhone">दुकानदार मोबाइल नंबर</label>
+              <input id="sPhone" type="tel" pattern="[0-9]{10}" maxlength="10" class="finp" placeholder="10 अंकों का नंबर" required />
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div class="fg">
+              <label class="fl" for="sArea">बहरागोड़ा में पता (Area)</label>
+              <input id="sArea" class="finp" placeholder="जैसे: Patpur, Main Road, Station Road" required />
+            </div>
+            <div class="fg">
+              <label class="fl" for="sTime">डिलीवरी समय</label>
+              <input id="sTime" class="finp" value="25 mins" required />
+            </div>
+          </div>
+
+          <div class="fg">
+            <label class="fl" for="sTheme">स्टोर कार्ड का रंग (Theme)</label>
+            <select id="sTheme" class="fsel">
+              <option value="linear-gradient(135deg,#064E3B,#10B981)">Emerald Green (हरा)</option>
+              <option value="linear-gradient(135deg,#78350F,#F59E0B)">Amber Gold (सुनहरा)</option>
+              <option value="linear-gradient(135deg,#0F172A,#0284C7)">Ocean Blue (नीला)</option>
+              <option value="linear-gradient(135deg,#9A3412,#FB923C)">Warm Orange (नारंगी)</option>
+              <option value="linear-gradient(135deg,#0B111E,#475569)">Obsidian Slate (गहरा स्लेट)</option>
+            </select>
+          </div>
+
+          <button type="submit" class="pbtn">दुकान सेव और लाइव करें</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- Bottom 3-Tab Navigation -->
+  <nav class="bnav">
+    <div class="bni">
+      <button type="button" class="nbtn active" data-tab="products" onclick="switchTab('products')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <path d="M16 10a4 4 0 0 1-8 0"></path>
+        </svg>
+        <span>प्रोडक्ट्स</span>
+      </button>
+
+      <button type="button" class="nbtn" data-tab="orders" onclick="switchTab('orders')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+          <polyline points="14 2 14 8 20 8"></polyline>
+          <line x1="16" y1="13" x2="8" y2="13"></line>
+          <line x1="16" y1="17" x2="8" y2="17"></line>
+        </svg>
+        <span>ऑर्डर्स</span>
+      </button>
+
+      <button type="button" class="nbtn" data-tab="store" onclick="switchTab('store')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+          <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+        <span>मेरी दुकान</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Firebase SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyDJpAJnpDwmgoTKFQfPcM-_viLC_2PsIBs",
+      authDomain: "baharagora-market.firebaseapp.com",
+      projectId: "baharagora-market",
+      storageBucket: "baharagora-market.firebasestorage.app",
+      messagingSenderId: "880763988361",
+      appId: "1:880763988361:web:987f88ff6ee4acba955958",
+      measurementId: "G-7J2D6YGGJY"
+    };
+
+    if (!firebase.apps.length) {
+      firebase.initializeApp(firebaseConfig);
+    }
+
+    const auth = firebase.auth();
+    const db = firebase.firestore();
+
+    const DEFAULT_STORE_SVG = '<svg viewBox="0 0 64 64" fill="none"><rect x="12" y="22" width="40" height="30" rx="5" fill="#FFF" fill-opacity=".16" stroke="#FFF" stroke-width="2.5"/><path d="M8 22L14 12H50L56 22H8Z" fill="#A7F3D0" stroke="#FFF" stroke-width="2.5"/><rect x="25" y="34" width="14" height="18" rx="2" fill="#FFF"/></svg>';
+
+    let currentVendor = null;
+    let vendorStore = null;
+    let vendorOrders = [];
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2200);
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-view").forEach(v => v.classList.remove("active"));
+      const target = document.getElementById("tab-" + tabName);
+      if (target) target.classList.add("active");
+
+      document.querySelectorAll(".nbtn").forEach(b => {
+        b.classList.toggle("active", b.dataset.tab === tabName);
+      });
+    }
+
+    // Check Vendor Login State
+    auth.onAuthStateChanged(async (user) => {
+      if (!user) {
+        window.location.href = "index.html";
+        return;
+      }
+
+      currentVendor = {
+        uid: user.uid,
+        ownerName: user.displayName || "Baharagora Vendor",
+        email: user.email || ""
+      };
+      document.getElementById("vendorOwnerLabel").textContent = currentVendor.ownerName;
+
+      await loadVendorStore();
+      listenToOrders();
+    });
+
+    async function logoutVendor() {
+      await auth.signOut();
+      localStorage.removeItem("bos_vendor_user");
+      window.location.href = "index.html";
+    }
+
+    // Load Vendor's Store from Firestore ('stores' collection, doc id = vendor uid)
+    async function loadVendorStore() {
+      if (!currentVendor) return;
+      try {
+        const doc = await db.collection("stores").doc(currentVendor.uid).get();
+        if (doc.exists) {
+          vendorStore = { id: doc.id, ...doc.data() };
+          fillStoreForm();
+          updateDashboardUI();
+        } else {
+          // If store is not registered yet, open 'मेरी दुकान' tab automatically
+          switchTab("store");
+          showToast("पहले अपनी दुकान रजिस्टर करें");
+        }
+      } catch (err) {
+        showToast("डेटा लोड करने में समस्या आई");
+      }
+    }
+
+    function fillStoreForm() {
+      if (!vendorStore) return;
+      document.getElementById("sName").value = vendorStore.name || "";
+      document.getElementById("sCat").value = vendorStore.category || "Grocery";
+      document.getElementById("sPhone").value = vendorStore.phone || "";
+      document.getElementById("sArea").value = vendorStore.area || "";
+      document.getElementById("sTime").value = vendorStore.time || "25 mins";
+      if (vendorStore.bg) document.getElementById("sTheme").value = vendorStore.bg;
+    }
+
+    function updateDashboardUI() {
+      const badge = document.getElementById("storeLiveBadge");
+      const heroName = document.getElementById("heroStoreName");
+      const heroMeta = document.getElementById("heroStoreMeta");
+      const statProds = document.getElementById("statProducts");
+      const statStatus = document.getElementById("statStatus");
+
+      if (vendorStore && vendorStore.name) {
+        badge.textContent = "LIVE ON BAHARAGORA MARKET";
+        badge.classList.remove("pending");
+        heroName.textContent = vendorStore.name;
+        heroMeta.textContent = `${vendorStore.category} • ${vendorStore.area} • ${vendorStore.time}`;
+        statStatus.textContent = "लाइव";
+        statStatus.style.color = "#047857";
+      } else {
+        badge.textContent = "दुकान रजिस्टर होना बाकी है";
+        badge.classList.add("pending");
+        statStatus.textContent = "ऑफलाइन";
+      }
+
+      const products = (vendorStore && vendorStore.products) ? vendorStore.products : [];
+      statProds.textContent = products.length;
+      document.getElementById("prodCountBadge").textContent = products.length + " सामान";
+
+      const wrap = document.getElementById("productsListWrap");
+      if (!products.length) {
+        wrap.innerHTML = '<div class="empty-box">अभी तक कोई प्रोडक्ट नहीं जोड़ा गया है। ऊपर फॉर्म भरकर अपना पहला सामान जोड़ें।</div>';
+        return;
+      }
+
+      wrap.innerHTML = `<div class="prod-list">${products.map(p => `
+        <div class="prod-item">
+          <div>
+            <div class="p-name">${p.name} ${p.bazaar ? '<span class="bazaar-tag">Bazaar Rate</span>' : ''}</div>
+            <div class="p-meta">${p.unit} • <strong>Rs. ${p.price}</strong></div>
+          </div>
+          <button type="button" class="del-btn" onclick="deleteProduct('${p.id}')">हटाएं</button>
+        </div>
+      `).join("")}</div>`;
+    }
+
+    // Save or Update Store in Firestore ('stores' collection)
+    async function saveStoreProfile(e) {
+      e.preventDefault();
+      if (!currentVendor) return;
+
+      const storeData = {
+        id: currentVendor.uid,
+        uid: currentVendor.uid,
+        ownerName: currentVendor.ownerName,
+        ownerEmail: currentVendor.email,
+        name: document.getElementById("sName").value.trim(),
+        category: document.getElementById("sCat").value,
+        phone: document.getElementById("sPhone").value.trim(),
+        area: document.getElementById("sArea").value.trim(),
+        time: document.getElementById("sTime").value.trim(),
+        bg: document.getElementById("sTheme").value,
+        svg: DEFAULT_STORE_SVG,
+        rating: (vendorStore && vendorStore.rating) ? vendorStore.rating : "4.8",
+        products: (vendorStore && vendorStore.products) ? vendorStore.products : [],
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+      };
+
+      try {
+        await db.collection("stores").doc(currentVendor.uid).set(storeData, { merge: true });
+        vendorStore = storeData;
+        updateDashboardUI();
+        showToast("दुकान सेव और लाइव हो गई!");
+        switchTab("products");
+      } catch (err) {
+        showToast("सेव करने में त्रुटि: " + err.message);
+      }
+    }
+
+    // Add Product to Store's 'products' array in Firestore
+    async function addProduct(e) {
+      e.preventDefault();
+      if (!vendorStore || !vendorStore.name) {
+        showToast("पहले 'मेरी दुकान' में जाकर दुकान रजिस्टर करें");
+        switchTab("store");
+        return;
+      }
+
+      const name = document.getElementById("pName").value.trim();
+      const unit = document.getElementById("pUnit").value.trim();
+      const price = Number(document.getElementById("pPrice").value);
+      const bazaar = document.getElementById("pBazaar").checked;
+
+      const newProd = {
+        id: "prd-" + Date.now(),
+        name,
+        unit,
+        price,
+        bazaar
+      };
+
+      const updatedProducts = [newProd, ...(vendorStore.products || [])];
+
+      try {
+        await db.collection("stores").doc(currentVendor.uid).update({
+          products: updatedProducts,
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+        vendorStore.products = updatedProducts;
+        document.getElementById("pName").value = "";
+        document.getElementById("pUnit").value = "";
+        document.getElementById("pPrice").value = "";
+        updateDashboardUI();
+        showToast("प्रोडक्ट लाइव हो गया!");
+      } catch (err) {
+        showToast("प्रोडक्ट जोड़ने में समस्या आई");
+      }
+    }
+
+    // Delete Product
+    async function deleteProduct(prodId) {
+      if (!vendorStore) return;
+      const updatedProducts = (vendorStore.products || []).filter(p => p.id !== prodId);
+
+      try {
+        await db.collection("stores").doc(currentVendor.uid).update({
+          products: updatedProducts
+        });
+        vendorStore.products = updatedProducts;
+        updateDashboardUI();
+        showToast("प्रोडक्ट हटा दिया गया");
+      } catch (err) {
+        showToast("हटाने में समस्या आई");
+      }
+    }
+
+    // Real-time Orders Listener (Filters orders matching this vendor's store)
+    function listenToOrders() {
+      db.collection("orders")
+        .orderBy("createdAt", "desc")
+        .limit(50)
+        .onSnapshot((snap) => {
+          const allOrders = snap.docs.map(d => ({ docId: d.id, ...d.data() }));
+          const myStoreName = (vendorStore && vendorStore.name) ? vendorStore.name.toLowerCase() : "";
+
+          vendorOrders = myStoreName
+            ? allOrders.filter(o =>
+                (o.storeId === currentVendor.uid) ||
+                (Array.isArray(o.items) && o.items.some(it => it.toLowerCase().includes(myStoreName)))
+              )
+            : [];
+
+          renderOrders();
+        }, () => {});
+    }
+
+    function renderOrders() {
+      document.getElementById("statOrders").textContent = vendorOrders.length;
+      document.getElementById("orderCountBadge").textContent = vendorOrders.length + " ऑर्डर";
+
+      const wrap = document.getElementById("ordersListWrap");
+      if (!vendorOrders.length) {
+        wrap.innerHTML = '<div class="empty-box">अभी आपकी दुकान पर कोई नया ऑर्डर नहीं आया है।</div>';
+        return;
+      }
+
+      wrap.innerHTML = vendorOrders.map(o => `
+        <div class="ord-card">
+          <div class="ord-top">
+            <span class="ord-id">Order #${o.id || o.docId}</span>
+            <span class="ord-st">${o.status || "Confirmed"}</span>
+          </div>
+          <div class="ord-info">
+            ग्राहक: <strong>${o.customer || "Customer"}</strong> • मोबाइल: <strong>${o.phone || "-"}</strong><br/>
+            पता: ${o.address || "Baharagora"} • ${o.date || ""}
+          </div>
+          <div class="ord-items">${Array.isArray(o.items) ? o.items.join(", ") : ""}</div>
+          <div class="ord-actions">
+            <strong style="font-size:14.5px; color:var(--emd);">कुल बिल: Rs. ${o.total || 0}</strong>
+            <select class="st-select" onchange="updateOrderStatus('${o.docId}', this.value)">
+              <option value="Confirmed • Out in 25 mins" ${o.status === "Confirmed • Out in 25 mins" ? "selected" : ""}>Confirmed</option>
+              <option value="Packing Order" ${o.status === "Packing Order" ? "selected" : ""}>Packing Order</option>
+              <option value="Out for Delivery" ${o.status === "Out for Delivery" ? "selected" : ""}>Out for Delivery</option>
+              <option value="Delivered" ${o.status === "Delivered" ? "selected" : ""}>Delivered</option>
+            </select>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    async function updateOrderStatus(docId, newStatus) {
+      try {
+        await db.collection("orders").doc(docId).update({ status: newStatus });
+        showToast("ऑर्डर स्टेटस अपडेट हो गया");
+      } catch (err) {
+        showToast("स्टेटस अपडेट नहीं हो पाया");
+      }
+    }
+  </script>
+</body>
+</html>
