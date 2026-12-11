@@ -1,4 +1,556 @@
-listenOrders() {
+const firebaseConfig = {
+  apiKey: "AIzaSyDJpAJnpDwmgoTKFQfPcM-_viLC_2PsIBs",
+  authDomain: "baharagora-market.firebaseapp.com",
+  projectId: "baharagora-market",
+  storageBucket: "baharagora-market.firebasestorage.app",
+  messagingSenderId: "880763988361",
+  appId: "1:880763988361:web:987f88ff6ee4acba955958",
+  measurementId: "G-7J2D6YGGJY"
+};
+
+if (!firebase.apps.length) {
+  firebase.initializeApp(firebaseConfig);
+}
+
+const auth = firebase.auth();
+const db = firebase.firestore();
+
+const DEFAULT_STORE_SVG = '<svg viewBox="0 0 64 64" fill="none"><rect x="12" y="22" width="40" height="30" rx="5" fill="#FFF" fill-opacity=".16" stroke="#FFF" stroke-width="2.5"/><path d="M8 22L14 12H50L56 22H8Z" fill="#A7F3D0" stroke="#FFF" stroke-width="2.5"/><rect x="25" y="34" width="14" height="18" rx="2" fill="#FFF"/></svg>';
+const FALLBACK_PROD_SVG = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg>';
+
+const I18N = {
+  hi: {
+    langBtn: "English",
+    logout: "लॉगआउट",
+    pendingBadge: "दुकान रजिस्टर होना बाकी है",
+    liveBadge: "BAHARAGORA MARKET पर लाइव",
+    defStoreName: "आपकी दुकान का नाम",
+    defStoreMeta: "'मेरी दुकान' पेज पर जाकर जानकारी भरें",
+    statProds: "कुल प्रोडक्ट",
+    statOrders: "आए हुए ऑर्डर",
+    statMin: "मिनिमम ऑर्डर",
+    noMin: "कोई सीमा नहीं",
+    addProdTitle: "नया प्रोडक्ट जोड़ें",
+    editProdTitle: "प्रोडक्ट एडिट करें",
+    lblProdName: "प्रोडक्ट का नाम",
+    lblImgUrl: "प्रोडक्ट फोटो लिंक (Image URL - Optional)",
+    lblUnit: "मात्रा / पैक (Unit)",
+    lblSinglePrice: "1 पीस की कीमत (Rs.)",
+    bulkTitle: "ज्यादा पीस लेने पर छूट (Bulk Offer - Optional)",
+    lblBulkQty: "कम से कम पीस (Min Qty)",
+    lblBulkPrice: "प्रति पीस रेट (Rs. / Pc)",
+    lblBazaar: "Bazaar Rate बैज दिखाएं (सही बाज़ार दाम)",
+    btnPublish: "प्रोडक्ट लाइव करें",
+    btnUpdateProd: "प्रोडक्ट अपडेट करें",
+    btnCancelEdit: "कैंसिल",
+    myProdsTitle: "आपकी दुकान के प्रोडक्ट्स",
+    ordersTitle: "ग्राहकों के ऑर्डर",
+    regStoreTitle: "अपनी दुकान रजिस्टर / अपडेट करें",
+    lblStoreName: "दुकान का नाम",
+    lblStoreLogo: "दुकान का लोगो लिंक (Store Logo URL - Optional)",
+    lblStoreCat: "दुकान की कैटेगरी",
+    lblStorePhone: "दुकानदार मोबाइल नंबर",
+    lblStoreArea: "बहरागोड़ा में पता (Area)",
+    lblDelTime: "डिलीवरी समय",
+    lblMinOrder: "मिनिमम ऑर्डर (Rs. - 0 = कोई सीमा नहीं)",
+    lblStoreColor: "स्टोर कार्ड का रंग",
+    btnSaveStore: "दुकान सेव और लाइव करें",
+    navHome: "प्रोडक्ट्स",
+    navOrders: "ऑर्डर्स",
+    navStore: "मेरी दुकान",
+    emptyProds: "अभी तक कोई प्रोडक्ट नहीं जोड़ा गया है। ऊपर फॉर्म भरकर सामान जोड़ें।",
+    emptyOrders: "अभी आपकी दुकान पर कोई नया ऑर्डर नहीं आया है।",
+    editBtn: "एडिट",
+    delBtn: "हटाएं",
+    cancelOrdBtn: "ऑर्डर कैंसिल करें",
+    itemsWord: "सामान",
+    ordersWord: "ऑर्डर"
+  },
+  en: {
+    langBtn: "हिंदी",
+    logout: "Logout",
+    pendingBadge: "Store Registration Pending",
+    liveBadge: "LIVE ON BAHARAGORA MARKET",
+    defStoreName: "Your Store Name",
+    defStoreMeta: "Go to 'My Store' page to register your shop",
+    statProds: "Total Products",
+    statOrders: "Total Orders",
+    statMin: "Min Order",
+    noMin: "No Limit",
+    addProdTitle: "Add New Product",
+    editProdTitle: "Edit Product",
+    lblProdName: "Product Name",
+    lblImgUrl: "Product Image URL (Optional)",
+    lblUnit: "Pack Size / Unit",
+    lblSinglePrice: "1 Piece Price (Rs.)",
+    bulkTitle: "Bulk Quantity Offer (Optional)",
+    lblBulkQty: "Min Quantity (Pcs)",
+    lblBulkPrice: "Offer Price / Pc (Rs.)",
+    lblBazaar: "Show Bazaar Rate badge",
+    btnPublish: "Publish Product",
+    btnUpdateProd: "Update Product",
+    btnCancelEdit: "Cancel",
+    myProdsTitle: "Your Store Products",
+    ordersTitle: "Customer Orders",
+    regStoreTitle: "Register / Update Your Store",
+    lblStoreName: "Store Name",
+    lblStoreLogo: "Store Logo Image URL (Optional)",
+    lblStoreCat: "Store Category",
+    lblStorePhone: "Owner Mobile Number",
+    lblStoreArea: "Area in Baharagora",
+    lblDelTime: "Delivery Time",
+    lblMinOrder: "Minimum Order (Rs. - 0 = No Limit)",
+    lblStoreColor: "Store Card Theme",
+    btnSaveStore: "Save & Go Live",
+    navHome: "Products",
+    navOrders: "Orders",
+    navStore: "My Store",
+    emptyProds: "No products added yet. Use the form above to add items.",
+    emptyOrders: "No incoming orders for your store yet.",
+    editBtn: "Edit",
+    delBtn: "Delete",
+    cancelOrdBtn: "Cancel Order",
+    itemsWord: "items",
+    ordersWord: "orders"
+  }
+};
+
+const BOS = {
+  lang: localStorage.getItem("bos_lang") || "hi",
+  vendor: null,
+  store: null,
+  orders: [],
+  editingProdId: null,
+
+  t(k) {
+    return (I18N[this.lang] && I18N[this.lang][k]) || I18N.hi[k] || k;
+  },
+
+  toast(msg) {
+    const el = document.getElementById("toast");
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add("show");
+    setTimeout(() => el.classList.remove("show"), 2600);
+  },
+
+  applyLang() {
+    document.documentElement.lang = this.lang;
+    const lb = document.getElementById("langBtnText");
+    const ob = document.getElementById("logoutBtn");
+    if (lb) lb.textContent = this.t("langBtn");
+    if (ob) ob.textContent = this.t("logout");
+
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      const k = el.getAttribute("data-i18n");
+      if (k) el.textContent = this.t(k);
+    });
+
+    this.updateFormModeUI();
+
+    const page = document.body.dataset.page;
+    if (page === "home") this.renderHome();
+    if (page === "orders") this.renderOrders();
+    if (page === "store") this.renderStoreHeader();
+  },
+
+  toggleLang() {
+    this.lang = this.lang === "hi" ? "en" : "hi";
+    localStorage.setItem("bos_lang", this.lang);
+    this.applyLang();
+  },
+
+  init() {
+    const page = document.body.dataset.page;
+    this.applyLang();
+
+    if (page === "login") {
+      this.initLoginPage();
+      return;
+    }
+
+    auth.onAuthStateChanged(async (user) => {
+      if (!user) {
+        location.href = "index.html";
+        return;
+      }
+      this.vendor = {
+        uid: user.uid,
+        ownerName: user.displayName || "Baharagora Vendor",
+        email: user.email || "",
+        photo: user.photoURL || ""
+      };
+      const lbl = document.getElementById("vendorOwnerLabel");
+      if (lbl) lbl.textContent = this.vendor.ownerName;
+
+      await this.ensureVendorDoc();
+      await this.loadStore();
+      this.listenOrders();
+    });
+  },
+
+  initLoginPage() {
+    const statusEl = document.getElementById("loginStatus");
+    const loginBtn = document.getElementById("vendorGoogleBtn");
+    const goHomeBtn = document.getElementById("goHomeBtn");
+
+    auth.onAuthStateChanged(async (user) => {
+      if (user) {
+        this.vendor = {
+          uid: user.uid,
+          ownerName: user.displayName || "Baharagora Vendor",
+          email: user.email || "",
+          photo: user.photoURL || ""
+        };
+        await this.ensureVendorDoc();
+        if (statusEl) statusEl.textContent = "लॉगिन सफल! डैशबोर्ड खुल रहा है...";
+        if (goHomeBtn) goHomeBtn.classList.add("show");
+        setTimeout(() => { location.href = "home.html"; }, 600);
+      }
+    });
+
+    if (loginBtn) {
+      loginBtn.onclick = async () => {
+        if (statusEl) statusEl.textContent = "Google अकाउंट से जुड़ रहा है...";
+        try {
+          const provider = new firebase.auth.GoogleAuthProvider();
+          await auth.signInWithPopup(provider);
+        } catch (err) {
+          if (statusEl) statusEl.textContent = "लॉगिन त्रुटि: " + (err.message || "पुनः प्रयास करें");
+        }
+      };
+    }
+  },
+
+  async ensureVendorDoc() {
+    if (!this.vendor) return;
+    try {
+      await db.collection("vendors").doc(this.vendor.uid).set({
+        uid: this.vendor.uid,
+        ownerName: this.vendor.ownerName,
+        email: this.vendor.email,
+        photo: this.vendor.photo,
+        lastLogin: firebase.firestore.FieldValue.serverTimestamp()
+      }, { merge: true });
+    } catch (err) {
+      this.toast("Firestore Error (vendors): " + err.code);
+    }
+  },
+
+  async logout() {
+    await auth.signOut();
+    localStorage.removeItem("bos_vendor_user");
+    location.href = "index.html";
+  },
+
+  async loadStore() {
+    if (!this.vendor) return;
+    try {
+      const snap = await db.collection("stores").doc(this.vendor.uid).get();
+      if (snap.exists) {
+        this.store = { id: snap.id, ...snap.data() };
+      } else {
+        this.store = null;
+      }
+    } catch (err) {
+      this.toast("Firestore Read Error: " + err.code);
+    }
+
+    const page = document.body.dataset.page;
+    if (page === "home") this.renderHome();
+    if (page === "store") this.fillStorePage();
+  },
+
+  renderStoreHeader() {
+    const badge = document.getElementById("storeLiveBadge");
+    const heroName = document.getElementById("heroStoreName");
+    const heroMeta = document.getElementById("heroStoreMeta");
+    const heroLogoBox = document.getElementById("heroStoreLogo");
+    if (!badge || !heroName || !heroMeta) return;
+
+    if (this.store && this.store.name) {
+      const minOrd = Number(this.store.minOrder || 0);
+      badge.textContent = this.t("liveBadge");
+      badge.classList.remove("pending");
+      heroName.textContent = this.store.name;
+      heroMeta.textContent = `${this.store.category} • ${this.store.area} • ${this.store.time}` +
+        (minOrd > 0 ? ` • Min: Rs. ${minOrd}` : "");
+      if (heroLogoBox) {
+        heroLogoBox.innerHTML = this.store.logo
+          ? `<img src="${this.store.logo}" alt="${this.store.name}" style="width:100%;height:100%;object-fit:cover;border-radius:14px" onerror="this.parentElement.innerHTML='${DEFAULT_STORE_SVG.replace(/'/g, "\\'")}'"/>`
+          : DEFAULT_STORE_SVG;
+      }
+    } else {
+      badge.textContent = this.t("pendingBadge");
+      badge.classList.add("pending");
+      heroName.textContent = this.t("defStoreName");
+      heroMeta.textContent = this.t("defStoreMeta");
+    }
+  },
+
+  previewImg(url) {
+    const img = document.getElementById("imgPreviewTag");
+    const svg = document.getElementById("imgPreviewSvg");
+    if (!img || !svg) return;
+    const clean = (url || "").trim();
+    if (!clean) {
+      img.style.display = "none";
+      svg.style.display = "block";
+      return;
+    }
+    img.onload = () => { svg.style.display = "none"; img.style.display = "block"; };
+    img.onerror = () => { img.style.display = "none"; svg.style.display = "block"; };
+    img.src = clean;
+  },
+
+  previewStoreLogo(url) {
+    const img = document.getElementById("sLogoPrevImg");
+    const svg = document.getElementById("sLogoPrevSvg");
+    if (!img || !svg) return;
+    const clean = (url || "").trim();
+    if (!clean) {
+      img.style.display = "none";
+      svg.style.display = "block";
+      return;
+    }
+    img.onload = () => { svg.style.display = "none"; img.style.display = "block"; };
+    img.onerror = () => { img.style.display = "none"; svg.style.display = "block"; };
+    img.src = clean;
+  },
+
+  updateFormModeUI() {
+    const titleEl = document.getElementById("prodFormTitle");
+    const subBtn = document.getElementById("prodSubmitBtn");
+    const cancelBtn = document.getElementById("cancelEditBtn");
+    if (!titleEl || !subBtn) return;
+
+    if (this.editingProdId) {
+      titleEl.textContent = this.t("editProdTitle");
+      subBtn.textContent = this.t("btnUpdateProd");
+      if (cancelBtn) {
+        cancelBtn.textContent = this.t("btnCancelEdit");
+        cancelBtn.style.display = "inline-flex";
+      }
+    } else {
+      titleEl.textContent = this.t("addProdTitle");
+      subBtn.textContent = this.t("btnPublish");
+      if (cancelBtn) cancelBtn.style.display = "none";
+    }
+  },
+
+  editProduct(prodId) {
+    if (!this.store || !Array.isArray(this.store.products)) return;
+    const prod = this.store.products.find(p => p.id === prodId);
+    if (!prod) return;
+
+    this.editingProdId = prodId;
+    document.getElementById("pName").value = prod.name || "";
+    document.getElementById("pImgUrl").value = prod.image || "";
+    document.getElementById("pUnit").value = prod.unit || "";
+    document.getElementById("pPrice").value = prod.price || "";
+    document.getElementById("pBulkQty").value = prod.bulkQty || "";
+    document.getElementById("pBulkPrice").value = prod.bulkPrice || "";
+    document.getElementById("pBazaar").checked = Boolean(prod.bazaar);
+    this.previewImg(prod.image || "");
+    this.updateFormModeUI();
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    this.toast(this.lang === "hi" ? "ऊपर फॉर्म में प्रोडक्ट एडिट करें" : "Edit product details in the form above");
+  },
+
+  cancelEdit() {
+    this.editingProdId = null;
+    document.getElementById("pName").value = "";
+    document.getElementById("pImgUrl").value = "";
+    document.getElementById("pUnit").value = "";
+    document.getElementById("pPrice").value = "";
+    document.getElementById("pBulkQty").value = "";
+    document.getElementById("pBulkPrice").value = "";
+    document.getElementById("pBazaar").checked = true;
+    this.previewImg("");
+    this.updateFormModeUI();
+  },
+
+  renderHome() {
+    this.renderStoreHeader();
+    const products = (this.store && Array.isArray(this.store.products)) ? this.store.products : [];
+    const minOrd = (this.store && this.store.minOrder) ? Number(this.store.minOrder) : 0;
+
+    const sp = document.getElementById("statProducts");
+    const so = document.getElementById("statOrders");
+    const sm = document.getElementById("statMinOrder");
+    const pb = document.getElementById("prodCountBadge");
+
+    if (sp) sp.textContent = products.length;
+    if (so) so.textContent = this.orders.length;
+    if (sm) sm.textContent = minOrd > 0 ? `Rs. ${minOrd}` : this.t("noMin");
+    if (pb) pb.textContent = `${products.length} ${this.t("itemsWord")}`;
+
+    const wrap = document.getElementById("productsListWrap");
+    if (!wrap) return;
+
+    if (!products.length) {
+      wrap.innerHTML = `<div class="empty-box">${this.t("emptyProds")}</div>`;
+      return;
+    }
+
+    wrap.innerHTML = `<div class="prod-list">${products.map(p => {
+      const hasBulk = p.bulkQty && p.bulkPrice && Number(p.bulkQty) >= 2 && Number(p.bulkPrice) > 0;
+      const bulkText = hasBulk
+        ? (this.lang === "hi"
+            ? `${p.bulkQty}+ पीस लेने पर Rs. ${p.bulkPrice}/पीस`
+            : `Buy ${p.bulkQty}+ pcs @ Rs. ${p.bulkPrice}/pc`)
+        : "";
+
+      return `
+        <div class="prod-item">
+          <div class="prod-left">
+            <div class="prod-thumb">
+              ${p.image
+                ? `<img src="${p.image}" alt="${p.name}" onerror="this.outerHTML='${FALLBACK_PROD_SVG.replace(/'/g, "\\'")}'" />`
+                : FALLBACK_PROD_SVG}
+            </div>
+            <div style="min-width:0;">
+              <div class="p-name">${p.name}</div>
+              <div class="p-meta">${p.unit} • <strong>Rs. ${p.price}</strong></div>
+              <div>
+                ${hasBulk ? `<span class="bulk-tag">${bulkText}</span>` : ""}
+                ${p.bazaar ? `<span class="bazaar-tag">Bazaar Rate</span>` : ""}
+              </div>
+            </div>
+          </div>
+          <div class="prod-actions">
+            <button type="button" class="edit-btn" onclick="BOS.editProduct('${p.id}')">${this.t("editBtn")}</button>
+            <button type="button" class="del-btn" onclick="BOS.deleteProduct('${p.id}')">${this.t("delBtn")}</button>
+          </div>
+        </div>
+      `;
+    }).join("")}</div>`;
+  },
+
+  async saveProduct(e) {
+    e.preventDefault();
+    if (!this.vendor) return;
+    if (!this.store || !this.store.name) {
+      this.toast(this.lang === "hi" ? "पहले 'मेरी दुकान' पेज पर दुकान रजिस्टर करें" : "Register your store on 'My Store' page first");
+      setTimeout(() => { location.href = "store.html"; }, 1100);
+      return;
+    }
+
+    const name = document.getElementById("pName").value.trim();
+    const image = document.getElementById("pImgUrl").value.trim();
+    const unit = document.getElementById("pUnit").value.trim();
+    const price = Number(document.getElementById("pPrice").value);
+    const bulkQty = Number(document.getElementById("pBulkQty").value || 0);
+    const bulkPrice = Number(document.getElementById("pBulkPrice").value || 0);
+    const bazaar = document.getElementById("pBazaar").checked;
+
+    const prodData = {
+      id: this.editingProdId || ("prd-" + Date.now()),
+      name,
+      image,
+      unit,
+      price,
+      bazaar
+    };
+    if (bulkQty >= 2 && bulkPrice > 0) {
+      prodData.bulkQty = bulkQty;
+      prodData.bulkPrice = bulkPrice;
+    }
+
+    const existing = Array.isArray(this.store.products) ? this.store.products : [];
+    const updatedProducts = this.editingProdId
+      ? existing.map(p => (p.id === this.editingProdId ? prodData : p))
+      : [prodData, ...existing];
+
+    try {
+      await db.collection("stores").doc(this.vendor.uid).set({
+        products: updatedProducts,
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+      }, { merge: true });
+
+      const wasEditing = Boolean(this.editingProdId);
+      this.store.products = updatedProducts;
+      this.cancelEdit();
+      this.renderHome();
+      this.toast(wasEditing
+        ? (this.lang === "hi" ? "प्रोडक्ट अपडेट हो गया!" : "Product updated!")
+        : (this.lang === "hi" ? "प्रोडक्ट लाइव हो गया!" : "Product published!"));
+    } catch (err) {
+      this.toast("Save Error: " + err.code + " - " + err.message);
+    }
+  },
+
+  async deleteProduct(prodId) {
+    if (!this.vendor || !this.store) return;
+    const updatedProducts = (this.store.products || []).filter(p => p.id !== prodId);
+    try {
+      await db.collection("stores").doc(this.vendor.uid).set({
+        products: updatedProducts,
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+      }, { merge: true });
+      if (this.editingProdId === prodId) this.cancelEdit();
+      this.store.products = updatedProducts;
+      this.renderHome();
+      this.toast(this.lang === "hi" ? "प्रोडक्ट हटा दिया गया" : "Product deleted");
+    } catch (err) {
+      this.toast("Delete Error: " + err.code);
+    }
+  },
+
+  // --- STORE PROFILE PAGE (store.html) ---
+  fillStorePage() {
+    this.renderStoreHeader();
+    if (!this.store) return;
+    document.getElementById("sName").value = this.store.name || "";
+    const logoInp = document.getElementById("sLogo");
+    if (logoInp) {
+      logoInp.value = this.store.logo || "";
+      this.previewStoreLogo(this.store.logo || "");
+    }
+    document.getElementById("sCat").value = this.store.category || "Grocery";
+    document.getElementById("sPhone").value = this.store.phone || "";
+    document.getElementById("sArea").value = this.store.area || "";
+    document.getElementById("sTime").value = this.store.time || "25 mins";
+    document.getElementById("sMinOrder").value = this.store.minOrder || 0;
+    if (this.store.bg) document.getElementById("sTheme").value = this.store.bg;
+  },
+
+  async saveStore(e) {
+    e.preventDefault();
+    if (!this.vendor) return;
+
+    const storePayload = {
+      id: this.vendor.uid,
+      uid: this.vendor.uid,
+      ownerName: this.vendor.ownerName,
+      ownerEmail: this.vendor.email,
+      name: document.getElementById("sName").value.trim(),
+      logo: document.getElementById("sLogo").value.trim(),
+      category: document.getElementById("sCat").value,
+      phone: document.getElementById("sPhone").value.trim(),
+      area: document.getElementById("sArea").value.trim(),
+      time: document.getElementById("sTime").value.trim(),
+      minOrder: Math.max(0, Number(document.getElementById("sMinOrder").value || 0)),
+      bg: document.getElementById("sTheme").value,
+      svg: DEFAULT_STORE_SVG,
+      rating: (this.store && this.store.rating) ? this.store.rating : "4.8",
+      products: (this.store && Array.isArray(this.store.products)) ? this.store.products : [],
+      updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+    };
+
+    try {
+      await db.collection("stores").doc(this.vendor.uid).set(storePayload, { merge: true });
+      this.store = storePayload;
+      this.renderStoreHeader();
+      this.toast(this.lang === "hi" ? "दुकान और लोगो सेव हो गए!" : "Store & logo saved!");
+    } catch (err) {
+      this.toast("Store Save Error: " + err.code + " - " + err.message);
+    }
+  },
+
+  // --- ORDERS PAGE (orders.html) ---
+  listenOrders() {
     if (!this.vendor) return;
     db.collection("orders").limit(100).onSnapshot((snap) => {
       const all = snap.docs.map(d => ({ docId: d.id, ...d.data() }));
@@ -25,3 +577,71 @@ listenOrders() {
       this.toast("Orders Read Error: " + err.code);
     });
   },
+
+  renderOrders() {
+    const badge = document.getElementById("orderCountBadge");
+    const wrap = document.getElementById("ordersListWrap");
+    if (badge) badge.textContent = `${this.orders.length} ${this.t("ordersWord")}`;
+    if (!wrap) return;
+
+    if (!this.orders.length) {
+      wrap.innerHTML = `<div class="empty-box">${this.t("emptyOrders")}</div>`;
+      return;
+    }
+
+    wrap.innerHTML = this.orders.map(o => {
+      const st = o.status || "Confirmed • Out in 25 mins";
+      const isCancelled = st.toLowerCase().includes("cancel");
+      const isDelivered = st === "Delivered";
+
+      return `
+        <div class="ord-card">
+          <div class="ord-top">
+            <span class="ord-id">Order #${o.id || o.docId}</span>
+            <span class="ord-st ${isCancelled ? "cancelled" : ""}">${st}</span>
+          </div>
+          <div class="ord-info">
+            ${this.lang === "hi" ? "ग्राहक" : "Customer"}: <strong>${o.customer || "Customer"}</strong> • ${this.lang === "hi" ? "मोबाइल" : "Mobile"}: <strong>${o.phone || "-"}</strong><br/>
+            ${this.lang === "hi" ? "पता" : "Address"}: ${o.address || "Baharagora"} • ${o.date || ""}
+          </div>
+          <div class="ord-items">${Array.isArray(o.items) ? o.items.join(", ") : ""}</div>
+          <div class="ord-actions">
+            <strong style="font-size:14.5px; color:${isCancelled ? "var(--dng)" : "var(--emd)"};">${this.lang === "hi" ? "कुल बिल" : "Total"}: Rs. ${o.total || 0}</strong>
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <select class="st-select" onchange="BOS.updateOrderStatus('${o.docId}', this.value)">
+                <option value="Confirmed • Out in 25 mins" ${st === "Confirmed • Out in 25 mins" ? "selected" : ""}>Confirmed</option>
+                <option value="Packing Order" ${st === "Packing Order" ? "selected" : ""}>Packing Order</option>
+                <option value="Out for Delivery" ${st === "Out for Delivery" ? "selected" : ""}>Out for Delivery</option>
+                <option value="Delivered" ${st === "Delivered" ? "selected" : ""}>Delivered</option>
+                <option value="Cancelled by Store" ${isCancelled ? "selected" : ""}>Cancelled by Store</option>
+              </select>
+              ${(!isCancelled && !isDelivered)
+                ? `<button type="button" class="cancel-ord-btn" onclick="BOS.cancelOrder('${o.docId}')">${this.t("cancelOrdBtn")}</button>`
+                : ""}
+            </div>
+          </div>
+        </div>
+      `;
+    }).join("");
+  },
+
+  async updateOrderStatus(docId, newStatus) {
+    try {
+      await db.collection("orders").doc(docId).set({ status: newStatus }, { merge: true });
+      this.toast(this.lang === "hi" ? "ऑर्डर स्टेटस अपडेट हो गया" : "Order status updated");
+    } catch (err) {
+      this.toast("Status Error: " + err.code);
+    }
+  },
+
+  async cancelOrder(docId) {
+    const msg = this.lang === "hi"
+      ? "क्या आप सच में इस ऑर्डर को कैंसिल करना चाहते हैं?"
+      : "Are you sure you want to cancel this order?";
+    if (!confirm(msg)) return;
+    await this.updateOrderStatus(docId, "Cancelled by Store");
+  }
+};
+
+window.BOS = BOS;
+document.addEventListener("DOMContentLoaded", () => BOS.init());
