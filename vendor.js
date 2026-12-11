@@ -27,7 +27,7 @@ const I18N = {
     defStoreName: "आपकी दुकान का नाम",
     defStoreMeta: "'मेरी दुकान' पेज पर जाकर जानकारी भरें",
     statProds: "कुल प्रोडक्ट",
-    statOrders: "आए हुए ऑर्डर",
+    statOrders: "लाइव ऑर्डर",
     statMin: "मिनिमम ऑर्डर",
     noMin: "कोई सीमा नहीं",
     addProdTitle: "नया प्रोडक्ट जोड़ें",
@@ -44,7 +44,8 @@ const I18N = {
     btnUpdateProd: "प्रोडक्ट अपडेट करें",
     btnCancelEdit: "कैंसिल",
     myProdsTitle: "आपकी दुकान के प्रोडक्ट्स",
-    ordersTitle: "ग्राहकों के ऑर्डर",
+    liveOrdersTitle: "Current Live Orders (चालू ऑर्डर्स)",
+    pastOrdersTitle: "Past Orders (पुराने / पूरे हुए ऑर्डर्स)",
     regStoreTitle: "अपनी दुकान रजिस्टर / अपडेट करें",
     lblStoreName: "दुकान का नाम",
     lblStoreLogo: "दुकान का लोगो लिंक (Store Logo URL - Optional)",
@@ -59,10 +60,16 @@ const I18N = {
     navOrders: "ऑर्डर्स",
     navStore: "मेरी दुकान",
     emptyProds: "अभी तक कोई प्रोडक्ट नहीं जोड़ा गया है। ऊपर फॉर्म भरकर सामान जोड़ें।",
-    emptyOrders: "अभी आपकी दुकान पर कोई नया ऑर्डर नहीं आया है।",
+    emptyLiveOrders: "अभी कोई लाइव ऑर्डर नहीं है।",
+    emptyPastOrders: "अभी कोई पुराना ऑर्डर नहीं है।",
     editBtn: "एडिट",
     delBtn: "हटाएं",
-    cancelOrdBtn: "ऑर्डर कैंसिल करें",
+    cancelOrdBtn: "ऑर्डर कैंसिल",
+    callAgentBtn: "Call Delivery Agent",
+    selfDelBtn: "अपना Boy (Self)",
+    agentCalledTag: "Delivery Partner को भेजा गया",
+    selfDelTag: "Self Delivery (अपना Boy)",
+    lockedTag: "Final Locked",
     itemsWord: "सामान",
     ordersWord: "ऑर्डर"
   },
@@ -74,7 +81,7 @@ const I18N = {
     defStoreName: "Your Store Name",
     defStoreMeta: "Go to 'My Store' page to register your shop",
     statProds: "Total Products",
-    statOrders: "Total Orders",
+    statOrders: "Live Orders",
     statMin: "Min Order",
     noMin: "No Limit",
     addProdTitle: "Add New Product",
@@ -91,7 +98,8 @@ const I18N = {
     btnUpdateProd: "Update Product",
     btnCancelEdit: "Cancel",
     myProdsTitle: "Your Store Products",
-    ordersTitle: "Customer Orders",
+    liveOrdersTitle: "Current Live Orders",
+    pastOrdersTitle: "Past Orders",
     regStoreTitle: "Register / Update Your Store",
     lblStoreName: "Store Name",
     lblStoreLogo: "Store Logo Image URL (Optional)",
@@ -106,10 +114,16 @@ const I18N = {
     navOrders: "Orders",
     navStore: "My Store",
     emptyProds: "No products added yet. Use the form above to add items.",
-    emptyOrders: "No incoming orders for your store yet.",
+    emptyLiveOrders: "No active live orders right now.",
+    emptyPastOrders: "No past orders yet.",
     editBtn: "Edit",
     delBtn: "Delete",
     cancelOrdBtn: "Cancel Order",
+    callAgentBtn: "Call Delivery Agent",
+    selfDelBtn: "Self Delivery",
+    agentCalledTag: "Sent to Delivery Partner",
+    selfDelTag: "Self Delivery Boy",
+    lockedTag: "Final Locked",
     itemsWord: "items",
     ordersWord: "orders"
   }
@@ -375,6 +389,7 @@ const BOS = {
     this.renderStoreHeader();
     const products = (this.store && Array.isArray(this.store.products)) ? this.store.products : [];
     const minOrd = (this.store && this.store.minOrder) ? Number(this.store.minOrder) : 0;
+    const liveCount = this.orders.filter(o => !this.isOrderFinal(o.status)).length;
 
     const sp = document.getElementById("statProducts");
     const so = document.getElementById("statOrders");
@@ -382,7 +397,7 @@ const BOS = {
     const pb = document.getElementById("prodCountBadge");
 
     if (sp) sp.textContent = products.length;
-    if (so) so.textContent = this.orders.length;
+    if (so) so.textContent = liveCount;
     if (sm) sm.textContent = minOrd > 0 ? `Rs. ${minOrd}` : this.t("noMin");
     if (pb) pb.textContent = `${products.length} ${this.t("itemsWord")}`;
 
@@ -549,19 +564,24 @@ const BOS = {
     }
   },
 
-  // --- ORDERS PAGE (orders.html) ---
+  // --- STRICT STORE-SPECIFIC ORDERS + LOCKED STATUS + DELIVERY DISPATCH ---
+  isOrderFinal(status) {
+    const s = String(status || "").toLowerCase();
+    return s.includes("delivered") || s.includes("cancel");
+  },
+
   listenOrders() {
     if (!this.vendor) return;
-    db.collection("orders").limit(100).onSnapshot((snap) => {
-      const all = snap.docs.map(d => ({ docId: d.id, ...d.data() }));
-      const myUid = this.vendor.uid;
-      const myName = (this.store && this.store.name) ? this.store.name.trim().toLowerCase() : "";
+    const myUid = this.vendor.uid;
 
+    db.collection("orders").limit(150).onSnapshot((snap) => {
+      const all = snap.docs.map(d => ({ docId: d.id, ...d.data() }));
+
+      // Strictly match ONLY orders placed for THIS store's UID
       this.orders = all.filter(o =>
         (o.storeId === myUid) ||
         (Array.isArray(o.storeIds) && o.storeIds.includes(myUid)) ||
-        (Array.isArray(o.itemsDetailed) && o.itemsDetailed.some(it => it.storeId === myUid)) ||
-        (myName && Array.isArray(o.items) && o.items.some(it => String(it).toLowerCase().includes(myName)))
+        (Array.isArray(o.itemsDetailed) && o.itemsDetailed.some(it => it.storeId === myUid))
       );
 
       this.orders.sort((a, b) => {
@@ -570,64 +590,193 @@ const BOS = {
         return tb - ta;
       });
 
+      const liveCount = this.orders.filter(o => !this.isOrderFinal(o.status)).length;
       const so = document.getElementById("statOrders");
-      if (so) so.textContent = this.orders.length;
+      if (so) so.textContent = liveCount;
+
       if (document.body.dataset.page === "orders") this.renderOrders();
     }, (err) => {
       this.toast("Orders Read Error: " + err.code);
     });
   },
 
-  renderOrders() {
-    const badge = document.getElementById("orderCountBadge");
-    const wrap = document.getElementById("ordersListWrap");
-    if (badge) badge.textContent = `${this.orders.length} ${this.t("ordersWord")}`;
-    if (!wrap) return;
+  renderOrderCard(o) {
+    const st = o.status || "Confirmed • Out in 25 mins";
+    const isCancelled = st.toLowerCase().includes("cancel");
+    const isDelivered = st.toLowerCase().includes("delivered");
+    const isLocked = isCancelled || isDelivered;
 
-    if (!this.orders.length) {
-      wrap.innerHTML = `<div class="empty-box">${this.t("emptyOrders")}</div>`;
-      return;
+    // Show only items belonging to this store if multi-store order
+    const myUid = this.vendor ? this.vendor.uid : "";
+    let itemText = Array.isArray(o.items) ? o.items.join(", ") : "";
+    if (Array.isArray(o.itemsDetailed) && o.itemsDetailed.length > 0) {
+      const mine = o.itemsDetailed.filter(it => it.storeId === myUid);
+      if (mine.length > 0) {
+        itemText = mine.map(it => `${it.name} (${it.unit}) x${it.qty}`).join(", ");
+      }
     }
 
-    wrap.innerHTML = this.orders.map(o => {
-      const st = o.status || "Confirmed • Out in 25 mins";
-      const isCancelled = st.toLowerCase().includes("cancel");
-      const isDelivered = st === "Delivered";
+    const delMode = o.deliveryMode || "";
+    const delStatus = o.deliveryStatus || "";
 
-      return `
-        <div class="ord-card">
-          <div class="ord-top">
+    return `
+      <div class="ord-card ${isLocked ? "locked" : ""}">
+        <div class="ord-top">
+          <div>
             <span class="ord-id">Order #${o.id || o.docId}</span>
-            <span class="ord-st ${isCancelled ? "cancelled" : ""}">${st}</span>
+            ${delMode === "Delivery Partner"
+              ? `<span class="del-badge partner">${this.t("agentCalledTag")}${delStatus ? " • " + delStatus : ""}</span>`
+              : (delMode === "Self Delivery" ? `<span class="del-badge self">${this.t("selfDelTag")}</span>` : "")}
           </div>
-          <div class="ord-info">
-            ${this.lang === "hi" ? "ग्राहक" : "Customer"}: <strong>${o.customer || "Customer"}</strong> • ${this.lang === "hi" ? "मोबाइल" : "Mobile"}: <strong>${o.phone || "-"}</strong><br/>
-            ${this.lang === "hi" ? "पता" : "Address"}: ${o.address || "Baharagora"} • ${o.date || ""}
-          </div>
-          <div class="ord-items">${Array.isArray(o.items) ? o.items.join(", ") : ""}</div>
-          <div class="ord-actions">
-            <strong style="font-size:14.5px; color:${isCancelled ? "var(--dng)" : "var(--emd)"};">${this.lang === "hi" ? "कुल बिल" : "Total"}: Rs. ${o.total || 0}</strong>
-            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-              <select class="st-select" onchange="BOS.updateOrderStatus('${o.docId}', this.value)">
-                <option value="Confirmed • Out in 25 mins" ${st === "Confirmed • Out in 25 mins" ? "selected" : ""}>Confirmed</option>
-                <option value="Packing Order" ${st === "Packing Order" ? "selected" : ""}>Packing Order</option>
-                <option value="Out for Delivery" ${st === "Out for Delivery" ? "selected" : ""}>Out for Delivery</option>
-                <option value="Delivered" ${st === "Delivered" ? "selected" : ""}>Delivered</option>
-                <option value="Cancelled by Store" ${isCancelled ? "selected" : ""}>Cancelled by Store</option>
-              </select>
-              ${(!isCancelled && !isDelivered)
-                ? `<button type="button" class="cancel-ord-btn" onclick="BOS.cancelOrder('${o.docId}')">${this.t("cancelOrdBtn")}</button>`
-                : ""}
+          <span class="ord-st ${isCancelled ? "cancelled" : (isDelivered ? "delivered" : "")}">${st}</span>
+        </div>
+
+        <div class="ord-body-grid">
+          <div class="ord-left">
+            <div class="ord-info">
+              ${this.lang === "hi" ? "ग्राहक" : "Customer"}: <strong>${o.customer || "Customer"}</strong> • ${this.lang === "hi" ? "मोबाइल" : "Mobile"}: <a href="tel:${o.phone || ""}" style="color:var(--em);font-weight:800">${o.phone || "-"}</a><br/>
+              ${this.lang === "hi" ? "पता" : "Address"}: ${o.address || "Baharagora"} • ${o.date || ""}
             </div>
+            <div class="ord-items">${itemText}</div>
+            <strong style="font-size:14.5px; color:${isCancelled ? "var(--dng)" : "var(--emd)"};">
+              ${this.lang === "hi" ? "कुल बिल" : "Total"}: Rs. ${o.total || 0}
+            </strong>
+          </div>
+
+          <!-- RIGHT SIDE DELIVERY AGENT & STATUS CONTROLS -->
+          <div class="ord-right">
+            ${isLocked
+              ? `<div class="locked-pill">${this.t("lockedTag")}</div>`
+              : `
+                <button type="button" class="agent-btn ${delMode === "Delivery Partner" ? "sent" : ""}" onclick="BOS.requestDeliveryAgent('${o.docId}')">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+                    <rect x="1" y="3" width="15" height="13"></rect>
+                    <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+                    <circle cx="5.5" cy="18.5" r="2.5"></circle>
+                    <circle cx="18.5" cy="18.5" r="2.5"></circle>
+                  </svg>
+                  <span>${this.t("callAgentBtn")}</span>
+                </button>
+
+                <button type="button" class="self-btn ${delMode === "Self Delivery" ? "active" : ""}" onclick="BOS.assignSelfDelivery('${o.docId}')">
+                  <span>${this.t("selfDelBtn")}</span>
+                </button>
+
+                <select class="st-select" onchange="BOS.updateOrderStatus('${o.docId}', this.value)">
+                  <option value="Confirmed • Out in 25 mins" ${st === "Confirmed • Out in 25 mins" ? "selected" : ""}>Confirmed</option>
+                  <option value="Packing Order" ${st === "Packing Order" ? "selected" : ""}>Packing Order</option>
+                  <option value="Out for Delivery" ${st === "Out for Delivery" ? "selected" : ""}>Out for Delivery</option>
+                  <option value="Delivered">Delivered (Final)</option>
+                </select>
+
+                <button type="button" class="cancel-ord-btn" onclick="BOS.cancelOrder('${o.docId}')">
+                  ${this.t("cancelOrdBtn")}
+                </button>
+              `
+            }
           </div>
         </div>
-      `;
-    }).join("");
+      </div>
+    `;
+  },
+
+  renderOrders() {
+    const liveOrders = this.orders.filter(o => !this.isOrderFinal(o.status));
+    const pastOrders = this.orders.filter(o => this.isOrderFinal(o.status));
+
+    const liveBadge = document.getElementById("liveOrderBadge");
+    const pastBadge = document.getElementById("pastOrderBadge");
+    const liveWrap = document.getElementById("liveOrdersWrap");
+    const pastWrap = document.getElementById("pastOrdersWrap");
+
+    if (liveBadge) liveBadge.textContent = `${liveOrders.length} ${this.t("ordersWord")}`;
+    if (pastBadge) pastBadge.textContent = `${pastOrders.length} ${this.t("ordersWord")}`;
+
+    if (liveWrap) {
+      liveWrap.innerHTML = liveOrders.length
+        ? liveOrders.map(o => this.renderOrderCard(o)).join("")
+        : `<div class="empty-box">${this.t("emptyLiveOrders")}</div>`;
+    }
+
+    if (pastWrap) {
+      pastWrap.innerHTML = pastOrders.length
+        ? pastOrders.map(o => this.renderOrderCard(o)).join("")
+        : `<div class="empty-box">${this.t("emptyPastOrders")}</div>`;
+    }
+  },
+
+  // Dispatch order to Delivery Partner Site with this Store's exact details
+  async requestDeliveryAgent(docId) {
+    const ord = this.orders.find(o => o.docId === docId);
+    if (!ord || this.isOrderFinal(ord.status)) return;
+
+    const storeName = (this.store && this.store.name) ? this.store.name : this.vendor.ownerName;
+    const storeArea = (this.store && this.store.area) ? this.store.area : "Baharagora";
+    const storePhone = (this.store && this.store.phone) ? this.store.phone : "";
+
+    try {
+      await db.collection("orders").doc(docId).set({
+        deliveryRequested: true,
+        deliveryMode: "Delivery Partner",
+        deliveryStatus: "Waiting for Delivery Boy",
+        pickupStoreId: this.vendor.uid,
+        pickupStoreName: storeName,
+        pickupStoreArea: storeArea,
+        pickupStorePhone: storePhone,
+        deliveryRequestedAt: firebase.firestore.FieldValue.serverTimestamp()
+      }, { merge: true });
+
+      this.toast(this.lang === "hi"
+        ? "Delivery Partner साइट पर ऑर्डर भेज दिया गया!"
+        : "Order dispatched to Delivery Partner site!");
+    } catch (err) {
+      this.toast("Dispatch Error: " + err.code);
+    }
+  },
+
+  // Use Store's Own Delivery Boy
+  async assignSelfDelivery(docId) {
+    const ord = this.orders.find(o => o.docId === docId);
+    if (!ord || this.isOrderFinal(ord.status)) return;
+
+    try {
+      await db.collection("orders").doc(docId).set({
+        deliveryRequested: false,
+        deliveryMode: "Self Delivery",
+        deliveryStatus: "Store Delivery Boy Assigned",
+        status: "Out for Delivery"
+      }, { merge: true });
+
+      this.toast(this.lang === "hi"
+        ? "अपना डिलीवरी बॉय सेट किया गया (Out for Delivery)"
+        : "Self delivery assigned (Out for Delivery)");
+    } catch (err) {
+      this.toast("Update Error: " + err.code);
+    }
   },
 
   async updateOrderStatus(docId, newStatus) {
+    const ord = this.orders.find(o => o.docId === docId);
+    if (!ord || this.isOrderFinal(ord.status)) {
+      this.toast(this.lang === "hi" ? "यह ऑर्डर लॉक हो चुका है" : "This order is already locked");
+      return;
+    }
+
+    if (this.isOrderFinal(newStatus)) {
+      const confirmMsg = this.lang === "hi"
+        ? `क्या आप इस ऑर्डर को '${newStatus}' करना चाहते हैं? इसके बाद यह लॉक हो जाएगा और बदला नहीं जा सकेगा।`
+        : `Mark this order as '${newStatus}'? Once finalized, it cannot be changed again.`;
+      if (!confirm(confirmMsg)) {
+        this.renderOrders();
+        return;
+      }
+    }
+
     try {
-      await db.collection("orders").doc(docId).set({ status: newStatus }, { merge: true });
+      await db.collection("orders").doc(docId).set({
+        status: newStatus,
+        finalizedAt: this.isOrderFinal(newStatus) ? firebase.firestore.FieldValue.serverTimestamp() : null
+      }, { merge: true });
       this.toast(this.lang === "hi" ? "ऑर्डर स्टेटस अपडेट हो गया" : "Order status updated");
     } catch (err) {
       this.toast("Status Error: " + err.code);
@@ -635,10 +784,6 @@ const BOS = {
   },
 
   async cancelOrder(docId) {
-    const msg = this.lang === "hi"
-      ? "क्या आप सच में इस ऑर्डर को कैंसिल करना चाहते हैं?"
-      : "Are you sure you want to cancel this order?";
-    if (!confirm(msg)) return;
     await this.updateOrderStatus(docId, "Cancelled by Store");
   }
 };
