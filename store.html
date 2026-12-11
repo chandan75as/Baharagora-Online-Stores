@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/><meta name="theme-color" content="#0B111E"/>
+<title>My Store - Baharagora Online Stores</title>
+<style>
+:root{--obs:#0B111E;--obs2:#131C2E;--emd:#064E3B;--em:#047857;--emt:#ECFDF5;--bg:#F8FAFC;--w:#FFFFFF;--txt:#0F172A;--mut:#64748B;--bd:#E2E8F0;--sh:0 2px 10px rgba(11,17,30,.06)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;background:var(--bg);color:var(--txt);line-height:1.45;padding-bottom:84px}
+a{text-decoration:none;color:inherit}
+.hd{position:sticky;top:0;z-index:120;background:linear-gradient(180deg,var(--obs),var(--obs2));color:var(--w);box-shadow:0 6px 20px rgba(11,17,30,.22)}
+.hdi{max-width:1000px;margin:0 auto;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.bl{display:flex;align-items:center;gap:9px}
+.logo{height:38px;width:38px;border-radius:10px;background:rgba(255,255,255,.08);border:1px solid rgba(16,185,129,.45);padding:4px}
+.logo img{width:100%;height:100%;object-fit:contain;display:block}
+.bt{font-size:15px;font-weight:800}.bs{font-size:11px;color:#6EE7B7}
+.hd-act{display:flex;gap:6px}
+.lbtn{background:rgba(16,185,129,.18);border:1px solid rgba(16,185,129,.45);color:#A7F3D0;font-size:11.5px;font-weight:800;padding:7px 10px;border-radius:9px;cursor:pointer}
+.obtn{background:rgba(220,38,38,.16);border:1px solid rgba(248,113,113,.4);color:#FCA5A5;font-size:11.5px;font-weight:700;padding:7px 10px;border-radius:9px;cursor:pointer}
+.ct{max-width:760px;margin:0 auto;padding:16px 12px 24px}
+.shero{background:linear-gradient(135deg,var(--obs),var(--emd));color:var(--w);border-radius:20px;padding:18px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.shero-logo{width:56px;height:56px;border-radius:15px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0}
+.shero-logo svg{width:34px;height:34px}
+.lpill{display:inline-block;font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;background:rgba(16,185,129,.2);border:1px solid rgba(16,185,129,.45);color:#A7F3D0;margin-bottom:6px}
+.lpill.pending{background:rgba(245,158,11,.2);border-color:rgba(245,158,11,.45);color:#FDE68A}
+.box{background:var(--w);border:1px solid var(--bd);border-radius:18px;padding:16px;box-shadow:var(--sh)}
+.stt{font-size:16px;font-weight:800;margin-bottom:12px}
+.fg{margin-bottom:11px}.fl{display:block;font-size:12px;font-weight:700;color:var(--mut);margin-bottom:4px}
+.finp,.fsel{width:100%;padding:11px 12px;border-radius:11px;border:1px solid var(--bd);font-size:13.5px;background:var(--bg);outline:none}
+.iwrap{display:flex;align-items:center;gap:10px}
+.iprev{width:46px;height:46px;border-radius:11px;border:1px solid var(--bd);background:var(--bg);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0}
+.iprev img{width:100%;height:100%;object-fit:cover;display:none}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pbtn{width:100%;background:var(--em);color:var(--w);border:none;padding:13px;border-radius:12px;font-size:14px;font-weight:800;cursor:pointer;margin-top:4px}
+.bnav{position:fixed;bottom:0;left:0;right:0;z-index:160;background:var(--w);border-top:1px solid var(--bd);box-shadow:0 -4px 20px rgba(11,17,30,.08);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+.bni{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.nbtn{border-radius:12px;padding:7px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--mut);font-size:11.5px;font-weight:700}
+.nbtn.a{color:var(--emd);background:var(--emt)}.nbtn.a svg{stroke:var(--em)}
+.toast{position:fixed;bottom:78px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--obs);color:var(--w);padding:9px 18px;border-radius:999px;font-size:12.5px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:300;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body data-page="store">
+  <header class="hd"><div class="hdi">
+    <div class="bl">
+      <div class="logo"><img src="https://iili.io/oIW0Ilj.png" alt="Logo"/></div>
+      <div><div class="bt">Baharagora Online Stores</div><div class="bs" id="vendorOwnerLabel">Store Settings</div></div>
+    </div>
+    <div class="hd-act">
+      <button type="button" class="lbtn" onclick="BOS.toggleLang()"><span id="langBtnText">English</span></button>
+      <button type="button" class="obtn" id="logoutBtn" onclick="BOS.logout()">लॉगआउट</button>
+    </div>
+  </div></header>
+
+  <main class="ct">
+    <div class="shero">
+      <div>
+        <span class="lpill pending" id="storeLiveBadge">दुकान रजिस्टर होना बाकी है</span>
+        <h1 style="font-size:18px;font-weight:800;margin-bottom:3px" id="heroStoreName">आपकी दुकान का नाम</h1>
+        <p style="font-size:12px;color:#CBD5E1" id="heroStoreMeta">नीचे अपनी दुकान की जानकारी भरकर लाइव करें</p>
+      </div>
+      <div class="shero-logo" id="heroStoreLogo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#6EE7B7" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </div>
+    </div>
+
+    <div class="box">
+      <h2 class="stt" data-i18n="regStoreTitle">अपनी दुकान रजिस्टर / अपडेट करें</h2>
+      <form onsubmit="BOS.saveStore(event)">
+        <div class="fg"><label class="fl" data-i18n="lblStoreName">दुकान का नाम</label><input id="sName" class="finp" placeholder="e.g. Shaw General Store" required/></div>
+
+        <div class="fg">
+          <label class="fl" data-i18n="lblStoreLogo">दुकान का लोगो लिंक (Store Logo URL - Optional)</label>
+          <div class="iwrap">
+            <input id="sLogo" type="url" class="finp" placeholder="https://iili.io/your-store-logo.png" oninput="BOS.previewStoreLogo(this.value)"/>
+            <div class="iprev">
+              <svg id="sLogoPrevSvg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              <img id="sLogoPrevImg" alt="Store Logo"/>
+            </div>
+          </div>
+        </div>
+
+        <div class="r2">
+          <div class="fg">
+            <label class="fl" data-i18n="lblStoreCat">दुकान की कैटेगरी</label>
+            <select id="sCat" class="fsel" required>
+              <option value="Grocery">Grocery / Kirana</option>
+              <option value="Bakery">Bakery / Sweets</option>
+              <option value="Beverages">Water &amp; Drinks</option>
+              <option value="Pharmacy">Medical / Pharmacy</option>
+              <option value="Fresh">Fresh Fruits &amp; Veggies</option>
+              <option value="Electronics">Electronics</option>
+            </select>
+          </div>
+          <div class="fg"><label class="fl" data-i18n="lblStorePhone">दुकानदार मोबाइल नंबर</label><input id="sPhone" type="tel" pattern="[0-9]{10}" maxlength="10" class="finp" placeholder="10 digit mobile" required/></div>
+        </div>
+        <div class="r2">
+          <div class="fg"><label class="fl" data-i18n="lblStoreArea">बहरागोड़ा में पता (Area)</label><input id="sArea" class="finp" placeholder="e.g. Patpur, Main Road" required/></div>
+          <div class="fg"><label class="fl" data-i18n="lblDelTime">डिलीवरी समय</label><input id="sTime" class="finp" value="25 mins" required/></div>
+        </div>
+        <div class="r2">
+          <div class="fg"><label class="fl" data-i18n="lblMinOrder">मिनिमम ऑर्डर (Rs. - 0 = कोई सीमा नहीं)</label><input id="sMinOrder" type="number" min="0" class="finp" value="0" placeholder="e.g. 100"/></div>
+          <div class="fg">
+            <label class="fl" data-i18n="lblStoreColor">स्टोर कार्ड का रंग</label>
+            <select id="sTheme" class="fsel">
+              <option value="linear-gradient(135deg,#064E3B,#10B981)">Emerald Green</option>
+              <option value="linear-gradient(135deg,#78350F,#F59E0B)">Amber Gold</option>
+              <option value="linear-gradient(135deg,#0F172A,#0284C7)">Ocean Blue</option>
+              <option value="linear-gradient(135deg,#9A3412,#FB923C)">Warm Orange</option>
+              <option value="linear-gradient(135deg,#0B111E,#475569)">Obsidian Slate</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="pbtn" data-i18n="btnSaveStore">दुकान सेव और लाइव करें</button>
+      </form>
+    </div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <nav class="bnav"><div class="bni">
+    <a class="nbtn" href="home.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg><span data-i18n="navHome">प्रोडक्ट्स</span></a>
+    <a class="nbtn" href="orders.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><span data-i18n="navOrders">ऑर्डर्स</span></a>
+    <a class="nbtn a" href="store.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span data-i18n="navStore">मेरी दुकान</span></a>
+  </div></nav>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="vendor.js?v=2"></script>
+</body>
+</html>
