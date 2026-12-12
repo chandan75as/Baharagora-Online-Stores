@@ -1,3 +1,5 @@
+const FREEIMAGE_API_KEY = "6d207e02198a847aa98d0a2a901485a5";
+
 const firebaseConfig = {
   apiKey: "AIzaSyDJpAJnpDwmgoTKFQfPcM-_viLC_2PsIBs",
   authDomain: "baharagora-market.firebaseapp.com",
@@ -33,7 +35,7 @@ const I18N = {
     addProdTitle: "नया प्रोडक्ट जोड़ें",
     editProdTitle: "प्रोडक्ट एडिट करें",
     lblProdName: "प्रोडक्ट का नाम",
-    lblImgUrl: "प्रोडक्ट फोटो लिंक (Image URL - Optional)",
+    lblImgUrl: "प्रोडक्ट फोटो (दाईं ओर बॉक्स दबाकर अपलोड करें या लिंक डालें)",
     lblUnit: "मात्रा / पैक (Unit)",
     lblSinglePrice: "1 पीस की कीमत (Rs.)",
     bulkTitle: "ज्यादा पीस लेने पर छूट (Bulk Offer - Optional)",
@@ -87,7 +89,7 @@ const I18N = {
     addProdTitle: "Add New Product",
     editProdTitle: "Edit Product",
     lblProdName: "Product Name",
-    lblImgUrl: "Product Image URL (Optional)",
+    lblImgUrl: "Product Photo (Tap box on right to upload or paste URL)",
     lblUnit: "Pack Size / Unit",
     lblSinglePrice: "1 Piece Price (Rs.)",
     bulkTitle: "Bulk Quantity Offer (Optional)",
@@ -135,6 +137,7 @@ const BOS = {
   store: null,
   orders: [],
   editingProdId: null,
+  isUploadingImg: false,
 
   t(k) {
     return (I18N[this.lang] && I18N[this.lang][k]) || I18N.hi[k] || k;
@@ -302,6 +305,102 @@ const BOS = {
     }
   },
 
+  // Compress mobile photo on canvas so Freeimage.host upload is super fast
+  compressImageToBase64(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxDim = 900;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) {
+              h = Math.round((h * maxDim) / w);
+              w = maxDim;
+            } else {
+              w = Math.round((w * maxDim) / h);
+              h = maxDim;
+            }
+          }
+          const canvas = document.createElement("canvas");
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, w, h);
+          const dataUrl = canvas.toDataURL("image/jpeg", 0.85);
+          const base64Only = dataUrl.split(",")[1];
+          resolve(base64Only);
+        };
+        img.onerror = () => reject(new Error("Invalid image file"));
+        img.src = ev.target.result;
+      };
+      reader.onerror = () => reject(new Error("Failed to read file"));
+      reader.readAsDataURL(file);
+    });
+  },
+
+  async uploadProductImage(fileInput) {
+    const file = fileInput && fileInput.files && fileInput.files[0];
+    if (!file) return;
+
+    const box = document.getElementById("imgUploadBox");
+    const badge = document.getElementById("upBadgeTxt");
+    const subBtn = document.getElementById("prodSubmitBtn");
+    const urlInp = document.getElementById("pImgUrl");
+
+    this.isUploadingImg = true;
+    if (box) box.classList.add("uploading");
+    if (badge) badge.textContent = "...";
+    if (subBtn) subBtn.disabled = true;
+
+    this.toast(this.lang === "hi" ? "फोटो अपलोड हो रही है..." : "Uploading photo...");
+
+    try {
+      const base64Image = await this.compressImageToBase64(file);
+      const endpoint = "https://freeimage.host/api/1/upload";
+
+      const buildForm = () => {
+        const fd = new FormData();
+        fd.append("key", FREEIMAGE_API_KEY);
+        fd.append("action", "upload");
+        fd.append("source", base64Image);
+        fd.append("format", "json");
+        return fd;
+      };
+
+      let resData = null;
+      try {
+        const directRes = await fetch(endpoint, { method: "POST", body: buildForm() });
+        resData = await directRes.json();
+      } catch (corsErr) {
+        // Fallback through CORS relay if mobile browser blocks cross-origin POST
+        const proxyUrl = "https://corsproxy.io/?" + encodeURIComponent(endpoint);
+        const proxyRes = await fetch(proxyUrl, { method: "POST", body: buildForm() });
+        resData = await proxyRes.json();
+      }
+
+      const uploadedUrl = resData && resData.image && (resData.image.url || resData.image.display_url);
+      if (!uploadedUrl) {
+        const errMsg = (resData && resData.error && resData.error.message) || "Upload failed";
+        throw new Error(errMsg);
+      }
+
+      if (urlInp) urlInp.value = uploadedUrl;
+      this.previewImg(uploadedUrl);
+      this.toast(this.lang === "hi" ? "फोटो अपलोड हो गई!" : "Photo uploaded!");
+    } catch (err) {
+      this.toast((this.lang === "hi" ? "अपलोड त्रुटि: " : "Upload Error: ") + (err.message || "Try again"));
+    } finally {
+      this.isUploadingImg = false;
+      if (box) box.classList.remove("uploading");
+      if (badge) badge.textContent = "UPLOAD";
+      if (subBtn) subBtn.disabled = false;
+      fileInput.value = "";
+    }
+  },
+
   previewImg(url) {
     const img = document.getElementById("imgPreviewTag");
     const svg = document.getElementById("imgPreviewSvg");
@@ -445,6 +544,10 @@ const BOS = {
 
   async saveProduct(e) {
     e.preventDefault();
+    if (this.isUploadingImg) {
+      this.toast(this.lang === "hi" ? "कृपया फोटो अपलोड पूरा होने दें" : "Please wait for image upload to finish");
+      return;
+    }
     if (!this.vendor) return;
     if (!this.store || !this.store.name) {
       this.toast(this.lang === "hi" ? "पहले 'मेरी दुकान' पेज पर दुकान रजिस्टर करें" : "Register your store on 'My Store' page first");
@@ -577,7 +680,6 @@ const BOS = {
     db.collection("orders").limit(150).onSnapshot((snap) => {
       const all = snap.docs.map(d => ({ docId: d.id, ...d.data() }));
 
-      // Strictly match ONLY orders placed for THIS store's UID
       this.orders = all.filter(o =>
         (o.storeId === myUid) ||
         (Array.isArray(o.storeIds) && o.storeIds.includes(myUid)) ||
@@ -606,7 +708,6 @@ const BOS = {
     const isDelivered = st.toLowerCase().includes("delivered");
     const isLocked = isCancelled || isDelivered;
 
-    // Show only items belonging to this store if multi-store order
     const myUid = this.vendor ? this.vendor.uid : "";
     let itemText = Array.isArray(o.items) ? o.items.join(", ") : "";
     if (Array.isArray(o.itemsDetailed) && o.itemsDetailed.length > 0) {
@@ -643,7 +744,6 @@ const BOS = {
             </strong>
           </div>
 
-          <!-- RIGHT SIDE DELIVERY AGENT & STATUS CONTROLS -->
           <div class="ord-right">
             ${isLocked
               ? `<div class="locked-pill">${this.t("lockedTag")}</div>`
@@ -705,7 +805,6 @@ const BOS = {
     }
   },
 
-  // Dispatch order to Delivery Partner Site with this Store's exact details
   async requestDeliveryAgent(docId) {
     const ord = this.orders.find(o => o.docId === docId);
     if (!ord || this.isOrderFinal(ord.status)) return;
@@ -734,7 +833,6 @@ const BOS = {
     }
   },
 
-  // Use Store's Own Delivery Boy
   async assignSelfDelivery(docId) {
     const ord = this.orders.find(o => o.docId === docId);
     if (!ord || this.isOrderFinal(ord.status)) return;
