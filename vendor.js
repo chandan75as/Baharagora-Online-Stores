@@ -1,4 +1,4 @@
-const FREEIMAGE_API_KEY = "6d207e02198a847aa98d0a2a901485a5";
+const IMGBB_API_KEY = "YAHAN_APNI_IMGBB_KEY_DALEIN";
 
 const firebaseConfig = {
   apiKey: "AIzaSyDJpAJnpDwmgoTKFQfPcM-_viLC_2PsIBs",
@@ -356,6 +356,12 @@ const BOS = {
     const file = fileInput && fileInput.files && fileInput.files[0];
     if (!file) return;
 
+    if (!IMGBB_API_KEY || IMGBB_API_KEY.includes("YAHAN_APNI")) {
+      this.setImgStatus("Pehle vendor.js mein apni ImgBB API key dalein.", true);
+      fileInput.value = "";
+      return;
+    }
+
     const box = document.getElementById("imgUploadBox");
     const badge = document.getElementById("upBadgeTxt");
     const subBtn = document.getElementById("prodSubmitBtn");
@@ -369,50 +375,22 @@ const BOS = {
 
     try {
       const base64Image = await this.compressImageToBase64(file);
-      const targetUrl = "https://freeimage.host/api/1/upload";
+      this.setImgStatus(this.lang === "hi" ? "फोटो अपलोड हो रही है..." : "Uploading photo...");
 
-      const makeForm = () => {
-        const fd = new FormData();
-        fd.append("key", FREEIMAGE_API_KEY);
-        fd.append("action", "upload");
-        fd.append("source", base64Image);
-        fd.append("format", "json");
-        return fd;
-      };
+      const fd = new FormData();
+      fd.append("key", IMGBB_API_KEY);
+      fd.append("image", base64Image);
 
-      const routes = [
-        targetUrl,
-        "https://api.codetabs.com/v1/proxy/?quest=" + encodeURIComponent(targetUrl),
-        "https://corsproxy.io/?url=" + encodeURIComponent(targetUrl)
-      ];
+      const res = await fetch("https://api.imgbb.com/1/upload", {
+        method: "POST",
+        body: fd
+      });
+      const data = await res.json();
 
-      let uploadedUrl = "";
-      let lastError = "CORS / Network blocked";
-
-      for (let i = 0; i < routes.length; i++) {
-        this.setImgStatus(
-          this.lang === "hi"
-            ? `सर्वर पर अपलोड हो रहा है (प्रयास ${i + 1}/${routes.length})...`
-            : `Uploading to server (Attempt ${i + 1}/${routes.length})...`
-        );
-        try {
-          const res = await fetch(routes[i], { method: "POST", body: makeForm() });
-          const data = await res.json();
-          const link = data && data.image && (data.image.url || data.image.display_url);
-          if (link) {
-            uploadedUrl = link;
-            break;
-          }
-          if (data && data.error && data.error.message) {
-            lastError = data.error.message;
-          }
-        } catch (e) {
-          lastError = e.message || "Blocked by browser";
-        }
-      }
-
+      const uploadedUrl = data && data.data && (data.data.display_url || data.data.url);
       if (!uploadedUrl) {
-        throw new Error(lastError);
+        const errMsg = (data && data.error && data.error.message) || "Upload failed";
+        throw new Error(errMsg);
       }
 
       if (urlInp) urlInp.value = uploadedUrl;
@@ -421,9 +399,7 @@ const BOS = {
       this.toast(this.lang === "hi" ? "फोटो अपलोड हो गई!" : "Photo uploaded!");
     } catch (err) {
       this.setImgStatus(
-        (this.lang === "hi" ? "अपलोड फेल: " : "Upload Failed: ") +
-        err.message +
-        (this.lang === "hi" ? " (आप सीधे लिंक भी पेस्ट कर सकते हैं)" : " (You can paste URL directly)"),
+        (this.lang === "hi" ? "अपलोड फेल: " : "Upload Failed: ") + err.message,
         true
       );
     } finally {
@@ -652,7 +628,6 @@ const BOS = {
     }
   },
 
-  // --- STORE PROFILE PAGE (store.html) ---
   fillStorePage() {
     this.renderStoreHeader();
     if (!this.store) return;
@@ -703,7 +678,6 @@ const BOS = {
     }
   },
 
-  // --- STRICT STORE-SPECIFIC ORDERS + LOCKED STATUS + DELIVERY DISPATCH ---
   isOrderFinal(status) {
     const s = String(status || "").toLowerCase();
     return s.includes("delivered") || s.includes("cancel");
