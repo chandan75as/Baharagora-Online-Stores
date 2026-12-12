@@ -184,7 +184,6 @@ const BOS = {
       return;
     }
 
-    // Watch #pImgUrl so whenever Freeimage.host plugin inserts a URL, thumbnail preview updates automatically
     if (page === "home") {
       setInterval(() => {
         const inp = document.getElementById("pImgUrl");
@@ -309,7 +308,7 @@ const BOS = {
         (minOrd > 0 ? ` • Min: Rs. ${minOrd}` : "");
       if (heroLogoBox) {
         heroLogoBox.innerHTML = this.store.logo
-          ? `<img src="${this.store.logo}" alt="${this.store.name}" style="width:100%;height:100%;object-fit:cover;border-radius:14px" onerror="this.parentElement.innerHTML='${DEFAULT_STORE_SVG.replace(/'/g, "\\'")}'"/>`
+          ? `<img src="${this.store.logo}" alt="${this.store.name}" style="width:100%;height:100%;object-fit:cover;border-radius:14px" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='flex'"/><span style="display:none;width:100%;height:100%;align-items:center;justify-content:center">${DEFAULT_STORE_SVG}</span>`
           : DEFAULT_STORE_SVG;
       }
     } else {
@@ -441,7 +440,7 @@ const BOS = {
           <div class="prod-left">
             <div class="prod-thumb">
               ${p.image
-                ? `<img src="${p.image}" alt="${p.name}" onerror="this.outerHTML='${FALLBACK_PROD_SVG.replace(/'/g, "\\'")}'" />`
+                ? `<img src="${p.image}" alt="${p.name}" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='flex'" /><span style="display:none;align-items:center;justify-content:center">${FALLBACK_PROD_SVG}</span>`
                 : FALLBACK_PROD_SVG}
             </div>
             <div style="min-width:0;">
