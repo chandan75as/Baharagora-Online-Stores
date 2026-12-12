@@ -1,4 +1,4 @@
-const IMGBB_API_KEY = "YAHAN_APNI_IMGBB_KEY_DALEIN";
+const IMGBB_API_KEY = "6d207e02198a847aa98d0a2a901485a5";
 
 const firebaseConfig = {
   apiKey: "AIzaSyDJpAJnpDwmgoTKFQfPcM-_viLC_2PsIBs",
