@@ -31,18 +31,22 @@ a{text-decoration:none;color:inherit}
 .stt{font-size:16px;font-weight:800}.bcnt{font-size:11.5px;font-weight:800;color:var(--em);background:var(--emt);padding:3px 10px;border-radius:999px}
 .fg{margin-bottom:11px}.fl{display:block;font-size:12px;font-weight:700;color:var(--mut);margin-bottom:4px}
 .finp{width:100%;padding:11px 12px;border-radius:11px;border:1px solid var(--bd);font-size:13.5px;background:var(--bg);outline:none}
+.finp:focus{border-color:var(--eml);background:var(--w)}
 .r2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.iwrap{display:flex;align-items:center;gap:10px}
-.iprev{width:44px;height:44px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0}
+.iwrap{display:flex;align-items:center;gap:8px}
+.iprev{position:relative;width:48px;height:48px;border-radius:11px;border:1.5px dashed var(--em);background:var(--emt);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;cursor:pointer}
 .iprev img{width:100%;height:100%;object-fit:cover;display:none}
+.iprev.uploading{opacity:.65;pointer-events:none;border-style:solid}
+.up-badge{position:absolute;bottom:0;left:0;right:0;background:rgba(6,78,59,.88);color:var(--w);font-size:8.5px;font-weight:800;text-align:center;padding:1px 0;letter-spacing:.2px}
 .tbox{background:var(--emt);border:1px dashed rgba(4,120,87,.35);border-radius:13px;padding:11px 12px;margin-bottom:11px}
 .chk{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;margin:4px 0 13px;cursor:pointer}
 .chk input{width:17px;height:17px;accent-color:var(--em)}
 .form-btns{display:flex;gap:8px}
 .pbtn{flex:1;background:var(--em);color:var(--w);border:none;padding:13px;border-radius:12px;font-size:14px;font-weight:800;cursor:pointer}
+.pbtn:disabled{opacity:.6;cursor:not-allowed}
 .cbtn{display:none;align-items:center;justify-content:center;background:#E2E8F0;color:var(--txt);border:none;padding:13px 16px;border-radius:12px;font-size:13.5px;font-weight:800;cursor:pointer}
-.plist{display:grid;grid-template-columns:1fr;gap:10px}
-@media(min-width:640px){.plist{grid-template-columns:1fr 1fr}}
+.prod-list,.plist{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:640px){.prod-list,.plist{grid-template-columns:1fr 1fr}}
 .prod-item{background:var(--bg);border:1px solid var(--bd);border-radius:14px;padding:11px;display:flex;align-items:center;justify-content:space-between;gap:8px}
 .prod-left{display:flex;align-items:center;gap:10px;min-width:0}
 .prod-thumb{width:52px;height:52px;border-radius:11px;background:var(--w);border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0}
@@ -97,10 +101,15 @@ a{text-decoration:none;color:inherit}
       <form onsubmit="BOS.saveProduct(event)">
         <div class="fg"><label class="fl" data-i18n="lblProdName">प्रोडक्ट का नाम</label><input id="pName" class="finp" placeholder="e.g. Miniket Rice, Mustard Oil" required/></div>
         <div class="fg">
-          <label class="fl" data-i18n="lblImgUrl">प्रोडक्ट फोटो लिंक (Image URL - Optional)</label>
+          <label class="fl" data-i18n="lblImgUrl">प्रोडक्ट फोटो (दाईं ओर बॉक्स दबाकर अपलोड करें या लिंक डालें)</label>
           <div class="iwrap">
-            <input id="pImgUrl" type="url" class="finp" placeholder="https://iili.io/example.png" oninput="BOS.previewImg(this.value)"/>
-            <div class="iprev"><svg id="imgPreviewSvg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><img id="imgPreviewTag" alt="Preview"/></div>
+            <input id="pImgUrl" type="url" class="finp" placeholder="Photo upload karein ya URL dalein" oninput="BOS.previewImg(this.value)"/>
+            <input id="pImgFile" type="file" accept="image/*" style="display:none" onchange="BOS.uploadProductImage(this)"/>
+            <div class="iprev" id="imgUploadBox" onclick="document.getElementById('pImgFile').click()" title="Gallery se photo upload karein">
+              <svg id="imgPreviewSvg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <img id="imgPreviewTag" alt="Preview"/>
+              <span class="up-badge" id="upBadgeTxt">UPLOAD</span>
+            </div>
           </div>
         </div>
         <div class="r2">
@@ -139,6 +148,6 @@ a{text-decoration:none;color:inherit}
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-  <script src="vendor.js?v=2"></script>
+  <script src="vendor.js?v=3"></script>
 </body>
 </html>
