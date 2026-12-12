@@ -102,7 +102,8 @@ a{text-decoration:none;color:inherit}
           <label class="fl" data-i18n="lblImgUrl">प्रोडक्ट फोटो (दाईं ओर UPLOAD बटन दबाकर अपलोड करें या लिंक डालें)</label>
           <div class="iwrap">
             <input id="pImgUrl" type="url" class="finp" placeholder="UPLOAD dabayein ya image link paste karein" oninput="BOS.previewImg(this.value)" onchange="BOS.previewImg(this.value)"/>
-            <button type="button" class="iprev" id="imgUploadBox" data-chevereto-pup-trigger data-target="#pImgUrl" title="Upload Photo">
+            <button type="button" id="pupHiddenTrigger" data-chevereto-pup-trigger data-target="#pImgUrl" style="display:none"></button>
+            <button type="button" class="iprev" id="imgUploadBox" onclick="document.getElementById('pupHiddenTrigger').click()" title="Upload Photo">
               <svg id="imgPreviewSvg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
               <img id="imgPreviewTag" alt="Preview"/>
               <span class="up-badge">UPLOAD</span>
@@ -142,12 +143,10 @@ a{text-decoration:none;color:inherit}
     <a class="nbtn" href="store.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span data-i18n="navStore">मेरी दुकान</span></a>
   </div></nav>
 
-  <!-- Freeimage.host Official Popup Upload Plugin -->
   <script async src="https://freeimage.host/sdk/pup.js" data-url="https://freeimage.host/upload" data-auto-insert="direct-links"></script>
-
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-  <script src="vendor.js?v=5"></script>
+  <script src="vendor.js?v=6"></script>
 </body>
 </html>
