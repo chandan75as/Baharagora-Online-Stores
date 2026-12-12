@@ -305,7 +305,18 @@ const BOS = {
     }
   },
 
-  // Compress mobile photo on canvas so Freeimage.host upload is super fast
+  setImgStatus(msg, isErr = false) {
+    const st = document.getElementById("imgStatusTxt");
+    if (!st) return;
+    if (!msg) {
+      st.style.display = "none";
+      return;
+    }
+    st.style.display = "block";
+    st.style.color = isErr ? "var(--dng)" : "var(--em)";
+    st.textContent = msg;
+  },
+
   compressImageToBase64(file) {
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
@@ -354,14 +365,13 @@ const BOS = {
     if (box) box.classList.add("uploading");
     if (badge) badge.textContent = "...";
     if (subBtn) subBtn.disabled = true;
-
-    this.toast(this.lang === "hi" ? "फोटो अपलोड हो रही है..." : "Uploading photo...");
+    this.setImgStatus(this.lang === "hi" ? "फोटो तैयार हो रही है..." : "Compressing photo...");
 
     try {
       const base64Image = await this.compressImageToBase64(file);
-      const endpoint = "https://freeimage.host/api/1/upload";
+      const targetUrl = "https://freeimage.host/api/1/upload";
 
-      const buildForm = () => {
+      const makeForm = () => {
         const fd = new FormData();
         fd.append("key", FREEIMAGE_API_KEY);
         fd.append("action", "upload");
@@ -370,28 +380,52 @@ const BOS = {
         return fd;
       };
 
-      let resData = null;
-      try {
-        const directRes = await fetch(endpoint, { method: "POST", body: buildForm() });
-        resData = await directRes.json();
-      } catch (corsErr) {
-        // Fallback through CORS relay if mobile browser blocks cross-origin POST
-        const proxyUrl = "https://corsproxy.io/?" + encodeURIComponent(endpoint);
-        const proxyRes = await fetch(proxyUrl, { method: "POST", body: buildForm() });
-        resData = await proxyRes.json();
+      const routes = [
+        targetUrl,
+        "https://api.codetabs.com/v1/proxy/?quest=" + encodeURIComponent(targetUrl),
+        "https://corsproxy.io/?url=" + encodeURIComponent(targetUrl)
+      ];
+
+      let uploadedUrl = "";
+      let lastError = "CORS / Network blocked";
+
+      for (let i = 0; i < routes.length; i++) {
+        this.setImgStatus(
+          this.lang === "hi"
+            ? `सर्वर पर अपलोड हो रहा है (प्रयास ${i + 1}/${routes.length})...`
+            : `Uploading to server (Attempt ${i + 1}/${routes.length})...`
+        );
+        try {
+          const res = await fetch(routes[i], { method: "POST", body: makeForm() });
+          const data = await res.json();
+          const link = data && data.image && (data.image.url || data.image.display_url);
+          if (link) {
+            uploadedUrl = link;
+            break;
+          }
+          if (data && data.error && data.error.message) {
+            lastError = data.error.message;
+          }
+        } catch (e) {
+          lastError = e.message || "Blocked by browser";
+        }
       }
 
-      const uploadedUrl = resData && resData.image && (resData.image.url || resData.image.display_url);
       if (!uploadedUrl) {
-        const errMsg = (resData && resData.error && resData.error.message) || "Upload failed";
-        throw new Error(errMsg);
+        throw new Error(lastError);
       }
 
       if (urlInp) urlInp.value = uploadedUrl;
       this.previewImg(uploadedUrl);
+      this.setImgStatus(this.lang === "hi" ? "फोटो अपलोड सफल! अब नीचे सेव दबाएं।" : "Photo uploaded! Click Publish below.");
       this.toast(this.lang === "hi" ? "फोटो अपलोड हो गई!" : "Photo uploaded!");
     } catch (err) {
-      this.toast((this.lang === "hi" ? "अपलोड त्रुटि: " : "Upload Error: ") + (err.message || "Try again"));
+      this.setImgStatus(
+        (this.lang === "hi" ? "अपलोड फेल: " : "Upload Failed: ") +
+        err.message +
+        (this.lang === "hi" ? " (आप सीधे लिंक भी पेस्ट कर सकते हैं)" : " (You can paste URL directly)"),
+        true
+      );
     } finally {
       this.isUploadingImg = false;
       if (box) box.classList.remove("uploading");
@@ -465,6 +499,7 @@ const BOS = {
     document.getElementById("pBulkPrice").value = prod.bulkPrice || "";
     document.getElementById("pBazaar").checked = Boolean(prod.bazaar);
     this.previewImg(prod.image || "");
+    this.setImgStatus("");
     this.updateFormModeUI();
 
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -481,6 +516,7 @@ const BOS = {
     document.getElementById("pBulkPrice").value = "";
     document.getElementById("pBazaar").checked = true;
     this.previewImg("");
+    this.setImgStatus("");
     this.updateFormModeUI();
   },
 
