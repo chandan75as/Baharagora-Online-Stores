@@ -23,15 +23,44 @@ a{text-decoration:none;color:inherit}
 .shero-logo svg{width:32px;height:32px}
 .lpill{display:inline-block;font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;background:rgba(16,185,129,.2);border:1px solid rgba(16,185,129,.45);color:#A7F3D0;margin-bottom:6px}
 .lpill.pending{background:rgba(245,158,11,.2);border-color:rgba(245,158,11,.45);color:#FDE68A}
-.srow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+.srow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
 .scard{background:var(--w);border:1px solid var(--bd);border-radius:14px;padding:12px 8px;text-align:center;box-shadow:var(--sh)}
 .snum{font-size:16px;font-weight:800}.slbl{font-size:11px;font-weight:700;color:var(--mut);margin-top:2px}
+
+/* Collapsible Add Product Trigger Button */
+.add-trigger-btn{
+  width:100%;background:linear-gradient(135deg,var(--em),var(--emd));color:var(--w);
+  border:none;border-radius:15px;padding:14px 16px;margin-bottom:15px;
+  font-size:14.5px;font-weight:800;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:9px;
+  box-shadow:0 6px 18px rgba(4,120,87,.24)
+}
+.add-trigger-btn:active{transform:scale(.99)}
+.plus-circle{
+  width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.2);
+  display:inline-flex;align-items:center;justify-content:center
+}
+
 .box{background:var(--w);border:1px solid var(--bd);border-radius:18px;padding:16px;margin-bottom:16px;box-shadow:var(--sh)}
-.shd{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.form-drawer{display:none}
+.form-drawer.open{display:block}
+.shd{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:8px}
 .stt{font-size:16px;font-weight:800}.bcnt{font-size:11.5px;font-weight:800;color:var(--em);background:var(--emt);padding:3px 10px;border-radius:999px}
+.close-form-btn{
+  background:#F1F5F9;border:1px solid var(--bd);color:var(--mut);
+  width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;flex-shrink:0
+}
 .fg{margin-bottom:11px}.fl{display:block;font-size:12px;font-weight:700;color:var(--mut);margin-bottom:4px}
 .finp{width:100%;padding:11px 12px;border-radius:11px;border:1px solid var(--bd);font-size:13.5px;background:var(--bg);outline:none}
 .finp:focus{border-color:var(--eml);background:var(--w)}
+.cat-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.cat-chip{
+  background:var(--emt);color:var(--emd);border:1px solid rgba(4,120,87,.25);
+  font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;cursor:pointer
+}
+.cat-chip:active{background:var(--em);color:var(--w)}
+
 .r2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .iwrap{display:flex;align-items:center;gap:8px}
 .iprev{position:relative;width:54px;height:48px;border-radius:11px;border:1.5px dashed var(--em);background:var(--emt);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;cursor:pointer;padding:0}
@@ -42,7 +71,7 @@ a{text-decoration:none;color:inherit}
 .chk input{width:17px;height:17px;accent-color:var(--em)}
 .form-btns{display:flex;gap:8px}
 .pbtn{flex:1;background:var(--em);color:var(--w);border:none;padding:13px;border-radius:12px;font-size:14px;font-weight:800;cursor:pointer}
-.cbtn{display:none;align-items:center;justify-content:center;background:#E2E8F0;color:var(--txt);border:none;padding:13px 16px;border-radius:12px;font-size:13.5px;font-weight:800;cursor:pointer}
+.cbtn{display:inline-flex;align-items:center;justify-content:center;background:#E2E8F0;color:var(--txt);border:none;padding:13px 16px;border-radius:12px;font-size:13.5px;font-weight:800;cursor:pointer}
 .prod-list,.plist{display:grid;grid-template-columns:1fr;gap:10px}
 @media(min-width:640px){.prod-list,.plist{grid-template-columns:1fr 1fr}}
 .prod-item{background:var(--bg);border:1px solid var(--bd);border-radius:14px;padding:11px;display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -50,6 +79,7 @@ a{text-decoration:none;color:inherit}
 .prod-thumb{width:52px;height:52px;border-radius:11px;background:var(--w);border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0}
 .prod-thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .p-name{font-size:13.5px;font-weight:800}.p-meta{font-size:12px;color:var(--mut);margin-top:2px}
+.cat-tag{display:inline-block;font-size:10px;font-weight:800;color:#1E40AF;background:#DBEAFE;padding:1px 6px;border-radius:5px;margin-top:3px}
 .bazaar-tag{display:inline-block;font-size:10px;font-weight:800;color:var(--gold);background:var(--goldl);padding:1px 6px;border-radius:5px;margin-top:3px}
 .bulk-tag{display:inline-block;font-size:10.5px;font-weight:800;color:var(--emd);background:var(--emt);padding:2px 7px;border-radius:5px;margin-top:3px}
 .prod-actions{display:flex;flex-direction:column;gap:5px;flex-shrink:0}
@@ -94,10 +124,32 @@ a{text-decoration:none;color:inherit}
       <div class="scard"><div class="snum" id="statMinOrder">Rs. 0</div><div class="slbl" data-i18n="statMin">मिनिमम ऑर्डर</div></div>
     </div>
 
-    <div class="box">
-      <div class="shd"><h2 class="stt" id="prodFormTitle" data-i18n="addProdTitle">नया प्रोडक्ट जोड़ें</h2></div>
+    <!-- COLLAPSED BUTTON TO OPEN ADD PRODUCT FORM -->
+    <button type="button" class="add-trigger-btn" id="openProdFormBtn" onclick="BOS.openProductForm()">
+      <span class="plus-circle">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </span>
+      <span data-i18n="btnOpenAdd">नया प्रोडक्ट जोड़ें (+ Add Product)</span>
+    </button>
+
+    <!-- COLLAPSIBLE ADD / EDIT PRODUCT FORM -->
+    <div class="box form-drawer" id="prodFormDrawer">
+      <div class="shd">
+        <h2 class="stt" id="prodFormTitle" data-i18n="addProdTitle">नया प्रोडक्ट जोड़ें</h2>
+        <button type="button" class="close-form-btn" onclick="BOS.cancelEdit()" aria-label="Close Form">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
       <form onsubmit="BOS.saveProduct(event)">
-        <div class="fg"><label class="fl" data-i18n="lblProdName">प्रोडक्ट का नाम</label><input id="pName" class="finp" placeholder="e.g. Miniket Rice, Mustard Oil" required/></div>
+        <div class="fg"><label class="fl" data-i18n="lblProdName">प्रोडक्ट का नाम</label><input id="pName" class="finp" placeholder="e.g. Britannia Good Day, Mustard Oil" required/></div>
+
+        <div class="fg">
+          <label class="fl" data-i18n="lblProdCat">प्रोडक्ट कैटेगरी (चुनें या नई कैटेगरी लिखें)</label>
+          <input id="pCategory" list="storeCategoryList" class="finp" placeholder="e.g. Biscuit, Snacks, Oil, Atta & Rice" required/>
+          <datalist id="storeCategoryList"></datalist>
+          <div class="cat-chips" id="vendorCatChips"></div>
+        </div>
+
         <div class="fg">
           <label class="fl" data-i18n="lblImgUrl">प्रोडक्ट फोटो (दाईं ओर UPLOAD बटन दबाकर अपलोड करें या लिंक डालें)</label>
           <div class="iwrap">
@@ -124,7 +176,7 @@ a{text-decoration:none;color:inherit}
         <label class="chk"><input type="checkbox" id="pBazaar" checked/><span data-i18n="lblBazaar">Bazaar Rate बैज दिखाएं</span></label>
         <div class="form-btns">
           <button type="submit" class="pbtn" id="prodSubmitBtn" data-i18n="btnPublish">प्रोडक्ट लाइव करें</button>
-          <button type="button" class="cbtn" id="cancelEditBtn" onclick="BOS.cancelEdit()">कैंसिल</button>
+          <button type="button" class="cbtn" id="cancelEditBtn" onclick="BOS.cancelEdit()" data-i18n="btnCancelEdit">कैंसिल</button>
         </div>
       </form>
     </div>
@@ -147,6 +199,6 @@ a{text-decoration:none;color:inherit}
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-  <script src="vendor.js?v=6"></script>
+  <script src="vendor.js?v=7"></script>
 </body>
 </html>
