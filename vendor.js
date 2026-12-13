@@ -30,9 +30,11 @@ const I18N = {
     statOrders: "लाइव ऑर्डर",
     statMin: "मिनिमम ऑर्डर",
     noMin: "कोई सीमा नहीं",
+    btnOpenAdd: "नया प्रोडक्ट जोड़ें (+ Add Product)",
     addProdTitle: "नया प्रोडक्ट जोड़ें",
     editProdTitle: "प्रोडक्ट एडिट करें",
     lblProdName: "प्रोडक्ट का नाम",
+    lblProdCat: "प्रोडक्ट कैटेगरी (चुनें या नई कैटेगरी लिखें)",
     lblImgUrl: "प्रोडक्ट फोटो (दाईं ओर UPLOAD बटन दबाकर अपलोड करें या लिंक डालें)",
     lblUnit: "मात्रा / पैक (Unit)",
     lblSinglePrice: "1 पीस की कीमत (Rs.)",
@@ -59,7 +61,7 @@ const I18N = {
     navHome: "प्रोडक्ट्स",
     navOrders: "ऑर्डर्स",
     navStore: "मेरी दुकान",
-    emptyProds: "अभी तक कोई प्रोडक्ट नहीं जोड़ा गया है। ऊपर फॉर्म भरकर सामान जोड़ें।",
+    emptyProds: "अभी तक कोई प्रोडक्ट नहीं जोड़ा गया है। ऊपर '+ Add Product' बटन दबाकर सामान जोड़ें।",
     emptyLiveOrders: "अभी कोई लाइव ऑर्डर नहीं है।",
     emptyPastOrders: "अभी कोई पुराना ऑर्डर नहीं है।",
     editBtn: "एडिट",
@@ -84,9 +86,11 @@ const I18N = {
     statOrders: "Live Orders",
     statMin: "Min Order",
     noMin: "No Limit",
+    btnOpenAdd: "Add New Product (+)",
     addProdTitle: "Add New Product",
     editProdTitle: "Edit Product",
     lblProdName: "Product Name",
+    lblProdCat: "Product Category (Pick existing or type new)",
     lblImgUrl: "Product Photo (Tap UPLOAD button on right or paste URL)",
     lblUnit: "Pack Size / Unit",
     lblSinglePrice: "1 Piece Price (Rs.)",
@@ -113,7 +117,7 @@ const I18N = {
     navHome: "Products",
     navOrders: "Orders",
     navStore: "My Store",
-    emptyProds: "No products added yet. Use the form above to add items.",
+    emptyProds: "No products added yet. Tap '+ Add Product' above to add items.",
     emptyLiveOrders: "No active live orders right now.",
     emptyPastOrders: "No past orders yet.",
     editBtn: "Edit",
@@ -350,6 +354,41 @@ const BOS = {
     img.src = clean;
   },
 
+  renderCategorySuggestions() {
+    const products = (this.store && Array.isArray(this.store.products)) ? this.store.products : [];
+    const customCats = products.map(p => (p.category || "").trim()).filter(Boolean);
+    const baseCats = ["Biscuit", "Snacks", "Oil & Spices", "Atta & Rice", "Cold Drinks", "Dairy & Bakery", "Daily Needs"];
+    const uniqueCats = Array.from(new Set([...customCats, ...baseCats]));
+
+    const dl = document.getElementById("storeCategoryList");
+    if (dl) {
+      dl.innerHTML = uniqueCats.map(c => `<option value="${c}"></option>`).join("");
+    }
+
+    const chipsWrap = document.getElementById("vendorCatChips");
+    if (chipsWrap) {
+      chipsWrap.innerHTML = uniqueCats.slice(0, 8).map(c =>
+        `<button type="button" class="cat-chip" onclick="document.getElementById('pCategory').value='${c.replace(/'/g, "\\'")}'">${c}</button>`
+      ).join("");
+    }
+  },
+
+  openProductForm() {
+    const drawer = document.getElementById("prodFormDrawer");
+    const openBtn = document.getElementById("openProdFormBtn");
+    if (drawer) drawer.classList.add("open");
+    if (openBtn) openBtn.style.display = "none";
+    this.renderCategorySuggestions();
+    this.updateFormModeUI();
+  },
+
+  closeProductForm() {
+    const drawer = document.getElementById("prodFormDrawer");
+    const openBtn = document.getElementById("openProdFormBtn");
+    if (drawer) drawer.classList.remove("open");
+    if (openBtn) openBtn.style.display = "flex";
+  },
+
   updateFormModeUI() {
     const titleEl = document.getElementById("prodFormTitle");
     const subBtn = document.getElementById("prodSubmitBtn");
@@ -366,7 +405,10 @@ const BOS = {
     } else {
       titleEl.textContent = this.t("addProdTitle");
       subBtn.textContent = this.t("btnPublish");
-      if (cancelBtn) cancelBtn.style.display = "none";
+      if (cancelBtn) {
+        cancelBtn.textContent = this.t("btnCancelEdit");
+        cancelBtn.style.display = "inline-flex";
+      }
     }
   },
 
@@ -376,7 +418,11 @@ const BOS = {
     if (!prod) return;
 
     this.editingProdId = prodId;
+    this.openProductForm();
+
     document.getElementById("pName").value = prod.name || "";
+    const catInp = document.getElementById("pCategory");
+    if (catInp) catInp.value = prod.category || "";
     document.getElementById("pImgUrl").value = prod.image || "";
     document.getElementById("pUnit").value = prod.unit || "";
     document.getElementById("pPrice").value = prod.price || "";
@@ -393,6 +439,8 @@ const BOS = {
   cancelEdit() {
     this.editingProdId = null;
     document.getElementById("pName").value = "";
+    const catInp = document.getElementById("pCategory");
+    if (catInp) catInp.value = "";
     document.getElementById("pImgUrl").value = "";
     document.getElementById("pUnit").value = "";
     document.getElementById("pPrice").value = "";
@@ -401,10 +449,12 @@ const BOS = {
     document.getElementById("pBazaar").checked = true;
     this.previewImg("");
     this.updateFormModeUI();
+    this.closeProductForm();
   },
 
   renderHome() {
     this.renderStoreHeader();
+    this.renderCategorySuggestions();
     const products = (this.store && Array.isArray(this.store.products)) ? this.store.products : [];
     const minOrd = (this.store && this.store.minOrder) ? Number(this.store.minOrder) : 0;
     const liveCount = this.orders.filter(o => !this.isOrderFinal(o.status)).length;
@@ -447,6 +497,7 @@ const BOS = {
               <div class="p-name">${p.name}</div>
               <div class="p-meta">${p.unit} • <strong>Rs. ${p.price}</strong></div>
               <div>
+                ${p.category ? `<span class="cat-tag">${p.category}</span>` : ""}
                 ${hasBulk ? `<span class="bulk-tag">${bulkText}</span>` : ""}
                 ${p.bazaar ? `<span class="bazaar-tag">Bazaar Rate</span>` : ""}
               </div>
@@ -471,6 +522,8 @@ const BOS = {
     }
 
     const name = document.getElementById("pName").value.trim();
+    const catInp = document.getElementById("pCategory");
+    const category = catInp ? (catInp.value.trim() || "General Items") : "General Items";
     const image = document.getElementById("pImgUrl").value.trim();
     const unit = document.getElementById("pUnit").value.trim();
     const price = Number(document.getElementById("pPrice").value);
@@ -481,6 +534,7 @@ const BOS = {
     const prodData = {
       id: this.editingProdId || ("prd-" + Date.now()),
       name,
+      category,
       image,
       unit,
       price,
