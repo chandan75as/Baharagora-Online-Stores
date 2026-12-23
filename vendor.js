@@ -23,6 +23,8 @@ const I18N = {
     langBtn: "English",
     logout: "लॉगआउट",
     pendingBadge: "दुकान रजिस्टर होना बाकी है",
+    approvalPendingBadge: "एडमिन अप्रूवल पेंडिंग है",
+    suspendedBadge: "दुकान सस्पेंड (रोकी गई) है",
     liveBadge: "BAHARAGORA MARKET पर लाइव",
     defStoreName: "आपकी दुकान का नाम",
     defStoreMeta: "'मेरी दुकान' पेज पर जाकर जानकारी भरें",
@@ -57,7 +59,7 @@ const I18N = {
     lblDelTime: "डिलीवरी समय",
     lblMinOrder: "मिनिमम ऑर्डर (Rs. - 0 = कोई सीमा नहीं)",
     lblStoreColor: "स्टोर कार्ड का रंग",
-    btnSaveStore: "दुकान सेव और लाइव करें",
+    btnSaveStore: "दुकान सेव / अप्रूवल के लिए भेजें",
     navHome: "प्रोडक्ट्स",
     navOrders: "ऑर्डर्स",
     navStore: "मेरी दुकान",
@@ -79,6 +81,8 @@ const I18N = {
     langBtn: "हिंदी",
     logout: "Logout",
     pendingBadge: "Store Registration Pending",
+    approvalPendingBadge: "Admin Approval Pending",
+    suspendedBadge: "Store Suspended",
     liveBadge: "LIVE ON BAHARAGORA MARKET",
     defStoreName: "Your Store Name",
     defStoreMeta: "Go to 'My Store' page to register your shop",
@@ -113,7 +117,7 @@ const I18N = {
     lblDelTime: "Delivery Time",
     lblMinOrder: "Minimum Order (Rs. - 0 = No Limit)",
     lblStoreColor: "Store Card Theme",
-    btnSaveStore: "Save & Go Live",
+    btnSaveStore: "Save / Send for Approval",
     navHome: "Products",
     navOrders: "Orders",
     navStore: "My Store",
@@ -305,8 +309,20 @@ const BOS = {
 
     if (this.store && this.store.name) {
       const minOrd = Number(this.store.minOrder || 0);
-      badge.textContent = this.t("liveBadge");
-      badge.classList.remove("pending");
+      const isPending = this.store.isApproved === false || this.store.status === "pending";
+      const isSuspended = Boolean(this.store.isSuspended);
+
+      if (isPending) {
+        badge.textContent = this.t("approvalPendingBadge");
+        badge.classList.add("pending");
+      } else if (isSuspended) {
+        badge.textContent = this.t("suspendedBadge");
+        badge.classList.add("pending");
+      } else {
+        badge.textContent = this.t("liveBadge");
+        badge.classList.remove("pending");
+      }
+
       heroName.textContent = this.store.name;
       heroMeta.textContent = `${this.store.category} • ${this.store.area} • ${this.store.time}` +
         (minOrd > 0 ? ` • Min: Rs. ${minOrd}` : "");
@@ -562,7 +578,7 @@ const BOS = {
       this.renderHome();
       this.toast(wasEditing
         ? (this.lang === "hi" ? "प्रोडक्ट अपडेट हो गया!" : "Product updated!")
-        : (this.lang === "hi" ? "प्रोडक्ट लाइव हो गया!" : "Product published!"));
+        : (this.lang === "hi" ? "प्रोडक्ट सेव हो गया!" : "Product saved!"));
     } catch (err) {
       this.toast("Save Error: " + err.code + " - " + err.message);
     }
@@ -606,6 +622,8 @@ const BOS = {
     e.preventDefault();
     if (!this.vendor) return;
 
+    const alreadyApproved = this.store && this.store.isApproved === true && this.store.status !== "pending";
+
     const storePayload = {
       id: this.vendor.uid,
       uid: this.vendor.uid,
@@ -622,6 +640,10 @@ const BOS = {
       svg: DEFAULT_STORE_SVG,
       rating: (this.store && this.store.rating) ? this.store.rating : "4.8",
       products: (this.store && Array.isArray(this.store.products)) ? this.store.products : [],
+      // New stores go to Admin Pending tab until approved
+      isApproved: alreadyApproved ? true : false,
+      status: alreadyApproved ? "active" : "pending",
+      isSuspended: (this.store && this.store.isSuspended) ? true : false,
       updatedAt: firebase.firestore.FieldValue.serverTimestamp()
     };
 
@@ -629,7 +651,9 @@ const BOS = {
       await db.collection("stores").doc(this.vendor.uid).set(storePayload, { merge: true });
       this.store = storePayload;
       this.renderStoreHeader();
-      this.toast(this.lang === "hi" ? "दुकान और लोगो सेव हो गए!" : "Store & logo saved!");
+      this.toast(alreadyApproved
+        ? (this.lang === "hi" ? "दुकान और लोगो सेव हो गए!" : "Store & logo saved!")
+        : (this.lang === "hi" ? "रिक्वेस्ट भेजी गई! एडमिन अप्रूवल के बाद दुकान लाइव होगी।" : "Request sent! Store will go live after Admin approval."));
     } catch (err) {
       this.toast("Store Save Error: " + err.code + " - " + err.message);
     }
