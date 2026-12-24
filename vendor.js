@@ -58,7 +58,9 @@ const I18N = {
     lblStoreArea: "बहरागोड़ा में पता (Area)",
     lblDelTime: "डिलीवरी समय",
     lblMinOrder: "मिनिमम ऑर्डर (Rs. - 0 = कोई सीमा नहीं)",
-    lblStoreColor: "स्टोर कार्ड का रंग",
+    lblPartnerCode: "आपका हेल्पर / पार्टनर कोड (6-Digit)",
+    btnRemovePartner: "हटाएं",
+    partnerCodeHint: "पार्टनर का 6-अंकों का कोड डालें या खाली छोड़कर हटाएं।",
     btnSaveStore: "दुकान सेव / अप्रूवल के लिए भेजें",
     navHome: "प्रोडक्ट्स",
     navOrders: "ऑर्डर्स",
@@ -116,7 +118,9 @@ const I18N = {
     lblStoreArea: "Area in Baharagora",
     lblDelTime: "Delivery Time",
     lblMinOrder: "Minimum Order (Rs. - 0 = No Limit)",
-    lblStoreColor: "Store Card Theme",
+    lblPartnerCode: "Your Helper / Partner Code (6-Digit)",
+    btnRemovePartner: "Remove",
+    partnerCodeHint: "Enter partner's 6-digit code or leave blank to disconnect.",
     btnSaveStore: "Save / Send for Approval",
     navHome: "Products",
     navOrders: "Orders",
@@ -325,7 +329,8 @@ const BOS = {
 
       heroName.textContent = this.store.name;
       heroMeta.textContent = `${this.store.category} • ${this.store.area} • ${this.store.time}` +
-        (minOrd > 0 ? ` • Min: Rs. ${minOrd}` : "");
+        (minOrd > 0 ? ` • Min: Rs. ${minOrd}` : "") +
+        (this.store.partnerReferralCode ? ` • Partner: ${this.store.partnerReferralCode}` : "");
       if (heroLogoBox) {
         heroLogoBox.innerHTML = this.store.logo
           ? `<img src="${this.store.logo}" alt="${this.store.name}" style="width:100%;height:100%;object-fit:cover;border-radius:14px" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='flex'"/><span style="display:none;width:100%;height:100%;align-items:center;justify-content:center">${DEFAULT_STORE_SVG}</span>`
@@ -615,12 +620,40 @@ const BOS = {
     document.getElementById("sArea").value = this.store.area || "";
     document.getElementById("sTime").value = this.store.time || "25 mins";
     document.getElementById("sMinOrder").value = this.store.minOrder || 0;
-    if (this.store.bg) document.getElementById("sTheme").value = this.store.bg;
+    const pCodeInp = document.getElementById("sPartnerCode");
+    if (pCodeInp) pCodeInp.value = this.store.partnerReferralCode || "";
+  },
+
+  async removePartnerCode() {
+    const inp = document.getElementById("sPartnerCode");
+    if (inp) inp.value = "";
+    if (!this.vendor || !this.store) {
+      this.toast(this.lang === "hi" ? "पार्टनर कोड खाली किया गया" : "Partner code cleared");
+      return;
+    }
+    try {
+      await db.collection("stores").doc(this.vendor.uid).set({
+        partnerReferralCode: "",
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+      }, { merge: true });
+      this.store.partnerReferralCode = "";
+      this.renderStoreHeader();
+      this.toast(this.lang === "hi" ? "पार्टनर हटा दिया गया!" : "Partner disconnected!");
+    } catch (err) {
+      this.toast("Error: " + err.code);
+    }
   },
 
   async saveStore(e) {
     e.preventDefault();
     if (!this.vendor) return;
+
+    const pCodeInp = document.getElementById("sPartnerCode");
+    const partnerCode = pCodeInp ? pCodeInp.value.replace(/[^0-9]/g, "").trim() : "";
+    if (partnerCode && partnerCode.length !== 6) {
+      this.toast(this.lang === "hi" ? "पार्टनर कोड पूरे 6 अंकों का होना चाहिए (या खाली छोड़ें)" : "Partner code must be 6 digits (or leave blank)");
+      return;
+    }
 
     const alreadyApproved = this.store && this.store.isApproved === true && this.store.status !== "pending";
 
@@ -636,11 +669,11 @@ const BOS = {
       area: document.getElementById("sArea").value.trim(),
       time: document.getElementById("sTime").value.trim(),
       minOrder: Math.max(0, Number(document.getElementById("sMinOrder").value || 0)),
-      bg: document.getElementById("sTheme").value,
+      bg: (this.store && this.store.bg) ? this.store.bg : "linear-gradient(135deg,#064E3B,#10B981)",
+      partnerReferralCode: partnerCode,
       svg: DEFAULT_STORE_SVG,
       rating: (this.store && this.store.rating) ? this.store.rating : "4.8",
       products: (this.store && Array.isArray(this.store.products)) ? this.store.products : [],
-      // New stores go to Admin Pending tab until approved
       isApproved: alreadyApproved ? true : false,
       status: alreadyApproved ? "active" : "pending",
       isSuspended: (this.store && this.store.isSuspended) ? true : false,
@@ -652,7 +685,7 @@ const BOS = {
       this.store = storePayload;
       this.renderStoreHeader();
       this.toast(alreadyApproved
-        ? (this.lang === "hi" ? "दुकान और लोगो सेव हो गए!" : "Store & logo saved!")
+        ? (this.lang === "hi" ? "दुकान और पार्टनर कोड सेव हो गए!" : "Store & partner code saved!")
         : (this.lang === "hi" ? "रिक्वेस्ट भेजी गई! एडमिन अप्रूवल के बाद दुकान लाइव होगी।" : "Request sent! Store will go live after Admin approval."));
     } catch (err) {
       this.toast("Store Save Error: " + err.code + " - " + err.message);
