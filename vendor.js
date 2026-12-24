@@ -11,9 +11,27 @@ const firebaseConfig = {
 if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
 const auth = firebase.auth();
 const db = firebase.firestore();
+try { db.enablePersistence({ synchronizeTabs: true }).catch(() => {}); } catch (e) {}
 
 const DEFAULT_STORE_SVG = '<svg viewBox="0 0 64 64" fill="none"><rect x="12" y="22" width="40" height="30" rx="5" fill="#FFF" fill-opacity=".16" stroke="#FFF" stroke-width="2.5"/><path d="M8 22L14 12H50L56 22H8Z" fill="#A7F3D0" stroke="#FFF" stroke-width="2.5"/><rect x="25" y="34" width="14" height="18" rx="2" fill="#FFF"/></svg>';
 const FALLBACK_PROD_SVG = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg>';
+
+const safeJSON = (k, fb) => {
+  try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; }
+  catch (e) { return fb; }
+};
+const saveJSON = (k, v) => {
+  try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {}
+};
+const todayKey = () => {
+  const d = new Date();
+  return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+};
+const getYouTubeVideoId = (url) => {
+  if (!url) return "";
+  const m = String(url).trim().match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+  return m ? m[1] : (/^[a-zA-Z0-9_-]{11}$/.test(url.trim()) ? url.trim() : "");
+};
 
 const I18N = {
   hi: {
@@ -76,13 +94,14 @@ const I18N = {
 
 const BOS = {
   lang: localStorage.getItem("bos_lang") || "hi",
-  vendor: null,
-  store: null,
+  vendor: safeJSON("bos_vendor_user", null),
+  store: safeJSON("bos_store_cache", null),
+  orders: safeJSON("bos_orders_cache", []),
   storeFormFilled: false,
-  orders: [],
   editingProdId: null,
   lastSeenImgUrl: "",
   deferredPrompt: null,
+  ytShownId: "",
 
   esc(str) {
     return String(str || "").replace(/[&<>"']/g, m => ({
@@ -132,6 +151,53 @@ const BOS = {
     sessionStorage.setItem("bos_inst_dismissed", "1");
   },
 
+  // Vendor YouTube Popup (runs on home.html; shares hide key with index.html)
+  initYtPopup() {
+    if (document.body.dataset.page !== "home") return;
+    const cached = safeJSON("bos_yt_cfg", {});
+    if (cached.vendorYtVideoUrl) this.maybeShowYtPopup(cached.vendorYtVideoUrl, cached.vendorYtVideoRatio);
+
+    db.collection("settings").doc("homeConfig").onSnapshot(doc => {
+      if (!doc.exists) return;
+      const d = doc.data();
+      const cfg = {
+        vendorYtVideoUrl: d.vendorYtVideoUrl || "",
+        vendorYtVideoRatio: d.vendorYtVideoRatio || "16/9"
+      };
+      saveJSON("bos_yt_cfg", cfg);
+      if (cfg.vendorYtVideoUrl) this.maybeShowYtPopup(cfg.vendorYtVideoUrl, cfg.vendorYtVideoRatio);
+    }, () => {});
+  },
+
+  maybeShowYtPopup(url, ratio) {
+    const modal = document.getElementById("ytPopupModal");
+    const box = document.getElementById("ytPopupBox");
+    const frame = document.getElementById("ytFrameBox");
+    if (!modal || !box || !frame || !url) return;
+
+    const id = getYouTubeVideoId(url);
+    if (!id || id === this.ytShownId || localStorage.getItem("bos_yt_hide_" + id) === todayKey()) return;
+
+    this.ytShownId = id;
+    const isShort = ratio === "9/16";
+    box.style.maxWidth = isShort ? "300px" : "420px";
+    frame.style.aspectRatio = isShort ? "9/16" : "16/9";
+    frame.innerHTML = `<iframe src="https://www.youtube.com/embed/${id}?autoplay=1&rel=0&playsinline=1" style="width:100%;height:100%;border:0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+    modal.dataset.vid = id;
+    modal.classList.add("open");
+  },
+
+  closeYtPopup() {
+    const modal = document.getElementById("ytPopupModal");
+    const frame = document.getElementById("ytFrameBox");
+    const chk = document.getElementById("ytDontShowChk");
+    if (!modal) return;
+    const id = modal.dataset.vid;
+    if (id && chk && chk.checked) localStorage.setItem("bos_yt_hide_" + id, todayKey());
+    if (frame) frame.innerHTML = "";
+    modal.classList.remove("open");
+  },
+
   applyLang() {
     document.documentElement.lang = this.lang;
     const lb = document.getElementById("langBtnText");
@@ -153,13 +219,29 @@ const BOS = {
     this.applyLang();
   },
 
+  hydrateCache() {
+    const lbl = document.getElementById("vendorOwnerLabel");
+    if (lbl && this.vendor && this.vendor.ownerName) lbl.textContent = this.vendor.ownerName;
+    const page = document.body.dataset.page;
+    if (page === "home" && this.store) this.renderHome();
+    if (page === "orders" && this.orders.length) this.renderOrders();
+    if (page === "store" && this.store) {
+      this.storeFormFilled = true;
+      this.fillStorePage();
+    }
+  },
+
   init() {
     this.initPWA();
-    const page = document.body.dataset.page;
     this.applyLang();
+    this.hydrateCache();
+    this.initYtPopup();
 
+    const page = document.body.dataset.page;
     if (page === "home") {
       setInterval(() => {
+        const drawer = document.getElementById("prodFormDrawer");
+        if (!drawer || !drawer.classList.contains("open")) return;
         const inp = document.getElementById("pImgUrl");
         if (inp) {
           const val = inp.value.trim();
@@ -169,26 +251,41 @@ const BOS = {
             if (val) this.toast(this.lang === "hi" ? "फोटो लिंक जुड़ गया!" : "Photo link added!");
           }
         }
-      }, 500);
+      }, 600);
     }
 
-    auth.onAuthStateChanged(async (user) => {
+    auth.onAuthStateChanged((user) => {
       if (!user) {
-        location.href = "index.html";
+        localStorage.removeItem("bos_vendor_user");
+        localStorage.removeItem("bos_store_cache");
+        localStorage.removeItem("bos_orders_cache");
+        window.location.replace("index.html");
         return;
       }
+
+      // Clear stale cache if a different account logs in on this device
+      if (this.vendor && this.vendor.uid && this.vendor.uid !== user.uid) {
+        this.store = null;
+        this.orders = [];
+        this.storeFormFilled = false;
+        localStorage.removeItem("bos_store_cache");
+        localStorage.removeItem("bos_orders_cache");
+      }
+
       this.vendor = {
         uid: user.uid,
         ownerName: user.displayName || "Baharagora Vendor",
         email: user.email || "",
         photo: user.photoURL || ""
       };
+      saveJSON("bos_vendor_user", this.vendor);
+
       const lbl = document.getElementById("vendorOwnerLabel");
       if (lbl) lbl.textContent = this.vendor.ownerName;
 
-      await this.ensureVendorDoc();
+      this.ensureVendorDoc();
       this.listenStore();
-      this.listenOrders();
+      if (page === "home" || page === "orders") this.listenOrders();
     });
   },
 
@@ -202,14 +299,14 @@ const BOS = {
         photo: this.vendor.photo,
         lastLogin: firebase.firestore.FieldValue.serverTimestamp()
       }, { merge: true });
-    } catch (err) {
-      this.toast("Firestore Error (vendors): " + err.code);
-    }
+    } catch (err) {}
   },
 
   async logout() {
     await auth.signOut();
     localStorage.removeItem("bos_vendor_user");
+    localStorage.removeItem("bos_store_cache");
+    localStorage.removeItem("bos_orders_cache");
     window.location.replace("index.html");
   },
 
@@ -218,9 +315,11 @@ const BOS = {
     db.collection("stores").doc(this.vendor.uid).onSnapshot((snap) => {
       this.store = snap.exists ? { id: snap.id, ...snap.data() } : null;
       const hasStore = Boolean(this.store && String(this.store.name || "").trim());
-      const page = document.body.dataset.page;
+      localStorage.setItem("bos_has_store_" + this.vendor.uid, hasStore ? "1" : "0");
+      if (this.store) saveJSON("bos_store_cache", this.store);
+      else localStorage.removeItem("bos_store_cache");
 
-      // Force unregistered first-time vendors to store.html first
+      const page = document.body.dataset.page;
       if ((page === "home" || page === "orders") && !hasStore) {
         window.location.replace("store.html");
         return;
@@ -267,7 +366,7 @@ const BOS = {
 
       if (heroLogoBox) {
         heroLogoBox.innerHTML = this.store.logo
-          ? `<img src="${this.esc(this.store.logo)}" alt="${this.esc(this.store.name)}" style="width:100%;height:100%;object-fit:cover;border-radius:14px" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='flex'"/><span style="display:none;width:100%;height:100%;align-items:center;justify-content:center">${DEFAULT_STORE_SVG}</span>`
+          ? `<img src="${this.esc(this.store.logo)}" alt="${this.esc(this.store.name)}" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;border-radius:14px" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='flex'"/><span style="display:none;width:100%;height:100%;align-items:center;justify-content:center">${DEFAULT_STORE_SVG}</span>`
           : DEFAULT_STORE_SVG;
       }
     } else {
@@ -416,7 +515,7 @@ const BOS = {
           <div class="prod-left">
             <div class="prod-thumb">
               ${p.image
-                ? `<img src="${this.esc(p.image)}" alt="${this.esc(p.name)}" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='flex'" /><span style="display:none;align-items:center;justify-content:center">${FALLBACK_PROD_SVG}</span>`
+                ? `<img src="${this.esc(p.image)}" alt="${this.esc(p.name)}" loading="lazy" decoding="async" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='flex'" /><span style="display:none;align-items:center;justify-content:center">${FALLBACK_PROD_SVG}</span>`
                 : FALLBACK_PROD_SVG}
             </div>
             <div style="min-width:0;">
@@ -479,6 +578,7 @@ const BOS = {
       }, { merge: true });
       const wasEditing = Boolean(this.editingProdId);
       this.store.products = updatedProducts;
+      saveJSON("bos_store_cache", this.store);
       this.cancelEdit();
       this.renderHome();
       this.toast(wasEditing
@@ -499,6 +599,7 @@ const BOS = {
       }, { merge: true });
       if (this.editingProdId === prodId) this.cancelEdit();
       this.store.products = updatedProducts;
+      saveJSON("bos_store_cache", this.store);
       this.renderHome();
       this.toast(this.lang === "hi" ? "प्रोडक्ट हटा दिया गया" : "Product deleted");
     } catch (err) {
@@ -534,6 +635,7 @@ const BOS = {
         updatedAt: firebase.firestore.FieldValue.serverTimestamp()
       }, { merge: true });
       this.store.partnerReferralCode = "";
+      saveJSON("bos_store_cache", this.store);
       this.renderStoreHeader();
       this.toast(this.lang === "hi" ? "पार्टनर हटा दिया गया!" : "Partner disconnected!");
     } catch (err) {
@@ -598,11 +700,13 @@ const BOS = {
     try {
       await db.collection("stores").doc(this.vendor.uid).set(storePayload, { merge: true });
       this.store = { ...(this.store || {}), ...storePayload };
+      saveJSON("bos_store_cache", this.store);
+      localStorage.setItem("bos_has_store_" + this.vendor.uid, "1");
       this.renderStoreHeader();
 
       if (isFirstJoin) {
         this.toast(this.lang === "hi" ? "दुकान सेव हो गई! डैशबोर्ड खुल रहा है..." : "Store saved! Opening dashboard...");
-        setTimeout(() => { window.location.replace("home.html"); }, 700);
+        setTimeout(() => { window.location.replace("home.html"); }, 450);
       } else if (alreadyApproved) {
         this.toast(this.lang === "hi" ? "दुकान अपडेट हो गई! (बिना अप्रूवल के लाइव)" : "Store updated live!");
       } else {
@@ -633,6 +737,7 @@ const BOS = {
         const tb = b.ts || (b.createdAt && b.createdAt.seconds ? b.createdAt.seconds * 1000 : 0);
         return tb - ta;
       });
+      saveJSON("bos_orders_cache", this.orders);
       const liveCount = this.orders.filter(o => !this.isOrderFinal(o.status)).length;
       const so = document.getElementById("statOrders");
       if (so) so.textContent = liveCount;
@@ -770,4 +875,8 @@ const BOS = {
 };
 
 window.BOS = BOS;
-document.addEventListener("DOMContentLoaded", () => BOS.init());
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", () => BOS.init());
+} else {
+  BOS.init();
+}
