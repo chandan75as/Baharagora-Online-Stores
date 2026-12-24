@@ -21,7 +21,7 @@ const FALLBACK_PROD_SVG = '<svg width="22" height="22" viewBox="0 0 24 24" fill=
 const I18N = {
   hi: {
     langBtn: "English",
-    logout: "लॉगआउट",
+    logout: "अकाउंट से लॉगआउट करें (Logout)",
     pendingBadge: "दुकान रजिस्टर होना बाकी है",
     approvalPendingBadge: "एडमिन अप्रूवल पेंडिंग है",
     suspendedBadge: "दुकान सस्पेंड (रोकी गई) है",
@@ -61,7 +61,7 @@ const I18N = {
     lblPartnerCode: "आपका हेल्पर / पार्टनर कोड (6-Digit)",
     btnRemovePartner: "हटाएं",
     partnerCodeHint: "पार्टनर का 6-अंकों का कोड डालें या खाली छोड़कर हटाएं।",
-    btnSaveStore: "दुकान सेव / अप्रूवल के लिए भेजें",
+    btnSaveStore: "दुकान सेव करें (Save Store)",
     navHome: "प्रोडक्ट्स",
     navOrders: "ऑर्डर्स",
     navStore: "मेरी दुकान",
@@ -77,11 +77,12 @@ const I18N = {
     selfDelTag: "Self Delivery (अपना Boy)",
     lockedTag: "Final Locked",
     itemsWord: "सामान",
-    ordersWord: "ऑर्डर"
+    ordersWord: "ऑर्डर",
+    installSub: "होम स्क्रीन पर इंस्टॉल करें"
   },
   en: {
     langBtn: "हिंदी",
-    logout: "Logout",
+    logout: "Logout from Account",
     pendingBadge: "Store Registration Pending",
     approvalPendingBadge: "Admin Approval Pending",
     suspendedBadge: "Store Suspended",
@@ -121,7 +122,7 @@ const I18N = {
     lblPartnerCode: "Your Helper / Partner Code (6-Digit)",
     btnRemovePartner: "Remove",
     partnerCodeHint: "Enter partner's 6-digit code or leave blank to disconnect.",
-    btnSaveStore: "Save / Send for Approval",
+    btnSaveStore: "Save Store",
     navHome: "Products",
     navOrders: "Orders",
     navStore: "My Store",
@@ -137,7 +138,8 @@ const I18N = {
     selfDelTag: "Self Delivery Boy",
     lockedTag: "Final Locked",
     itemsWord: "items",
-    ordersWord: "orders"
+    ordersWord: "orders",
+    installSub: "Install on Home Screen"
   }
 };
 
@@ -145,9 +147,17 @@ const BOS = {
   lang: localStorage.getItem("bos_lang") || "hi",
   vendor: null,
   store: null,
+  storeFormFilled: false,
   orders: [],
   editingProdId: null,
   lastSeenImgUrl: "",
+  deferredPrompt: null,
+
+  esc(str) {
+    return String(str || "").replace(/[&<>"']/g, m => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[m]));
+  },
 
   t(k) {
     return (I18N[this.lang] && I18N[this.lang][k]) || I18N.hi[k] || k;
@@ -158,15 +168,49 @@ const BOS = {
     if (!el) return;
     el.textContent = msg;
     el.classList.add("show");
-    setTimeout(() => el.classList.remove("show"), 2600);
+    clearTimeout(this._toastTimer);
+    this._toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+  },
+
+  initPWA() {
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("sw.js").catch(() => {});
+    }
+    const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+    const banner = document.getElementById("installBanner");
+    if (banner && !isStandalone && sessionStorage.getItem("bos_inst_dismissed") !== "1") {
+      banner.classList.add("v");
+    }
+    window.addEventListener("beforeinstallprompt", e => {
+      e.preventDefault();
+      this.deferredPrompt = e;
+      if (banner && !isStandalone) banner.classList.add("v");
+    });
+  },
+
+  async triggerInstall() {
+    if (this.deferredPrompt) {
+      this.deferredPrompt.prompt();
+      await this.deferredPrompt.userChoice;
+      this.deferredPrompt = null;
+      const b = document.getElementById("installBanner");
+      if (b) b.classList.remove("v");
+    } else {
+      const m = document.getElementById("iosInstallModal");
+      if (m) m.classList.add("open");
+    }
+  },
+
+  dismissInstall() {
+    const b = document.getElementById("installBanner");
+    if (b) b.classList.remove("v");
+    sessionStorage.setItem("bos_inst_dismissed", "1");
   },
 
   applyLang() {
     document.documentElement.lang = this.lang;
     const lb = document.getElementById("langBtnText");
-    const ob = document.getElementById("logoutBtn");
     if (lb) lb.textContent = this.t("langBtn");
-    if (ob) ob.textContent = this.t("logout");
 
     document.querySelectorAll("[data-i18n]").forEach(el => {
       const k = el.getAttribute("data-i18n");
@@ -188,13 +232,9 @@ const BOS = {
   },
 
   init() {
+    this.initPWA();
     const page = document.body.dataset.page;
     this.applyLang();
-
-    if (page === "login") {
-      this.initLoginPage();
-      return;
-    }
 
     if (page === "home") {
       setInterval(() => {
@@ -227,42 +267,9 @@ const BOS = {
       if (lbl) lbl.textContent = this.vendor.ownerName;
 
       await this.ensureVendorDoc();
-      await this.loadStore();
+      this.listenStore();
       this.listenOrders();
     });
-  },
-
-  initLoginPage() {
-    const statusEl = document.getElementById("loginStatus");
-    const loginBtn = document.getElementById("vendorGoogleBtn");
-    const goHomeBtn = document.getElementById("goHomeBtn");
-
-    auth.onAuthStateChanged(async (user) => {
-      if (user) {
-        this.vendor = {
-          uid: user.uid,
-          ownerName: user.displayName || "Baharagora Vendor",
-          email: user.email || "",
-          photo: user.photoURL || ""
-        };
-        await this.ensureVendorDoc();
-        if (statusEl) statusEl.textContent = "लॉगिन सफल! डैशबोर्ड खुल रहा है...";
-        if (goHomeBtn) goHomeBtn.classList.add("show");
-        setTimeout(() => { location.href = "home.html"; }, 600);
-      }
-    });
-
-    if (loginBtn) {
-      loginBtn.onclick = async () => {
-        if (statusEl) statusEl.textContent = "Google अकाउंट से जुड़ रहा है...";
-        try {
-          const provider = new firebase.auth.GoogleAuthProvider();
-          await auth.signInWithPopup(provider);
-        } catch (err) {
-          if (statusEl) statusEl.textContent = "लॉगिन त्रुटि: " + (err.message || "पुनः प्रयास करें");
-        }
-      };
-    }
   },
 
   async ensureVendorDoc() {
@@ -286,22 +293,28 @@ const BOS = {
     location.href = "index.html";
   },
 
-  async loadStore() {
+  listenStore() {
     if (!this.vendor) return;
-    try {
-      const snap = await db.collection("stores").doc(this.vendor.uid).get();
-      if (snap.exists) {
-        this.store = { id: snap.id, ...snap.data() };
-      } else {
-        this.store = null;
-      }
-    } catch (err) {
-      this.toast("Firestore Read Error: " + err.code);
-    }
+    db.collection("stores").doc(this.vendor.uid).onSnapshot((snap) => {
+      this.store = snap.exists ? { id: snap.id, ...snap.data() } : null;
 
-    const page = document.body.dataset.page;
-    if (page === "home") this.renderHome();
-    if (page === "store") this.fillStorePage();
+      const page = document.body.dataset.page;
+      if (page === "home") this.renderHome();
+      if (page === "store") {
+        this.renderStoreHeader();
+        if (!this.storeFormFilled && this.store) {
+          this.storeFormFilled = true;
+          this.fillStorePage();
+        }
+      }
+    }, (err) => {
+      this.toast("Firestore Read Error: " + err.code);
+    });
+  },
+
+  isStoreApproved(storeObj) {
+    if (!storeObj || !storeObj.name) return false;
+    return storeObj.isApproved !== false && storeObj.status !== "pending";
   },
 
   renderStoreHeader() {
@@ -313,7 +326,7 @@ const BOS = {
 
     if (this.store && this.store.name) {
       const minOrd = Number(this.store.minOrder || 0);
-      const isPending = this.store.isApproved === false || this.store.status === "pending";
+      const isPending = !this.isStoreApproved(this.store);
       const isSuspended = Boolean(this.store.isSuspended);
 
       if (isPending) {
@@ -331,9 +344,10 @@ const BOS = {
       heroMeta.textContent = `${this.store.category} • ${this.store.area} • ${this.store.time}` +
         (minOrd > 0 ? ` • Min: Rs. ${minOrd}` : "") +
         (this.store.partnerReferralCode ? ` • Partner: ${this.store.partnerReferralCode}` : "");
+
       if (heroLogoBox) {
         heroLogoBox.innerHTML = this.store.logo
-          ? `<img src="${this.store.logo}" alt="${this.store.name}" style="width:100%;height:100%;object-fit:cover;border-radius:14px" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='flex'"/><span style="display:none;width:100%;height:100%;align-items:center;justify-content:center">${DEFAULT_STORE_SVG}</span>`
+          ? `<img src="${this.esc(this.store.logo)}" alt="${this.esc(this.store.name)}" style="width:100%;height:100%;object-fit:cover;border-radius:14px" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='flex'"/><span style="display:none;width:100%;height:100%;align-items:center;justify-content:center">${DEFAULT_STORE_SVG}</span>`
           : DEFAULT_STORE_SVG;
       }
     } else {
@@ -383,13 +397,13 @@ const BOS = {
 
     const dl = document.getElementById("storeCategoryList");
     if (dl) {
-      dl.innerHTML = uniqueCats.map(c => `<option value="${c}"></option>`).join("");
+      dl.innerHTML = uniqueCats.map(c => `<option value="${this.esc(c)}"></option>`).join("");
     }
 
     const chipsWrap = document.getElementById("vendorCatChips");
     if (chipsWrap) {
       chipsWrap.innerHTML = uniqueCats.slice(0, 8).map(c =>
-        `<button type="button" class="cat-chip" onclick="document.getElementById('pCategory').value='${c.replace(/'/g, "\\'")}'">${c}</button>`
+        `<button type="button" class="cat-chip" onclick="document.getElementById('pCategory').value='${this.esc(c).replace(/'/g, "\\'")}'">${this.esc(c)}</button>`
       ).join("");
     }
   },
@@ -459,15 +473,22 @@ const BOS = {
 
   cancelEdit() {
     this.editingProdId = null;
-    document.getElementById("pName").value = "";
+    const pName = document.getElementById("pName");
+    if (pName) pName.value = "";
     const catInp = document.getElementById("pCategory");
     if (catInp) catInp.value = "";
-    document.getElementById("pImgUrl").value = "";
-    document.getElementById("pUnit").value = "";
-    document.getElementById("pPrice").value = "";
-    document.getElementById("pBulkQty").value = "";
-    document.getElementById("pBulkPrice").value = "";
-    document.getElementById("pBazaar").checked = true;
+    const imgInp = document.getElementById("pImgUrl");
+    if (imgInp) imgInp.value = "";
+    const uInp = document.getElementById("pUnit");
+    if (uInp) uInp.value = "";
+    const prInp = document.getElementById("pPrice");
+    if (prInp) prInp.value = "";
+    const bqInp = document.getElementById("pBulkQty");
+    if (bqInp) bqInp.value = "";
+    const bpInp = document.getElementById("pBulkPrice");
+    if (bpInp) bpInp.value = "";
+    const bzInp = document.getElementById("pBazaar");
+    if (bzInp) bzInp.checked = true;
     this.previewImg("");
     this.updateFormModeUI();
     this.closeProductForm();
@@ -511,22 +532,22 @@ const BOS = {
           <div class="prod-left">
             <div class="prod-thumb">
               ${p.image
-                ? `<img src="${p.image}" alt="${p.name}" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='flex'" /><span style="display:none;align-items:center;justify-content:center">${FALLBACK_PROD_SVG}</span>`
+                ? `<img src="${this.esc(p.image)}" alt="${this.esc(p.name)}" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='flex'" /><span style="display:none;align-items:center;justify-content:center">${FALLBACK_PROD_SVG}</span>`
                 : FALLBACK_PROD_SVG}
             </div>
             <div style="min-width:0;">
-              <div class="p-name">${p.name}</div>
-              <div class="p-meta">${p.unit} • <strong>Rs. ${p.price}</strong></div>
+              <div class="p-name">${this.esc(p.name)}</div>
+              <div class="p-meta">${this.esc(p.unit)} • <strong>Rs. ${Number(p.price || 0)}</strong></div>
               <div>
-                ${p.category ? `<span class="cat-tag">${p.category}</span>` : ""}
-                ${hasBulk ? `<span class="bulk-tag">${bulkText}</span>` : ""}
+                ${p.category ? `<span class="cat-tag">${this.esc(p.category)}</span>` : ""}
+                ${hasBulk ? `<span class="bulk-tag">${this.esc(bulkText)}</span>` : ""}
                 ${p.bazaar ? `<span class="bazaar-tag">Bazaar Rate</span>` : ""}
               </div>
             </div>
           </div>
           <div class="prod-actions">
-            <button type="button" class="edit-btn" onclick="BOS.editProduct('${p.id}')">${this.t("editBtn")}</button>
-            <button type="button" class="del-btn" onclick="BOS.deleteProduct('${p.id}')">${this.t("delBtn")}</button>
+            <button type="button" class="edit-btn" onclick="BOS.editProduct('${this.esc(p.id)}')">${this.t("editBtn")}</button>
+            <button type="button" class="del-btn" onclick="BOS.deleteProduct('${this.esc(p.id)}')">${this.t("delBtn")}</button>
           </div>
         </div>
       `;
@@ -552,7 +573,11 @@ const BOS = {
     const bulkPrice = Number(document.getElementById("pBulkPrice").value || 0);
     const bazaar = document.getElementById("pBazaar").checked;
 
+    const existing = Array.isArray(this.store.products) ? this.store.products : [];
+    const oldProd = this.editingProdId ? existing.find(p => p.id === this.editingProdId) : null;
+
     const prodData = {
+      ...(oldProd || {}),
       id: this.editingProdId || ("prd-" + Date.now()),
       name,
       category,
@@ -564,9 +589,11 @@ const BOS = {
     if (bulkQty >= 2 && bulkPrice > 0) {
       prodData.bulkQty = bulkQty;
       prodData.bulkPrice = bulkPrice;
+    } else {
+      delete prodData.bulkQty;
+      delete prodData.bulkPrice;
     }
 
-    const existing = Array.isArray(this.store.products) ? this.store.products : [];
     const updatedProducts = this.editingProdId
       ? existing.map(p => (p.id === this.editingProdId ? prodData : p))
       : [prodData, ...existing];
@@ -619,7 +646,7 @@ const BOS = {
     document.getElementById("sPhone").value = this.store.phone || "";
     document.getElementById("sArea").value = this.store.area || "";
     document.getElementById("sTime").value = this.store.time || "25 mins";
-    document.getElementById("sMinOrder").value = this.store.minOrder || 0;
+    document.getElementById("sMinOrder").value = Number(this.store.minOrder || 0);
     const pCodeInp = document.getElementById("sPartnerCode");
     if (pCodeInp) pCodeInp.value = this.store.partnerReferralCode || "";
   },
@@ -655,7 +682,19 @@ const BOS = {
       return;
     }
 
-    const alreadyApproved = this.store && this.store.isApproved === true && this.store.status !== "pending";
+    // Approval required ONLY the first time a store joins! Updates never reset approval.
+    let isFirstJoin = !this.store || !this.store.name;
+    let alreadyApproved = this.isStoreApproved(this.store);
+
+    if (!isFirstJoin && !alreadyApproved) {
+      // Double-check live status in case Admin approved just now
+      try {
+        const fresh = await db.collection("stores").doc(this.vendor.uid).get();
+        if (fresh.exists && this.isStoreApproved(fresh.data())) {
+          alreadyApproved = true;
+        }
+      } catch (err) {}
+    }
 
     const storePayload = {
       id: this.vendor.uid,
@@ -674,19 +713,32 @@ const BOS = {
       svg: DEFAULT_STORE_SVG,
       rating: (this.store && this.store.rating) ? this.store.rating : "4.8",
       products: (this.store && Array.isArray(this.store.products)) ? this.store.products : [],
-      isApproved: alreadyApproved ? true : false,
-      status: alreadyApproved ? "active" : "pending",
       isSuspended: (this.store && this.store.isSuspended) ? true : false,
       updatedAt: firebase.firestore.FieldValue.serverTimestamp()
     };
 
+    if (isFirstJoin) {
+      storePayload.isApproved = false;
+      storePayload.status = "pending";
+      storePayload.createdAt = firebase.firestore.FieldValue.serverTimestamp();
+    } else if (alreadyApproved) {
+      storePayload.isApproved = true;
+      storePayload.status = "active";
+    } else {
+      storePayload.isApproved = false;
+      storePayload.status = "pending";
+    }
+
     try {
       await db.collection("stores").doc(this.vendor.uid).set(storePayload, { merge: true });
-      this.store = storePayload;
+      this.store = { ...(this.store || {}), ...storePayload };
       this.renderStoreHeader();
-      this.toast(alreadyApproved
-        ? (this.lang === "hi" ? "दुकान और पार्टनर कोड सेव हो गए!" : "Store & partner code saved!")
-        : (this.lang === "hi" ? "रिक्वेस्ट भेजी गई! एडमिन अप्रूवल के बाद दुकान लाइव होगी।" : "Request sent! Store will go live after Admin approval."));
+
+      if (alreadyApproved) {
+        this.toast(this.lang === "hi" ? "दुकान अपडेट हो गई! (बिना अप्रूवल के लाइव)" : "Store updated live!");
+      } else {
+        this.toast(this.lang === "hi" ? "रिक्वेस्ट भेजी गई! पहली बार एडमिन अप्रूवल के बाद लाइव होगी।" : "Sent for first-time Admin approval!");
+      }
     } catch (err) {
       this.toast("Store Save Error: " + err.code + " - " + err.message);
     }
@@ -748,23 +800,23 @@ const BOS = {
       <div class="ord-card ${isLocked ? "locked" : ""}">
         <div class="ord-top">
           <div>
-            <span class="ord-id">Order #${o.id || o.docId}</span>
+            <span class="ord-id">Order #${this.esc(o.id || o.docId)}</span>
             ${delMode === "Delivery Partner"
-              ? `<span class="del-badge partner">${this.t("agentCalledTag")}${delStatus ? " • " + delStatus : ""}</span>`
+              ? `<span class="del-badge partner">${this.t("agentCalledTag")}${delStatus ? " • " + this.esc(delStatus) : ""}</span>`
               : (delMode === "Self Delivery" ? `<span class="del-badge self">${this.t("selfDelTag")}</span>` : "")}
           </div>
-          <span class="ord-st ${isCancelled ? "cancelled" : (isDelivered ? "delivered" : "")}">${st}</span>
+          <span class="ord-st ${isCancelled ? "cancelled" : (isDelivered ? "delivered" : "")}">${this.esc(st)}</span>
         </div>
 
         <div class="ord-body-grid">
           <div class="ord-left">
             <div class="ord-info">
-              ${this.lang === "hi" ? "ग्राहक" : "Customer"}: <strong>${o.customer || "Customer"}</strong> • ${this.lang === "hi" ? "मोबाइल" : "Mobile"}: <a href="tel:${o.phone || ""}" style="color:var(--em);font-weight:800">${o.phone || "-"}</a><br/>
-              ${this.lang === "hi" ? "पता" : "Address"}: ${o.address || "Baharagora"} • ${o.date || ""}
+              ${this.lang === "hi" ? "ग्राहक" : "Customer"}: <strong>${this.esc(o.customer || "Customer")}</strong> • ${this.lang === "hi" ? "मोबाइल" : "Mobile"}: <a href="tel:${this.esc(o.phone || "")}" style="color:var(--em);font-weight:800">${this.esc(o.phone || "-")}</a><br/>
+              ${this.lang === "hi" ? "पता" : "Address"}: ${this.esc(o.address || "Baharagora")} • ${this.esc(o.date || "")}
             </div>
-            <div class="ord-items">${itemText}</div>
+            <div class="ord-items">${this.esc(itemText)}</div>
             <strong style="font-size:14.5px; color:${isCancelled ? "var(--dng)" : "var(--emd)"};">
-              ${this.lang === "hi" ? "कुल बिल" : "Total"}: Rs. ${o.total || 0}
+              ${this.lang === "hi" ? "कुल बिल" : "Total"}: Rs. ${Number(o.total || 0)}
             </strong>
           </div>
 
@@ -772,7 +824,7 @@ const BOS = {
             ${isLocked
               ? `<div class="locked-pill">${this.t("lockedTag")}</div>`
               : `
-                <button type="button" class="agent-btn ${delMode === "Delivery Partner" ? "sent" : ""}" onclick="BOS.requestDeliveryAgent('${o.docId}')">
+                <button type="button" class="agent-btn ${delMode === "Delivery Partner" ? "sent" : ""}" onclick="BOS.requestDeliveryAgent('${this.esc(o.docId)}')">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
                     <rect x="1" y="3" width="15" height="13"></rect>
                     <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
@@ -782,18 +834,18 @@ const BOS = {
                   <span>${this.t("callAgentBtn")}</span>
                 </button>
 
-                <button type="button" class="self-btn ${delMode === "Self Delivery" ? "active" : ""}" onclick="BOS.assignSelfDelivery('${o.docId}')">
+                <button type="button" class="self-btn ${delMode === "Self Delivery" ? "active" : ""}" onclick="BOS.assignSelfDelivery('${this.esc(o.docId)}')">
                   <span>${this.t("selfDelBtn")}</span>
                 </button>
 
-                <select class="st-select" onchange="BOS.updateOrderStatus('${o.docId}', this.value)">
+                <select class="st-select" onchange="BOS.updateOrderStatus('${this.esc(o.docId)}', this.value)">
                   <option value="Confirmed • Out in 25 mins" ${st === "Confirmed • Out in 25 mins" ? "selected" : ""}>Confirmed</option>
                   <option value="Packing Order" ${st === "Packing Order" ? "selected" : ""}>Packing Order</option>
                   <option value="Out for Delivery" ${st === "Out for Delivery" ? "selected" : ""}>Out for Delivery</option>
                   <option value="Delivered">Delivered (Final)</option>
                 </select>
 
-                <button type="button" class="cancel-ord-btn" onclick="BOS.cancelOrder('${o.docId}')">
+                <button type="button" class="cancel-ord-btn" onclick="BOS.cancelOrder('${this.esc(o.docId)}')">
                   ${this.t("cancelOrdBtn")}
                 </button>
               `
