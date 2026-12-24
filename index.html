@@ -10,131 +10,74 @@
   <title>Baharagora Online Stores - दुकानदार पोर्टल</title>
   <style>
     :root {
-      --obs: #0B111E;
-      --obs2: #131C2E;
-      --emd: #064E3B;
-      --em: #047857;
-      --eml: #10B981;
-      --emt: #ECFDF5;
-      --gold: #F59E0B;
-      --gold-bg: #FEF3C7;
-      --bg: #F8FAFC;
-      --w: #FFFFFF;
-      --txt: #0F172A;
-      --mut: #475569;
-      --bd: #E2E8F0;
+      --obs: #0B111E; --obs2: #131C2E; --emd: #064E3B; --em: #047857;
+      --eml: #10B981; --emt: #ECFDF5; --gold: #F59E0B; --bg: #F8FAFC;
+      --w: #FFFFFF; --txt: #0F172A; --mut: #475569; --bd: #E2E8F0;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
       background: radial-gradient(circle at top, #132A24 0%, #0B111E 44%, #F8FAFC 44%);
-      color: var(--txt);
-      min-height: 100vh;
-      line-height: 1.55;
+      color: var(--txt); min-height: 100vh; line-height: 1.55;
     }
-
     .topbar {
       max-width: 680px; margin: 0 auto; padding: 16px 16px 0;
       display: flex; align-items: center; justify-content: space-between; color: var(--w);
     }
     .brand-mini { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 800; letter-spacing: -0.2px; }
-    .brand-mini img { width: 28px; height: 28px; border-radius: 7px; object-fit: contain; background: rgba(255,255,255,.08); border: 1px solid rgba(16,185,129,.45); }
-    .partner-pill {
-      font-size: 11px; font-weight: 800; color: #FDE68A;
-      background: rgba(245, 158, 11, 0.16); border: 1px solid rgba(245, 158, 11, 0.4);
-      padding: 5px 11px; border-radius: 999px;
-    }
-
+    .brand-mini img { width: 30px; height: 30px; border-radius: 8px; object-fit: cover; background: var(--obs); border: 1px solid rgba(16,185,129,.45); display: block; }
+    .partner-pill { font-size: 11px; font-weight: 800; color: #FDE68A; background: rgba(245,158,11,.16); border: 1px solid rgba(245,158,11,.4); padding: 5px 11px; border-radius: 999px; }
     .container { max-width: 680px; margin: 0 auto; padding: 14px 14px 36px; }
-
-    /* Install Banner */
     .inst-card {
       display: none; align-items: center; justify-content: space-between; gap: 10px;
       background: var(--w); border: 1.5px solid rgba(16,185,129,.55);
-      border-radius: 16px; padding: 10px 12px; margin-bottom: 14px;
-      box-shadow: 0 8px 20px rgba(0,0,0,.2);
+      border-radius: 16px; padding: 10px 12px; margin-bottom: 14px; box-shadow: 0 8px 20px rgba(0,0,0,.2);
     }
     .inst-card.v { display: flex; }
     .inst-l { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .inst-ico { width: 42px; height: 42px; border-radius: 11px; overflow: hidden; border: 1px solid var(--bd); background: var(--obs); flex-shrink: 0; }
+    .inst-ico { width: 44px; height: 44px; border-radius: 11px; overflow: hidden; background: var(--obs); flex-shrink: 0; }
     .inst-ico img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .inst-btn { background: var(--em); color: var(--w); border: none; padding: 8px 12px; border-radius: 10px; font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap; }
     .inst-x { width: 27px; height: 27px; border-radius: 50%; border: none; background: #F1F5F9; color: var(--mut); font-size: 12px; font-weight: 800; cursor: pointer; flex-shrink: 0; }
-
-    /* Hero Section */
     .hero { text-align: center; color: var(--w); padding: 10px 6px 22px; }
     .logo-wrap {
-      width: 110px; height: 110px; margin: 0 auto 14px; border-radius: 26px;
-      background: rgba(255, 255, 255, 0.08); border: 2px solid rgba(16, 185, 129, 0.55);
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35); padding: 10px;
-      display: flex; align-items: center; justify-content: center; overflow: hidden;
+      width: 118px; height: 118px; margin: 0 auto 14px; border-radius: 26px;
+      background: var(--obs); border: 2px solid rgba(16,185,129,.55);
+      box-shadow: 0 16px 36px rgba(0,0,0,.35); padding: 0; overflow: hidden;
     }
-    .logo-wrap img { width: 100%; height: 100%; object-fit: contain; display: block; border-radius: 16px; }
+    .logo-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .hero-title { font-size: 25px; font-weight: 800; letter-spacing: -0.3px; margin-bottom: 6px; }
     .hero-sub { font-size: 14px; color: #CBD5E1; max-width: 520px; margin: 0 auto; }
-
-    /* Main Card */
-    .card {
-      background: var(--w); border-radius: 24px; border: 1px solid var(--bd);
-      box-shadow: 0 18px 42px rgba(11, 17, 30, 0.11); padding: 22px 18px;
-    }
+    .card { background: var(--w); border-radius: 24px; border: 1px solid var(--bd); box-shadow: 0 18px 42px rgba(11,17,30,.11); padding: 22px 18px; }
     @media (min-width: 600px) { .card { padding: 28px 26px; } }
-
-    .mission-box {
-      background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%);
-      border: 1.5px solid rgba(217, 119, 6, 0.35); border-radius: 18px;
-      padding: 16px; margin-bottom: 20px;
-    }
+    .mission-box { background: linear-gradient(135deg,#FFFBEB 0%,#FEF3C7 100%); border: 1.5px solid rgba(217,119,6,.35); border-radius: 18px; padding: 16px; margin-bottom: 20px; }
     .mission-head { display: flex; align-items: center; gap: 9px; font-size: 15px; font-weight: 800; color: #92400E; margin-bottom: 6px; }
     .mission-text { font-size: 13.5px; color: #78350F; line-height: 1.6; }
-
     .sec-label { display: inline-block; font-size: 11.5px; font-weight: 800; color: var(--em); background: var(--emt); padding: 4px 10px; border-radius: 7px; margin-bottom: 8px; }
     .sec-title { font-size: 18px; font-weight: 800; color: var(--txt); margin-bottom: 14px; }
-
     .benefits-grid { display: grid; grid-template-columns: 1fr; gap: 11px; margin-bottom: 22px; }
     @media (min-width: 560px) { .benefits-grid { grid-template-columns: 1fr 1fr; } }
-
-    .benefit-item {
-      background: var(--bg); border: 1px solid var(--bd); border-radius: 15px;
-      padding: 13px; display: flex; align-items: flex-start; gap: 11px;
-    }
-    .b-icon {
-      width: 36px; height: 36px; border-radius: 10px; background: var(--emt); color: var(--em);
-      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-    }
+    .benefit-item { background: var(--bg); border: 1px solid var(--bd); border-radius: 15px; padding: 13px; display: flex; align-items: flex-start; gap: 11px; }
+    .b-icon { width: 36px; height: 36px; border-radius: 10px; background: var(--emt); color: var(--em); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .b-title { font-size: 13.5px; font-weight: 800; color: var(--txt); margin-bottom: 3px; }
     .b-desc { font-size: 12px; color: var(--mut); line-height: 1.45; }
-
     .login-box { border-top: 1px solid var(--bd); padding-top: 18px; text-align: center; }
     .login-prompt { font-size: 13px; font-weight: 700; color: var(--mut); margin-bottom: 12px; }
     .google-btn {
       width: 100%; background: var(--obs); color: var(--w); border: none; padding: 14px 18px;
       border-radius: 14px; font-size: 15px; font-weight: 800; cursor: pointer;
       display: flex; align-items: center; justify-content: center; gap: 12px;
-      box-shadow: 0 10px 24px rgba(11, 17, 30, 0.22); transition: transform 0.15s, background 0.15s;
+      box-shadow: 0 10px 24px rgba(11,17,30,.22); transition: transform .15s, background .15s;
     }
     .google-btn:active { transform: scale(0.98); background: var(--emd); }
     .g-badge { width: 26px; height: 26px; background: var(--w); border-radius: 7px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .status-msg { font-size: 12.5px; font-weight: 700; color: var(--em); margin-top: 10px; min-height: 18px; }
-    .continue-link {
-      display: none; margin-top: 10px; width: 100%; background: var(--em); color: var(--w);
-      text-decoration: none; padding: 13px; border-radius: 13px; font-size: 14.5px; font-weight: 800;
-    }
+    .continue-link { display: none; margin-top: 10px; width: 100%; background: var(--em); color: var(--w); text-decoration: none; padding: 13px; border-radius: 13px; font-size: 14.5px; font-weight: 800; }
     .continue-link.show { display: block; }
     .foot-note { font-size: 11.5px; color: #64748B; margin-top: 10px; }
-
-    /* Popups (YouTube Video & Manual Install) */
-    .ov {
-      position: fixed; inset: 0; background: rgba(11,17,30,.85); backdrop-filter: blur(4px);
-      z-index: 10000; display: none; align-items: center; justify-content: center; padding: 18px;
-    }
+    .ov { position: fixed; inset: 0; background: rgba(11,17,30,.85); backdrop-filter: blur(4px); z-index: 10000; display: none; align-items: center; justify-content: center; padding: 18px; }
     .ov.open { display: flex; }
-    .ov-box {
-      position: relative; width: 100%; max-width: 420px; background: var(--obs);
-      border-radius: 20px; border: 2px solid var(--eml); overflow: visible;
-    }
+    .ov-box { position: relative; width: 100%; max-width: 420px; background: var(--obs); border-radius: 20px; border: 2px solid var(--eml); overflow: visible; }
     .ov-close {
       position: absolute; top: -14px; right: -10px; width: 38px; height: 38px; border-radius: 50%;
       background: #0F172A; color: #FFF; border: 2.5px solid #FFF; font-size: 20px; font-weight: 800;
@@ -153,7 +96,6 @@
   </div>
 
   <main class="container">
-    <!-- Install App Banner -->
     <div class="inst-card" id="installBanner">
       <div class="inst-l">
         <div class="inst-ico"><img src="https://iili.io/sUYeK3Si.png" alt="BOS App" /></div>
@@ -179,9 +121,7 @@
     <section class="card">
       <div class="mission-box">
         <div class="mission-head">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B45309" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-          </svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B45309" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
           <span>इस वेबसाइट को बनाने का मुख्य उद्देश्य (Main Aim)</span>
         </div>
         <p class="mission-text">
@@ -194,66 +134,25 @@
 
       <div class="benefits-grid">
         <div class="benefit-item">
-          <div class="b-icon">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
-              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
-              <line x1="3" y1="6" x2="21" y2="6"></line>
-              <path d="M16 10a4 4 0 0 1-8 0"></path>
-            </svg>
-          </div>
-          <div>
-            <div class="b-title">2 मिनट में अपनी ऑनलाइन दुकान</div>
-            <div class="b-desc">अपनी दुकान का नाम, पता और कैटेगरी जोड़कर तुरंत बहरागोड़ा के ग्राहकों के सामने लाइव करें।</div>
-          </div>
+          <div class="b-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg></div>
+          <div><div class="b-title">2 मिनट में अपनी ऑनलाइन दुकान</div><div class="b-desc">अपनी दुकान का नाम, पता और कैटेगरी जोड़कर तुरंत बहरागोड़ा के ग्राहकों के सामने लाइव करें।</div></div>
         </div>
-
         <div class="benefit-item">
-          <div class="b-icon">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
-              <line x1="12" y1="1" x2="12" y2="23"></line>
-              <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
-            </svg>
-          </div>
-          <div>
-            <div class="b-title">पूरा मुनाफा आपका, अपने रेट पर बिक्री</div>
-            <div class="b-desc">आप खुद अपने सामान की कीमत (Rate) और स्टॉक तय करेंगे। बाहरी ऐप्स की तरह भारी कमीशन नहीं।</div>
-          </div>
+          <div class="b-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg></div>
+          <div><div class="b-title">पूरा मुनाफा आपका, अपने रेट पर बिक्री</div><div class="b-desc">आप खुद अपने सामान की कीमत (Rate) और स्टॉक तय करेंगे। बाहरी ऐप्स की तरह भारी कमीशन नहीं।</div></div>
         </div>
-
         <div class="benefit-item">
-          <div class="b-icon">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
-              <rect x="1" y="3" width="15" height="13"></rect>
-              <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
-              <circle cx="5.5" cy="18.5" r="2.5"></circle>
-              <circle cx="18.5" cy="18.5" r="2.5"></circle>
-            </svg>
-          </div>
-          <div>
-            <div class="b-title">घर बैठे नए ग्राहकों के ऑर्डर</div>
-            <div class="b-desc">जो ग्राहक दुकान तक नहीं आ पाते, वे भी अब आपके स्टोर से सामान मंगवाएंगे — जिससे आपकी रोज़ की बिक्री बढ़ेगी।</div>
-          </div>
+          <div class="b-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg></div>
+          <div><div class="b-title">घर बैठे नए ग्राहकों के ऑर्डर</div><div class="b-desc">जो ग्राहक दुकान तक नहीं आ पाते, वे भी अब आपके स्टोर से सामान मंगवाएंगे — जिससे आपकी रोज़ की बिक्री बढ़ेगी।</div></div>
         </div>
-
         <div class="benefit-item">
-          <div class="b-icon">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
-              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-              <polyline points="14 2 14 8 20 8"></polyline>
-              <line x1="16" y1="13" x2="8" y2="13"></line>
-              <line x1="16" y1="17" x2="8" y2="17"></line>
-            </svg>
-          </div>
-          <div>
-            <div class="b-title">मोबाइल से आसान ऑर्डर मैनेजमेंट</div>
-            <div class="b-desc">नया सामान जोड़ना, रेट बदलना और आए हुए ऑर्डर देखना सब कुछ सीधे आपके मोबाइल से आसान है।</div>
-          </div>
+          <div class="b-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg></div>
+          <div><div class="b-title">मोबाइल से आसान ऑर्डर मैनेजमेंट</div><div class="b-desc">नया सामान जोड़ना, रेट बदलना और आए हुए ऑर्डर देखना सब कुछ सीधे आपके मोबाइल से आसान है।</div></div>
         </div>
       </div>
 
       <div class="login-box">
         <div class="login-prompt">अपनी दुकान रजिस्टर करने या डैशबोर्ड खोलने के लिए लॉगिन करें</div>
-
         <button type="button" class="google-btn" id="vendorGoogleBtn">
           <span class="g-badge">
             <svg width="17" height="17" viewBox="0 0 24 24">
@@ -267,23 +166,21 @@
         </button>
 
         <div class="status-msg" id="loginStatus"></div>
-        <a href="home.html" class="continue-link" id="goHomeBtn">डैशबोर्ड खोलें (Go to home.html)</a>
-        <div class="foot-note">लॉगिन के बाद आप सीधे अपने स्टोर डैशबोर्ड (home.html) पर पहुंच जाएंगे।</div>
+        <a href="store.html" class="continue-link" id="goHomeBtn">आगे बढ़ें (Continue)</a>
+        <div class="foot-note">पहली बार लॉगिन करने पर दुकान रजिस्ट्रेशन (store.html) खुलेगा; रजिस्टर्ड दुकानदार सीधे डैशबोर्ड (home.html) पर पहुंचेंगे।</div>
       </div>
     </section>
   </main>
 
-  <!-- Manual Install Modal -->
   <div class="ov" id="iosInstallModal" onclick="this.classList.remove('open')">
     <div class="ov-box" style="background:#FFF;max-width:340px;padding:22px;text-align:center" onclick="event.stopPropagation()">
       <button type="button" class="ov-close" onclick="iosInstallModal.classList.remove('open')">×</button>
-      <img src="https://iili.io/sUYeK3Si.png" style="width:60px;height:60px;border-radius:14px;margin-bottom:8px" alt="Logo" />
+      <img src="https://iili.io/sUYeK3Si.png" style="width:66px;height:66px;border-radius:15px;margin-bottom:8px;object-fit:cover" alt="Logo" />
       <h3 style="font-size:16px;font-weight:800;margin-bottom:6px;color:#0F172A">Install Baharagora Online Stores</h3>
       <p style="font-size:13px;color:#475569">Browser ka <strong>Menu (⋮)</strong> ya <strong>Share</strong> dabayein aur <strong>"Add to Home screen"</strong> chunein.</p>
     </div>
   </div>
 
-  <!-- Vendor YouTube Video Popup -->
   <div class="ov" id="ytPopupModal">
     <div class="ov-box" id="ytPopupBox">
       <button type="button" class="ov-close" onclick="closeYtPopup()" aria-label="Close">×</button>
@@ -316,7 +213,6 @@
     const auth = firebase.auth();
     const db = firebase.firestore();
 
-    // PWA Install Setup
     let deferredPrompt = null;
     const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
     if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
@@ -343,7 +239,6 @@
       sessionStorage.setItem("bos_inst_dismissed", "1");
     }
 
-    // YouTube Popup System (Reads vendorYtVideoUrl & vendorYtVideoRatio from settings/homeConfig)
     function getYouTubeVideoId(url) {
       if (!url) return "";
       const m = String(url).trim().match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
@@ -358,6 +253,8 @@
     let ytPopupOpen = false;
     let redirectTimer = null;
     let loggedInUser = null;
+    let nextRoute = "store.html";
+    let manualLoginInProgress = false;
 
     function maybeShowYtPopup(url, ratio) {
       if (ytPopupShown || !url) return;
@@ -384,18 +281,24 @@
       document.getElementById("ytFrameBox").innerHTML = "";
       modal.classList.remove("open");
       ytPopupOpen = false;
-      if (loggedInUser) {
-        window.location.href = "home.html";
+      if (loggedInUser) window.location.replace(nextRoute);
+    }
+
+    async function resolveVendorRoute(user) {
+      try {
+        const snap = await db.collection("stores").doc(user.uid).get();
+        const hasStore = snap.exists && Boolean(String((snap.data() && snap.data().name) || "").trim());
+        return hasStore ? "home.html" : "store.html";
+      } catch (e) {
+        return "store.html";
       }
     }
 
-    // Load cached vendor video immediately so it shows before any redirect
     try {
       const cached = JSON.parse(localStorage.getItem("bos_yt_cfg") || "{}");
       if (cached.vendorYtVideoUrl) maybeShowYtPopup(cached.vendorYtVideoUrl, cached.vendorYtVideoRatio);
     } catch (e) {}
 
-    // Live Firestore listener for Vendor YouTube Video
     db.collection("settings").doc("homeConfig").onSnapshot(doc => {
       if (!doc.exists) return;
       const d = doc.data();
@@ -404,43 +307,51 @@
         vendorYtVideoRatio: d.vendorYtVideoRatio || "16/9"
       };
       try { localStorage.setItem("bos_yt_cfg", JSON.stringify(cfg)); } catch (e) {}
-      if (cfg.vendorYtVideoUrl) {
-        maybeShowYtPopup(cfg.vendorYtVideoUrl, cfg.vendorYtVideoRatio);
-      }
+      if (cfg.vendorYtVideoUrl) maybeShowYtPopup(cfg.vendorYtVideoUrl, cfg.vendorYtVideoRatio);
     }, () => {});
 
-    // Google Auth
     const statusEl = document.getElementById("loginStatus");
     const loginBtn = document.getElementById("vendorGoogleBtn");
     const goHomeBtn = document.getElementById("goHomeBtn");
 
-    auth.onAuthStateChanged((user) => {
-      if (user) {
-        loggedInUser = user;
-        const vendorData = {
-          uid: user.uid,
-          ownerName: user.displayName || "Baharagora Vendor",
-          email: user.email || "",
-          photo: user.photoURL || ""
-        };
-        localStorage.setItem("bos_vendor_user", JSON.stringify(vendorData));
-        statusEl.textContent = "लॉगिन सफल! डैशबोर्ड खुल रहा है...";
-        goHomeBtn.classList.add("show");
-        if (!ytPopupOpen) {
-          redirectTimer = setTimeout(() => {
-            if (!ytPopupOpen) window.location.href = "home.html";
-          }, 900);
-        }
+    auth.onAuthStateChanged(async (user) => {
+      if (!user || manualLoginInProgress) return;
+      loggedInUser = user;
+      const vendorData = {
+        uid: user.uid,
+        ownerName: user.displayName || "Baharagora Vendor",
+        email: user.email || "",
+        photo: user.photoURL || ""
+      };
+      localStorage.setItem("bos_vendor_user", JSON.stringify(vendorData));
+      statusEl.textContent = "लॉगिन सफल! चेक किया जा रहा है...";
+
+      nextRoute = await resolveVendorRoute(user);
+      goHomeBtn.href = nextRoute;
+      goHomeBtn.textContent = nextRoute === "home.html"
+        ? "डैशबोर्ड खोलें (Go to home.html)"
+        : "अपनी दुकान रजिस्टर करें (Go to store.html)";
+      goHomeBtn.classList.add("show");
+      statusEl.textContent = nextRoute === "home.html"
+        ? "डैशबोर्ड खुल रहा है..."
+        : "पहली बार लॉगिन: स्टोर रजिस्ट्रेशन खुल रहा है...";
+
+      if (!ytPopupOpen) {
+        redirectTimer = setTimeout(() => {
+          if (!ytPopupOpen) window.location.replace(nextRoute);
+        }, 800);
       }
     });
 
     loginBtn.addEventListener("click", async () => {
       statusEl.textContent = "Google अकाउंट से जुड़ रहा है...";
+      manualLoginInProgress = true;
       try {
         const provider = new firebase.auth.GoogleAuthProvider();
         const result = await auth.signInWithPopup(provider);
         const user = result.user;
         if (user) {
+          loggedInUser = user;
           const vendorRef = db.collection("vendors").doc(user.uid);
           const docSnap = await vendorRef.get();
           if (!docSnap.exists) {
@@ -452,9 +363,15 @@
               createdAt: firebase.firestore.FieldValue.serverTimestamp()
             });
           }
-          window.location.href = "home.html";
+          nextRoute = await resolveVendorRoute(user);
+          goHomeBtn.href = nextRoute;
+          goHomeBtn.classList.add("show");
+          if (!ytPopupOpen) {
+            window.location.replace(nextRoute);
+          }
         }
       } catch (error) {
+        manualLoginInProgress = false;
         statusEl.textContent = "लॉगिन नहीं हो पाया: " + (error.message || "कृपया पुनः प्रयास करें");
       }
     });
