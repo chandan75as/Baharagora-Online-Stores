@@ -17,12 +17,32 @@ a{text-decoration:none;color:inherit}
 .hd-act{display:flex;gap:6px}
 .lbtn{background:rgba(16,185,129,.18);border:1px solid rgba(16,185,129,.45);color:#A7F3D0;font-size:11.5px;font-weight:800;padding:7px 10px;border-radius:9px;cursor:pointer}
 .obtn{background:rgba(220,38,38,.16);border:1px solid rgba(248,113,113,.4);color:#FCA5A5;font-size:11.5px;font-weight:700;padding:7px 10px;border-radius:9px;cursor:pointer}
-.ct{max-width:960px;margin:0 auto;padding:16px 12px 28px}
-.sec-block{margin-bottom:24px}
-.shd{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
-.stt{font-size:16.5px;font-weight:800;color:var(--txt)}
-.bcnt{font-size:11.5px;font-weight:800;color:var(--em);background:var(--emt);padding:3px 10px;border-radius:999px}
-.bcnt.past{color:#475569;background:#E2E8F0}
+.ct{max-width:960px;margin:0 auto;padding:14px 12px 28px}
+
+/* Top Tabs: Live Orders (Left) | Past Orders (Right) */
+.tabs-bar{
+  display:grid;grid-template-columns:1fr 1fr;gap:6px;
+  background:var(--w);padding:6px;border-radius:14px;
+  border:1px solid var(--bd);margin-bottom:14px;box-shadow:var(--sh)
+}
+.tab-btn{
+  border:none;background:transparent;color:var(--mut);
+  padding:10px 8px;border-radius:10px;font-size:13px;font-weight:800;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;
+  transition:.15s
+}
+.tab-btn.active{background:var(--em);color:var(--w)}
+.tab-btn.past-act{background:var(--obs);color:var(--w)}
+.tbdg{
+  font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;
+  background:var(--emt);color:var(--em)
+}
+.tab-btn.active .tbdg{background:rgba(255,255,255,.22);color:var(--w)}
+.tbdg.past{background:#E2E8F0;color:#475569}
+.tab-btn.past-act .tbdg.past{background:rgba(255,255,255,.2);color:var(--w)}
+
+.sec-block{display:none}
+.sec-block.active{display:block}
 
 /* Order Card with Right-Side Delivery Agent Panel */
 .ord-card{background:var(--w);border:1.5px solid var(--bd);border-radius:18px;padding:15px;margin-bottom:12px;box-shadow:var(--sh)}
@@ -75,21 +95,25 @@ a{text-decoration:none;color:inherit}
   </div></header>
 
   <main class="ct">
-    <!-- SECTION 1: CURRENT LIVE ORDERS -->
-    <section class="sec-block">
-      <div class="shd">
-        <h2 class="stt" data-i18n="liveOrdersTitle">Current Live Orders (चालू ऑर्डर्स)</h2>
-        <span class="bcnt" id="liveOrderBadge">0</span>
-      </div>
+    <!-- TOP TABS: LIVE ORDERS (LEFT) | PAST ORDERS (RIGHT) -->
+    <div class="tabs-bar">
+      <button type="button" class="tab-btn active" id="tabLive" onclick="switchOrderTab('live')">
+        <span>Live Orders</span>
+        <span class="tbdg" id="liveOrderBadge">0</span>
+      </button>
+      <button type="button" class="tab-btn" id="tabPast" onclick="switchOrderTab('past')">
+        <span>Past Orders</span>
+        <span class="tbdg past" id="pastOrderBadge">0</span>
+      </button>
+    </div>
+
+    <!-- TAB 1: CURRENT LIVE ORDERS -->
+    <section class="sec-block active" id="liveSec">
       <div id="liveOrdersWrap"></div>
     </section>
 
-    <!-- SECTION 2: PAST ORDERS (DELIVERED / CANCELLED - LOCKED) -->
-    <section class="sec-block">
-      <div class="shd">
-        <h2 class="stt" data-i18n="pastOrdersTitle">Past Orders (पुराने / पूरे हुए ऑर्डर्स)</h2>
-        <span class="bcnt past" id="pastOrderBadge">0</span>
-      </div>
+    <!-- TAB 2: PAST ORDERS (DELIVERED / CANCELLED - LOCKED) -->
+    <section class="sec-block" id="pastSec">
       <div id="pastOrdersWrap"></div>
     </section>
   </main>
@@ -105,6 +129,15 @@ a{text-decoration:none;color:inherit}
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-  <script src="vendor.js?v=3"></script>
+  <script src="vendor.js?v=9"></script>
+  <script>
+    function switchOrderTab(tab) {
+      const isLive = tab === "live";
+      document.getElementById("tabLive").className = "tab-btn" + (isLive ? " active" : "");
+      document.getElementById("tabPast").className = "tab-btn" + (!isLive ? " past-act" : "");
+      document.getElementById("liveSec").classList.toggle("active", isLive);
+      document.getElementById("pastSec").classList.toggle("active", !isLive);
+    }
+  </script>
 </body>
 </html>
