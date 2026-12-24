@@ -4,7 +4,7 @@
 <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/><meta name="theme-color" content="#0B111E"/>
 <title>My Store - Baharagora Online Stores</title>
 <style>
-:root{--obs:#0B111E;--obs2:#131C2E;--emd:#064E3B;--em:#047857;--emt:#ECFDF5;--bg:#F8FAFC;--w:#FFFFFF;--txt:#0F172A;--mut:#64748B;--bd:#E2E8F0;--sh:0 2px 10px rgba(11,17,30,.06)}
+:root{--obs:#0B111E;--obs2:#131C2E;--emd:#064E3B;--em:#047857;--emt:#ECFDF5;--dng:#DC2626;--dngt:#FEF2F2;--bg:#F8FAFC;--w:#FFFFFF;--txt:#0F172A;--mut:#64748B;--bd:#E2E8F0;--sh:0 2px 10px rgba(11,17,30,.06)}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;background:var(--bg);color:var(--txt);line-height:1.45;padding-bottom:84px}
 a{text-decoration:none;color:inherit}
@@ -27,10 +27,14 @@ a{text-decoration:none;color:inherit}
 .stt{font-size:16px;font-weight:800;margin-bottom:12px}
 .fg{margin-bottom:11px}.fl{display:block;font-size:12px;font-weight:700;color:var(--mut);margin-bottom:4px}
 .finp,.fsel{width:100%;padding:11px 12px;border-radius:11px;border:1px solid var(--bd);font-size:13.5px;background:var(--bg);outline:none}
+.finp:focus,.fsel:focus{border-color:var(--em);background:var(--w)}
 .iwrap{display:flex;align-items:center;gap:10px}
 .iprev{width:46px;height:46px;border-radius:11px;border:1px solid var(--bd);background:var(--bg);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0}
 .iprev img{width:100%;height:100%;object-fit:cover;display:none}
 .r2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pcode-row{display:flex;gap:6px;align-items:center}
+.pcode-rm{background:var(--dngt);color:var(--dng);border:1px solid rgba(220,38,38,.3);border-radius:10px;padding:11px 10px;font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap;flex-shrink:0}
+.pcode-hint{font-size:11px;color:var(--mut);margin-top:4px}
 .pbtn{width:100%;background:var(--em);color:var(--w);border:none;padding:13px;border-radius:12px;font-size:14px;font-weight:800;cursor:pointer;margin-top:4px}
 .bnav{position:fixed;bottom:0;left:0;right:0;z-index:160;background:var(--w);border-top:1px solid var(--bd);box-shadow:0 -4px 20px rgba(11,17,30,.08);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
 .bni{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
@@ -85,6 +89,7 @@ a{text-decoration:none;color:inherit}
             <label class="fl" data-i18n="lblStoreCat">दुकान की कैटेगरी</label>
             <select id="sCat" class="fsel" required>
               <option value="Grocery">Grocery / Kirana</option>
+              <option value="Restaurant">Hotel &amp; Restaurant</option>
               <option value="Bakery">Bakery / Sweets</option>
               <option value="Beverages">Water &amp; Drinks</option>
               <option value="Pharmacy">Medical / Pharmacy</option>
@@ -101,17 +106,15 @@ a{text-decoration:none;color:inherit}
         <div class="r2">
           <div class="fg"><label class="fl" data-i18n="lblMinOrder">मिनिमम ऑर्डर (Rs. - 0 = कोई सीमा नहीं)</label><input id="sMinOrder" type="number" min="0" class="finp" value="0" placeholder="e.g. 100"/></div>
           <div class="fg">
-            <label class="fl" data-i18n="lblStoreColor">स्टोर कार्ड का रंग</label>
-            <select id="sTheme" class="fsel">
-              <option value="linear-gradient(135deg,#064E3B,#10B981)">Emerald Green</option>
-              <option value="linear-gradient(135deg,#78350F,#F59E0B)">Amber Gold</option>
-              <option value="linear-gradient(135deg,#0F172A,#0284C7)">Ocean Blue</option>
-              <option value="linear-gradient(135deg,#9A3412,#FB923C)">Warm Orange</option>
-              <option value="linear-gradient(135deg,#0B111E,#475569)">Obsidian Slate</option>
-            </select>
+            <label class="fl" data-i18n="lblPartnerCode">आपका हेल्पर / पार्टनर कोड (6-Digit)</label>
+            <div class="pcode-row">
+              <input id="sPartnerCode" type="tel" maxlength="6" inputmode="numeric" class="finp" placeholder="6-digit code" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,6)"/>
+              <button type="button" class="pcode-rm" id="rmPartnerBtn" onclick="BOS.removePartnerCode()" data-i18n="btnRemovePartner">हटाएं</button>
+            </div>
+            <div class="pcode-hint" data-i18n="partnerCodeHint">पार्टनर का 6-अंकों का कोड डालें या खाली छोड़कर हटाएं।</div>
           </div>
         </div>
-        <button type="submit" class="pbtn" data-i18n="btnSaveStore">दुकान सेव और लाइव करें</button>
+        <button type="submit" class="pbtn" data-i18n="btnSaveStore">दुकान सेव / अप्रूवल के लिए भेजें</button>
       </form>
     </div>
   </main>
@@ -127,6 +130,6 @@ a{text-decoration:none;color:inherit}
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-  <script src="vendor.js?v=2"></script>
+  <script src="vendor.js?v=9"></script>
 </body>
 </html>
