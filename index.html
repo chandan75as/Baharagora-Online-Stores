@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#0B111E" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="https://iili.io/sUYeK3Si.png" />
   <title>Baharagora Online Stores - दुकानदार पोर्टल</title>
   <style>
     :root {
@@ -22,12 +25,7 @@
       --bd: #E2E8F0;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
@@ -38,266 +36,109 @@
     }
 
     .topbar {
-      max-width: 680px;
-      margin: 0 auto;
-      padding: 16px 16px 0;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      color: var(--w);
+      max-width: 680px; margin: 0 auto; padding: 16px 16px 0;
+      display: flex; align-items: center; justify-content: space-between; color: var(--w);
     }
-
-    .brand-mini {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 14px;
-      font-weight: 800;
-      letter-spacing: -0.2px;
-    }
-
+    .brand-mini { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 800; letter-spacing: -0.2px; }
+    .brand-mini img { width: 28px; height: 28px; border-radius: 7px; object-fit: contain; background: rgba(255,255,255,.08); border: 1px solid rgba(16,185,129,.45); }
     .partner-pill {
-      font-size: 11px;
-      font-weight: 800;
-      color: #FDE68A;
-      background: rgba(245, 158, 11, 0.16);
-      border: 1px solid rgba(245, 158, 11, 0.4);
-      padding: 5px 11px;
-      border-radius: 999px;
+      font-size: 11px; font-weight: 800; color: #FDE68A;
+      background: rgba(245, 158, 11, 0.16); border: 1px solid rgba(245, 158, 11, 0.4);
+      padding: 5px 11px; border-radius: 999px;
     }
 
-    .container {
-      max-width: 680px;
-      margin: 0 auto;
-      padding: 16px 14px 36px;
+    .container { max-width: 680px; margin: 0 auto; padding: 14px 14px 36px; }
+
+    /* Install Banner */
+    .inst-card {
+      display: none; align-items: center; justify-content: space-between; gap: 10px;
+      background: var(--w); border: 1.5px solid rgba(16,185,129,.55);
+      border-radius: 16px; padding: 10px 12px; margin-bottom: 14px;
+      box-shadow: 0 8px 20px rgba(0,0,0,.2);
     }
+    .inst-card.v { display: flex; }
+    .inst-l { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .inst-ico { width: 42px; height: 42px; border-radius: 11px; overflow: hidden; border: 1px solid var(--bd); background: var(--obs); flex-shrink: 0; }
+    .inst-ico img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .inst-btn { background: var(--em); color: var(--w); border: none; padding: 8px 12px; border-radius: 10px; font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+    .inst-x { width: 27px; height: 27px; border-radius: 50%; border: none; background: #F1F5F9; color: var(--mut); font-size: 12px; font-weight: 800; cursor: pointer; flex-shrink: 0; }
 
     /* Hero Section */
-    .hero {
-      text-align: center;
-      color: var(--w);
-      padding: 12px 6px 24px;
-    }
-
+    .hero { text-align: center; color: var(--w); padding: 10px 6px 22px; }
     .logo-wrap {
-      width: 110px;
-      height: 110px;
-      margin: 0 auto 14px;
-      border-radius: 26px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 2px solid rgba(16, 185, 129, 0.55);
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
-      padding: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      width: 110px; height: 110px; margin: 0 auto 14px; border-radius: 26px;
+      background: rgba(255, 255, 255, 0.08); border: 2px solid rgba(16, 185, 129, 0.55);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35); padding: 10px;
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
     }
-
-    .logo-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
-    }
-
-    .hero-title {
-      font-size: 25px;
-      font-weight: 800;
-      letter-spacing: -0.3px;
-      margin-bottom: 6px;
-    }
-
-    .hero-sub {
-      font-size: 14px;
-      color: #CBD5E1;
-      max-width: 520px;
-      margin: 0 auto;
-    }
+    .logo-wrap img { width: 100%; height: 100%; object-fit: contain; display: block; border-radius: 16px; }
+    .hero-title { font-size: 25px; font-weight: 800; letter-spacing: -0.3px; margin-bottom: 6px; }
+    .hero-sub { font-size: 14px; color: #CBD5E1; max-width: 520px; margin: 0 auto; }
 
     /* Main Card */
     .card {
-      background: var(--w);
-      border-radius: 24px;
-      border: 1px solid var(--bd);
-      box-shadow: 0 18px 42px rgba(11, 17, 30, 0.11);
-      padding: 22px 18px;
+      background: var(--w); border-radius: 24px; border: 1px solid var(--bd);
+      box-shadow: 0 18px 42px rgba(11, 17, 30, 0.11); padding: 22px 18px;
     }
+    @media (min-width: 600px) { .card { padding: 28px 26px; } }
 
-    @media (min-width: 600px) {
-      .card {
-        padding: 28px 26px;
-      }
-    }
-
-    /* Mission Alert Box */
     .mission-box {
       background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%);
-      border: 1.5px solid rgba(217, 119, 6, 0.35);
-      border-radius: 18px;
-      padding: 16px;
-      margin-bottom: 20px;
+      border: 1.5px solid rgba(217, 119, 6, 0.35); border-radius: 18px;
+      padding: 16px; margin-bottom: 20px;
     }
+    .mission-head { display: flex; align-items: center; gap: 9px; font-size: 15px; font-weight: 800; color: #92400E; margin-bottom: 6px; }
+    .mission-text { font-size: 13.5px; color: #78350F; line-height: 1.6; }
 
-    .mission-head {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      font-size: 15px;
-      font-weight: 800;
-      color: #92400E;
-      margin-bottom: 6px;
-    }
+    .sec-label { display: inline-block; font-size: 11.5px; font-weight: 800; color: var(--em); background: var(--emt); padding: 4px 10px; border-radius: 7px; margin-bottom: 8px; }
+    .sec-title { font-size: 18px; font-weight: 800; color: var(--txt); margin-bottom: 14px; }
 
-    .mission-text {
-      font-size: 13.5px;
-      color: #78350F;
-      line-height: 1.6;
-    }
-
-    .sec-label {
-      display: inline-block;
-      font-size: 11.5px;
-      font-weight: 800;
-      color: var(--em);
-      background: var(--emt);
-      padding: 4px 10px;
-      border-radius: 7px;
-      margin-bottom: 8px;
-    }
-
-    .sec-title {
-      font-size: 18px;
-      font-weight: 800;
-      color: var(--txt);
-      margin-bottom: 14px;
-    }
-
-    /* Benefits Grid */
-    .benefits-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 11px;
-      margin-bottom: 22px;
-    }
-
-    @media (min-width: 560px) {
-      .benefits-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
+    .benefits-grid { display: grid; grid-template-columns: 1fr; gap: 11px; margin-bottom: 22px; }
+    @media (min-width: 560px) { .benefits-grid { grid-template-columns: 1fr 1fr; } }
 
     .benefit-item {
-      background: var(--bg);
-      border: 1px solid var(--bd);
-      border-radius: 15px;
-      padding: 13px;
-      display: flex;
-      align-items: flex-start;
-      gap: 11px;
+      background: var(--bg); border: 1px solid var(--bd); border-radius: 15px;
+      padding: 13px; display: flex; align-items: flex-start; gap: 11px;
     }
-
     .b-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: var(--emt);
-      color: var(--em);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
+      width: 36px; height: 36px; border-radius: 10px; background: var(--emt); color: var(--em);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
+    .b-title { font-size: 13.5px; font-weight: 800; color: var(--txt); margin-bottom: 3px; }
+    .b-desc { font-size: 12px; color: var(--mut); line-height: 1.45; }
 
-    .b-title {
-      font-size: 13.5px;
-      font-weight: 800;
-      color: var(--txt);
-      margin-bottom: 3px;
-    }
-
-    .b-desc {
-      font-size: 12px;
-      color: var(--mut);
-      line-height: 1.45;
-    }
-
-    /* Login Action Area */
-    .login-box {
-      border-top: 1px solid var(--bd);
-      padding-top: 18px;
-      text-align: center;
-    }
-
-    .login-prompt {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--mut);
-      margin-bottom: 12px;
-    }
-
+    .login-box { border-top: 1px solid var(--bd); padding-top: 18px; text-align: center; }
+    .login-prompt { font-size: 13px; font-weight: 700; color: var(--mut); margin-bottom: 12px; }
     .google-btn {
-      width: 100%;
-      background: var(--obs);
-      color: var(--w);
-      border: none;
-      padding: 14px 18px;
-      border-radius: 14px;
-      font-size: 15px;
-      font-weight: 800;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      box-shadow: 0 10px 24px rgba(11, 17, 30, 0.22);
-      transition: transform 0.15s, background 0.15s;
+      width: 100%; background: var(--obs); color: var(--w); border: none; padding: 14px 18px;
+      border-radius: 14px; font-size: 15px; font-weight: 800; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 12px;
+      box-shadow: 0 10px 24px rgba(11, 17, 30, 0.22); transition: transform 0.15s, background 0.15s;
     }
-
-    .google-btn:active {
-      transform: scale(0.98);
-      background: var(--emd);
-    }
-
-    .g-badge {
-      width: 26px;
-      height: 26px;
-      background: var(--w);
-      border-radius: 7px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .status-msg {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--em);
-      margin-top: 10px;
-      min-height: 18px;
-    }
-
+    .google-btn:active { transform: scale(0.98); background: var(--emd); }
+    .g-badge { width: 26px; height: 26px; background: var(--w); border-radius: 7px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .status-msg { font-size: 12.5px; font-weight: 700; color: var(--em); margin-top: 10px; min-height: 18px; }
     .continue-link {
-      display: none;
-      margin-top: 10px;
-      width: 100%;
-      background: var(--em);
-      color: var(--w);
-      text-decoration: none;
-      padding: 13px;
-      border-radius: 13px;
-      font-size: 14.5px;
-      font-weight: 800;
+      display: none; margin-top: 10px; width: 100%; background: var(--em); color: var(--w);
+      text-decoration: none; padding: 13px; border-radius: 13px; font-size: 14.5px; font-weight: 800;
     }
+    .continue-link.show { display: block; }
+    .foot-note { font-size: 11.5px; color: #64748B; margin-top: 10px; }
 
-    .continue-link.show {
-      display: block;
+    /* Popups (YouTube Video & Manual Install) */
+    .ov {
+      position: fixed; inset: 0; background: rgba(11,17,30,.85); backdrop-filter: blur(4px);
+      z-index: 10000; display: none; align-items: center; justify-content: center; padding: 18px;
     }
-
-    .foot-note {
-      font-size: 11.5px;
-      color: #64748B;
-      margin-top: 10px;
+    .ov.open { display: flex; }
+    .ov-box {
+      position: relative; width: 100%; max-width: 420px; background: var(--obs);
+      border-radius: 20px; border: 2px solid var(--eml); overflow: visible;
+    }
+    .ov-close {
+      position: absolute; top: -14px; right: -10px; width: 38px; height: 38px; border-radius: 50%;
+      background: #0F172A; color: #FFF; border: 2.5px solid #FFF; font-size: 20px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 20;
     }
   </style>
 </head>
@@ -305,26 +146,37 @@
 
   <div class="topbar">
     <div class="brand-mini">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-        <polyline points="9 22 9 12 15 12 15 22"></polyline>
-      </svg>
+      <img src="https://iili.io/sUYeK3Si.png" alt="Logo" />
       <span>Baharagora Online Stores</span>
     </div>
-    <span class="partner-pill">दुकानदार पार्टनर पोर्टल</span>
+    <span class="partner-pill">दुकानदार पोर्टल</span>
   </div>
 
   <main class="container">
+    <!-- Install App Banner -->
+    <div class="inst-card" id="installBanner">
+      <div class="inst-l">
+        <div class="inst-ico"><img src="https://iili.io/sUYeK3Si.png" alt="BOS App" /></div>
+        <div>
+          <div style="font-size:13px;font-weight:800;color:#0F172A">Baharagora Online Stores</div>
+          <div style="font-size:11px;color:#475569">होम स्क्रीन पर App इंस्टॉल करें</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:6px;align-items:center">
+        <button type="button" class="inst-btn" onclick="triggerPwaInstall()">Install App</button>
+        <button type="button" class="inst-x" onclick="dismissPwaBanner()">×</button>
+      </div>
+    </div>
+
     <section class="hero">
       <div class="logo-wrap">
-        <img src="https://iili.io/oIW0Ilj.png" alt="Baharagora Online Stores Logo" />
+        <img src="https://iili.io/sUYeK3Si.png" alt="Baharagora Online Stores Logo" />
       </div>
       <h1 class="hero-title">Baharagora Online Stores</h1>
       <p class="hero-sub">बहरागोड़ा के सभी दुकानदारों का अपना डिजिटल मंच — अब अपनी दुकान को ऑनलाइन लाएं और सीधे ग्राहकों से जुड़ें।</p>
     </section>
 
     <section class="card">
-      <!-- Main Aim in Hindi -->
       <div class="mission-box">
         <div class="mission-head">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B45309" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
@@ -399,7 +251,6 @@
         </div>
       </div>
 
-      <!-- Vendor Google Login Section -->
       <div class="login-box">
         <div class="login-prompt">अपनी दुकान रजिस्टर करने या डैशबोर्ड खोलने के लिए लॉगिन करें</div>
 
@@ -422,7 +273,30 @@
     </section>
   </main>
 
-  <!-- Firebase SDKs -->
+  <!-- Manual Install Modal -->
+  <div class="ov" id="iosInstallModal" onclick="this.classList.remove('open')">
+    <div class="ov-box" style="background:#FFF;max-width:340px;padding:22px;text-align:center" onclick="event.stopPropagation()">
+      <button type="button" class="ov-close" onclick="iosInstallModal.classList.remove('open')">×</button>
+      <img src="https://iili.io/sUYeK3Si.png" style="width:60px;height:60px;border-radius:14px;margin-bottom:8px" alt="Logo" />
+      <h3 style="font-size:16px;font-weight:800;margin-bottom:6px;color:#0F172A">Install Baharagora Online Stores</h3>
+      <p style="font-size:13px;color:#475569">Browser ka <strong>Menu (⋮)</strong> ya <strong>Share</strong> dabayein aur <strong>"Add to Home screen"</strong> chunein.</p>
+    </div>
+  </div>
+
+  <!-- Vendor YouTube Video Popup -->
+  <div class="ov" id="ytPopupModal">
+    <div class="ov-box" id="ytPopupBox">
+      <button type="button" class="ov-close" onclick="closeYtPopup()" aria-label="Close">×</button>
+      <div style="border-radius:18px;overflow:hidden;background:#000">
+        <div style="position:relative;width:100%;aspect-ratio:16/9" id="ytFrameBox"></div>
+        <div style="padding:10px 14px;background:#131C2E;color:#FFF;display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700">
+          <input type="checkbox" id="ytDontShowChk" style="width:16px;height:16px;accent-color:#10B981" />
+          <label for="ytDontShowChk" style="cursor:pointer">आज फिर न दिखाएं (Don't show for today)</label>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
@@ -438,19 +312,111 @@
       measurementId: "G-7J2D6YGGJY"
     };
 
-    if (!firebase.apps.length) {
-      firebase.initializeApp(firebaseConfig);
-    }
-
+    if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
     const auth = firebase.auth();
     const db = firebase.firestore();
+
+    // PWA Install Setup
+    let deferredPrompt = null;
+    const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+    if (!isStandalone && sessionStorage.getItem("bos_inst_dismissed") !== "1") {
+      document.getElementById("installBanner").classList.add("v");
+    }
+    window.addEventListener("beforeinstallprompt", e => {
+      e.preventDefault();
+      deferredPrompt = e;
+      if (!isStandalone) document.getElementById("installBanner").classList.add("v");
+    });
+    async function triggerPwaInstall() {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+        document.getElementById("installBanner").classList.remove("v");
+      } else {
+        document.getElementById("iosInstallModal").classList.add("open");
+      }
+    }
+    function dismissPwaBanner() {
+      document.getElementById("installBanner").classList.remove("v");
+      sessionStorage.setItem("bos_inst_dismissed", "1");
+    }
+
+    // YouTube Popup System (Reads vendorYtVideoUrl & vendorYtVideoRatio from settings/homeConfig)
+    function getYouTubeVideoId(url) {
+      if (!url) return "";
+      const m = String(url).trim().match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+      return m ? m[1] : (/^[a-zA-Z0-9_-]{11}$/.test(url.trim()) ? url.trim() : "");
+    }
+    const todayKey = () => {
+      const d = new Date();
+      return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+    };
+
+    let ytPopupShown = false;
+    let ytPopupOpen = false;
+    let redirectTimer = null;
+    let loggedInUser = null;
+
+    function maybeShowYtPopup(url, ratio) {
+      if (ytPopupShown || !url) return;
+      const id = getYouTubeVideoId(url);
+      if (!id || localStorage.getItem("bos_yt_hide_" + id) === todayKey()) return;
+      ytPopupShown = true;
+      ytPopupOpen = true;
+      if (redirectTimer) { clearTimeout(redirectTimer); redirectTimer = null; }
+      const isShort = ratio === "9/16";
+      document.getElementById("ytPopupBox").style.maxWidth = isShort ? "300px" : "420px";
+      document.getElementById("ytFrameBox").style.aspectRatio = isShort ? "9/16" : "16/9";
+      document.getElementById("ytFrameBox").innerHTML = `<iframe src="https://www.youtube.com/embed/${id}?autoplay=1&rel=0&playsinline=1" style="width:100%;height:100%;border:0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+      const modal = document.getElementById("ytPopupModal");
+      modal.dataset.vid = id;
+      modal.classList.add("open");
+    }
+
+    function closeYtPopup() {
+      const modal = document.getElementById("ytPopupModal");
+      const id = modal.dataset.vid;
+      if (id && document.getElementById("ytDontShowChk").checked) {
+        localStorage.setItem("bos_yt_hide_" + id, todayKey());
+      }
+      document.getElementById("ytFrameBox").innerHTML = "";
+      modal.classList.remove("open");
+      ytPopupOpen = false;
+      if (loggedInUser) {
+        window.location.href = "home.html";
+      }
+    }
+
+    // Load cached vendor video immediately so it shows before any redirect
+    try {
+      const cached = JSON.parse(localStorage.getItem("bos_yt_cfg") || "{}");
+      if (cached.vendorYtVideoUrl) maybeShowYtPopup(cached.vendorYtVideoUrl, cached.vendorYtVideoRatio);
+    } catch (e) {}
+
+    // Live Firestore listener for Vendor YouTube Video
+    db.collection("settings").doc("homeConfig").onSnapshot(doc => {
+      if (!doc.exists) return;
+      const d = doc.data();
+      const cfg = {
+        vendorYtVideoUrl: d.vendorYtVideoUrl || "",
+        vendorYtVideoRatio: d.vendorYtVideoRatio || "16/9"
+      };
+      try { localStorage.setItem("bos_yt_cfg", JSON.stringify(cfg)); } catch (e) {}
+      if (cfg.vendorYtVideoUrl) {
+        maybeShowYtPopup(cfg.vendorYtVideoUrl, cfg.vendorYtVideoRatio);
+      }
+    }, () => {});
+
+    // Google Auth
     const statusEl = document.getElementById("loginStatus");
     const loginBtn = document.getElementById("vendorGoogleBtn");
     const goHomeBtn = document.getElementById("goHomeBtn");
 
-    // Auto-redirect to home.html if vendor is already logged in
-    auth.onAuthStateChanged(async (user) => {
+    auth.onAuthStateChanged((user) => {
       if (user) {
+        loggedInUser = user;
         const vendorData = {
           uid: user.uid,
           ownerName: user.displayName || "Baharagora Vendor",
@@ -460,20 +426,20 @@
         localStorage.setItem("bos_vendor_user", JSON.stringify(vendorData));
         statusEl.textContent = "लॉगिन सफल! डैशबोर्ड खुल रहा है...";
         goHomeBtn.classList.add("show");
-        setTimeout(() => {
-          window.location.href = "home.html";
-        }, 700);
+        if (!ytPopupOpen) {
+          redirectTimer = setTimeout(() => {
+            if (!ytPopupOpen) window.location.href = "home.html";
+          }, 900);
+        }
       }
     });
 
-    // Google Sign-In Click Handler
     loginBtn.addEventListener("click", async () => {
       statusEl.textContent = "Google अकाउंट से जुड़ रहा है...";
       try {
         const provider = new firebase.auth.GoogleAuthProvider();
         const result = await auth.signInWithPopup(provider);
         const user = result.user;
-
         if (user) {
           const vendorRef = db.collection("vendors").doc(user.uid);
           const docSnap = await vendorRef.get();
