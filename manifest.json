@@ -1,6 +1,6 @@
 {
-  "name": "Baharagora Online Stores",
-  "short_name": "BOS Vendor",
+  "name": "BG Stores",
+  "short_name": "BG Stores",
   "start_url": "index.html",
   "display": "standalone",
   "background_color": "#0B111E",
