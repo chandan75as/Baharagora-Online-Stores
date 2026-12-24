@@ -2,6 +2,7 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/><meta name="theme-color" content="#0B111E"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/><link rel="manifest" href="manifest.json"/><link rel="apple-touch-icon" href="https://iili.io/sUYeK3Si.png"/>
 <title>Products - Baharagora Online Stores</title>
 <style>
 :root{--obs:#0B111E;--obs2:#131C2E;--emd:#064E3B;--em:#047857;--eml:#10B981;--emt:#ECFDF5;--gold:#D97706;--goldl:#FEF3C7;--dng:#DC2626;--dngt:#FEF2F2;--bg:#F8FAFC;--w:#FFFFFF;--txt:#0F172A;--mut:#64748B;--bd:#E2E8F0;--sh:0 2px 10px rgba(11,17,30,.06)}
@@ -11,13 +12,17 @@ a{text-decoration:none;color:inherit}
 .hd{position:sticky;top:0;z-index:120;background:linear-gradient(180deg,var(--obs),var(--obs2));color:var(--w);box-shadow:0 6px 20px rgba(11,17,30,.22)}
 .hdi{max-width:1000px;margin:0 auto;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px}
 .bl{display:flex;align-items:center;gap:9px;min-width:0}
-.logo{height:38px;width:38px;border-radius:10px;background:rgba(255,255,255,.08);border:1px solid rgba(16,185,129,.45);padding:4px;flex-shrink:0}
-.logo img{width:100%;height:100%;object-fit:contain;display:block}
+.logo{height:38px;width:38px;border-radius:10px;background:rgba(255,255,255,.08);border:1px solid rgba(16,185,129,.45);padding:3px;flex-shrink:0;overflow:hidden}
+.logo img{width:100%;height:100%;object-fit:contain;display:block;border-radius:6px}
 .bt{font-size:15px;font-weight:800}.bs{font-size:11px;color:#6EE7B7}
 .hd-act{display:flex;gap:6px;flex-shrink:0}
 .lbtn{background:rgba(16,185,129,.18);border:1px solid rgba(16,185,129,.45);color:#A7F3D0;font-size:11.5px;font-weight:800;padding:7px 10px;border-radius:9px;cursor:pointer}
-.obtn{background:rgba(220,38,38,.16);border:1px solid rgba(248,113,113,.4);color:#FCA5A5;font-size:11.5px;font-weight:700;padding:7px 10px;border-radius:9px;cursor:pointer}
 .ct{max-width:1000px;margin:0 auto;padding:14px 12px 24px}
+
+.inst-card{display:none;align-items:center;justify-content:space-between;gap:10px;background:var(--w);border:1.5px solid rgba(16,185,129,.45);border-radius:16px;padding:10px 12px;margin-bottom:12px;box-shadow:var(--sh)}.inst-card.v{display:flex}
+.inst-l{display:flex;align-items:center;gap:10px;min-width:0}.inst-ico{width:42px;height:42px;border-radius:11px;overflow:hidden;border:1px solid var(--bd);background:var(--obs);flex-shrink:0}.inst-ico img{width:100%;height:100%;object-fit:cover;display:block}
+.inst-btn{background:var(--em);color:var(--w);border:none;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap}.inst-x{width:27px;height:27px;border-radius:50%;border:none;background:#F1F5F9;color:var(--mut);font-size:12px;font-weight:800;cursor:pointer}
+
 .shero{background:linear-gradient(135deg,var(--obs),var(--emd));color:var(--w);border-radius:20px;padding:18px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .shero-logo{width:54px;height:54px;border-radius:14px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0}
 .shero-logo svg{width:32px;height:32px}
@@ -27,38 +32,20 @@ a{text-decoration:none;color:inherit}
 .scard{background:var(--w);border:1px solid var(--bd);border-radius:14px;padding:12px 8px;text-align:center;box-shadow:var(--sh)}
 .snum{font-size:16px;font-weight:800}.slbl{font-size:11px;font-weight:700;color:var(--mut);margin-top:2px}
 
-/* Collapsible Add Product Trigger Button */
-.add-trigger-btn{
-  width:100%;background:linear-gradient(135deg,var(--em),var(--emd));color:var(--w);
-  border:none;border-radius:15px;padding:14px 16px;margin-bottom:15px;
-  font-size:14.5px;font-weight:800;cursor:pointer;
-  display:flex;align-items:center;justify-content:center;gap:9px;
-  box-shadow:0 6px 18px rgba(4,120,87,.24)
-}
+.add-trigger-btn{width:100%;background:linear-gradient(135deg,var(--em),var(--emd));color:var(--w);border:none;border-radius:15px;padding:14px 16px;margin-bottom:15px;font-size:14.5px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;box-shadow:0 6px 18px rgba(4,120,87,.24)}
 .add-trigger-btn:active{transform:scale(.99)}
-.plus-circle{
-  width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.2);
-  display:inline-flex;align-items:center;justify-content:center
-}
+.plus-circle{width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.2);display:inline-flex;align-items:center;justify-content:center}
 
 .box{background:var(--w);border:1px solid var(--bd);border-radius:18px;padding:16px;margin-bottom:16px;box-shadow:var(--sh)}
-.form-drawer{display:none}
-.form-drawer.open{display:block}
+.form-drawer{display:none}.form-drawer.open{display:block}
 .shd{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:8px}
 .stt{font-size:16px;font-weight:800}.bcnt{font-size:11.5px;font-weight:800;color:var(--em);background:var(--emt);padding:3px 10px;border-radius:999px}
-.close-form-btn{
-  background:#F1F5F9;border:1px solid var(--bd);color:var(--mut);
-  width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;
-  cursor:pointer;flex-shrink:0
-}
+.close-form-btn{background:#F1F5F9;border:1px solid var(--bd);color:var(--mut);width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
 .fg{margin-bottom:11px}.fl{display:block;font-size:12px;font-weight:700;color:var(--mut);margin-bottom:4px}
 .finp{width:100%;padding:11px 12px;border-radius:11px;border:1px solid var(--bd);font-size:13.5px;background:var(--bg);outline:none}
 .finp:focus{border-color:var(--eml);background:var(--w)}
 .cat-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
-.cat-chip{
-  background:var(--emt);color:var(--emd);border:1px solid rgba(4,120,87,.25);
-  font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;cursor:pointer
-}
+.cat-chip{background:var(--emt);color:var(--emd);border:1px solid rgba(4,120,87,.25);font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;cursor:pointer}
 .cat-chip:active{background:var(--em);color:var(--w)}
 
 .r2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -72,8 +59,7 @@ a{text-decoration:none;color:inherit}
 .form-btns{display:flex;gap:8px}
 .pbtn{flex:1;background:var(--em);color:var(--w);border:none;padding:13px;border-radius:12px;font-size:14px;font-weight:800;cursor:pointer}
 .cbtn{display:inline-flex;align-items:center;justify-content:center;background:#E2E8F0;color:var(--txt);border:none;padding:13px 16px;border-radius:12px;font-size:13.5px;font-weight:800;cursor:pointer}
-.prod-list,.plist{display:grid;grid-template-columns:1fr;gap:10px}
-@media(min-width:640px){.prod-list,.plist{grid-template-columns:1fr 1fr}}
+.prod-list,.plist{display:grid;grid-template-columns:1fr;gap:10px}@media(min-width:640px){.prod-list,.plist{grid-template-columns:1fr 1fr}}
 .prod-item{background:var(--bg);border:1px solid var(--bd);border-radius:14px;padding:11px;display:flex;align-items:center;justify-content:space-between;gap:8px}
 .prod-left{display:flex;align-items:center;gap:10px;min-width:0}
 .prod-thumb{width:52px;height:52px;border-radius:11px;background:var(--w);border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0}
@@ -86,6 +72,11 @@ a{text-decoration:none;color:inherit}
 .edit-btn{background:var(--emt);color:var(--emd);border:1px solid rgba(4,120,87,.3);font-size:11.5px;font-weight:800;padding:6px 10px;border-radius:8px;cursor:pointer}
 .del-btn{background:var(--dngt);color:var(--dng);border:1px solid rgba(220,38,38,.25);font-size:11.5px;font-weight:800;padding:6px 10px;border-radius:8px;cursor:pointer}
 .empty-box{text-align:center;padding:30px 16px;color:var(--mut);font-size:13px;background:var(--bg);border:1px dashed #CBD5E1;border-radius:14px}
+
+.ov{position:fixed;inset:0;background:rgba(11,17,30,.78);z-index:10000;display:none;align-items:center;justify-content:center;padding:18px}.ov.open{display:flex}
+.ov-box{position:relative;width:100%;max-width:340px;background:var(--w);border-radius:20px;padding:22px;text-align:center;border:2px solid var(--eml)}
+.ov-close{position:absolute;top:-12px;right:-10px;width:34px;height:34px;border-radius:50%;background:var(--obs);color:#FFF;border:2px solid #FFF;font-size:18px;font-weight:800;cursor:pointer}
+
 .bnav{position:fixed;bottom:0;left:0;right:0;z-index:160;background:var(--w);border-top:1px solid var(--bd);box-shadow:0 -4px 20px rgba(11,17,30,.08);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
 .bni{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .nbtn{border-radius:12px;padding:7px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--mut);font-size:11.5px;font-weight:700}
@@ -97,16 +88,29 @@ a{text-decoration:none;color:inherit}
 <body data-page="home">
   <header class="hd"><div class="hdi">
     <div class="bl">
-      <div class="logo"><img src="https://iili.io/oIW0Ilj.png" alt="Logo"/></div>
+      <div class="logo"><img src="https://iili.io/sUYeK3Si.png" alt="Logo"/></div>
       <div><div class="bt">Baharagora Online Stores</div><div class="bs" id="vendorOwnerLabel">Dashboard</div></div>
     </div>
     <div class="hd-act">
       <button type="button" class="lbtn" onclick="BOS.toggleLang()"><span id="langBtnText">English</span></button>
-      <button type="button" class="obtn" id="logoutBtn" onclick="BOS.logout()">लॉगआउट</button>
     </div>
   </div></header>
 
   <main class="ct">
+    <div class="inst-card" id="installBanner">
+      <div class="inst-l">
+        <div class="inst-ico"><img src="https://iili.io/sUYeK3Si.png" alt="BOS App"/></div>
+        <div>
+          <div style="font-size:13px;font-weight:800">Baharagora Online Stores</div>
+          <div style="font-size:11px;color:var(--mut)" data-i18n="installSub">होम स्क्रीन पर इंस्टॉल करें</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:6px;align-items:center">
+        <button type="button" class="inst-btn" onclick="BOS.triggerInstall()">Install App</button>
+        <button type="button" class="inst-x" onclick="BOS.dismissInstall()">×</button>
+      </div>
+    </div>
+
     <div class="shero">
       <div>
         <span class="lpill pending" id="storeLiveBadge">दुकान रजिस्टर होना बाकी है</span>
@@ -120,11 +124,10 @@ a{text-decoration:none;color:inherit}
 
     <div class="srow">
       <div class="scard"><div class="snum" id="statProducts">0</div><div class="slbl" data-i18n="statProds">कुल प्रोडक्ट</div></div>
-      <div class="scard"><div class="snum" id="statOrders">0</div><div class="slbl" data-i18n="statOrders">आए हुए ऑर्डर</div></div>
+      <div class="scard"><div class="snum" id="statOrders">0</div><div class="slbl" data-i18n="statOrders">लाइव ऑर्डर</div></div>
       <div class="scard"><div class="snum" id="statMinOrder">Rs. 0</div><div class="slbl" data-i18n="statMin">मिनिमम ऑर्डर</div></div>
     </div>
 
-    <!-- COLLAPSED BUTTON TO OPEN ADD PRODUCT FORM -->
     <button type="button" class="add-trigger-btn" id="openProdFormBtn" onclick="BOS.openProductForm()">
       <span class="plus-circle">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
@@ -132,7 +135,6 @@ a{text-decoration:none;color:inherit}
       <span data-i18n="btnOpenAdd">नया प्रोडक्ट जोड़ें (+ Add Product)</span>
     </button>
 
-    <!-- COLLAPSIBLE ADD / EDIT PRODUCT FORM -->
     <div class="box form-drawer" id="prodFormDrawer">
       <div class="shd">
         <h2 class="stt" id="prodFormTitle" data-i18n="addProdTitle">नया प्रोडक्ट जोड़ें</h2>
@@ -187,6 +189,15 @@ a{text-decoration:none;color:inherit}
     </div>
   </main>
 
+  <div class="ov" id="iosInstallModal" onclick="this.classList.remove('open')">
+    <div class="ov-box" onclick="event.stopPropagation()">
+      <button type="button" class="ov-close" onclick="iosInstallModal.classList.remove('open')">×</button>
+      <img src="https://iili.io/sUYeK3Si.png" style="width:60px;height:60px;border-radius:14px;margin-bottom:8px" alt="Logo"/>
+      <h3 style="font-size:16px;font-weight:800;margin-bottom:6px">Install Baharagora Online Stores</h3>
+      <p style="font-size:13px;color:var(--mut)">Browser ka <strong>Menu (⋮)</strong> ya <strong>Share</strong> dabayein aur <strong>"Add to Home screen"</strong> chunein.</p>
+    </div>
+  </div>
+
   <div class="toast" id="toast"></div>
 
   <nav class="bnav"><div class="bni">
@@ -199,6 +210,6 @@ a{text-decoration:none;color:inherit}
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-  <script src="vendor.js?v=7"></script>
+  <script src="vendor.js?v=10"></script>
 </body>
 </html>
