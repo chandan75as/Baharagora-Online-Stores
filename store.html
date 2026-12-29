@@ -1,135 +1,487 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/><meta name="theme-color" content="#0B111E"/>
-<title>My Store - Baharagora Online Stores</title>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/><meta name="theme-color" content="#5B0720"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/><meta name="apple-mobile-web-app-title" content="BG Stores"/>
+<link rel="icon" type="image/png" href="https://iili.io/sUYeK3Si.png"/><link rel="apple-touch-icon" href="https://iili.io/sUYeK3Si.png"/><link rel="manifest" href="manifest.json?v=12"/>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin/><link rel="preconnect" href="https://firestore.googleapis.com" crossorigin/><link rel="preconnect" href="https://iili.io" crossorigin/>
+<title>My Store &amp; Dashboard - BG Stores</title>
 <style>
-:root{--obs:#0B111E;--obs2:#131C2E;--emd:#064E3B;--em:#047857;--emt:#ECFDF5;--dng:#DC2626;--dngt:#FEF2F2;--bg:#F8FAFC;--w:#FFFFFF;--txt:#0F172A;--mut:#64748B;--bd:#E2E8F0;--sh:0 2px 10px rgba(11,17,30,.06)}
+:root{--pr:#6B0926;--prd:#430417;--prl:#9E2236;--bg-p:#FBF4F6;--bg:#F7F3EE;--w:#FFF;--txt:#2B141A;--mut:#6E5A60;--bd:#E6DBD0;--bj:#EDE8D0;--bjh:#FAF7EA;--bjd:#DFD7B6;--bjl:#B5AA82;--ok:#15803D;--okl:#ECFDF5;--warn:#B45309;--warnl:#FEF3C7;--dng:#B91C1C;--dngl:#FEF2F2;--ease:cubic-bezier(.34,1.56,.64,1);--sh:0 6px 16px rgba(67,4,23,.09)}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;background:var(--bg);color:var(--txt);line-height:1.45;padding-bottom:84px}
-a{text-decoration:none;color:inherit}
-.hd{position:sticky;top:0;z-index:120;background:linear-gradient(180deg,var(--obs),var(--obs2));color:var(--w);box-shadow:0 6px 20px rgba(11,17,30,.22)}
-.hdi{max-width:1000px;margin:0 auto;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px}
-.bl{display:flex;align-items:center;gap:9px}
-.logo{height:38px;width:38px;border-radius:10px;background:rgba(255,255,255,.08);border:1px solid rgba(16,185,129,.45);padding:4px}
-.logo img{width:100%;height:100%;object-fit:contain;display:block}
-.bt{font-size:15px;font-weight:800}.bs{font-size:11px;color:#6EE7B7}
-.hd-act{display:flex;gap:6px}
-.lbtn{background:rgba(16,185,129,.18);border:1px solid rgba(16,185,129,.45);color:#A7F3D0;font-size:11.5px;font-weight:800;padding:7px 10px;border-radius:9px;cursor:pointer}
-.obtn{background:rgba(220,38,38,.16);border:1px solid rgba(248,113,113,.4);color:#FCA5A5;font-size:11.5px;font-weight:700;padding:7px 10px;border-radius:9px;cursor:pointer}
-.ct{max-width:760px;margin:0 auto;padding:16px 12px 24px}
-.shero{background:linear-gradient(135deg,var(--obs),var(--emd));color:var(--w);border-radius:20px;padding:18px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.shero-logo{width:56px;height:56px;border-radius:15px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0}
-.shero-logo svg{width:34px;height:34px}
-.lpill{display:inline-block;font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;background:rgba(16,185,129,.2);border:1px solid rgba(16,185,129,.45);color:#A7F3D0;margin-bottom:6px}
-.lpill.pending{background:rgba(245,158,11,.2);border-color:rgba(245,158,11,.45);color:#FDE68A}
-.box{background:var(--w);border:1px solid var(--bd);border-radius:18px;padding:16px;box-shadow:var(--sh)}
-.stt{font-size:16px;font-weight:800;margin-bottom:12px}
-.fg{margin-bottom:11px}.fl{display:block;font-size:12px;font-weight:700;color:var(--mut);margin-bottom:4px}
-.finp,.fsel{width:100%;padding:11px 12px;border-radius:11px;border:1px solid var(--bd);font-size:13.5px;background:var(--bg);outline:none}
-.finp:focus,.fsel:focus{border-color:var(--em);background:var(--w)}
-.iwrap{display:flex;align-items:center;gap:10px}
-.iprev{width:46px;height:46px;border-radius:11px;border:1px solid var(--bd);background:var(--bg);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0}
-.iprev img{width:100%;height:100%;object-fit:cover;display:none}
-.r2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.pcode-row{display:flex;gap:6px;align-items:center}
-.pcode-rm{background:var(--dngt);color:var(--dng);border:1px solid rgba(220,38,38,.3);border-radius:10px;padding:11px 10px;font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap;flex-shrink:0}
-.pcode-hint{font-size:11px;color:var(--mut);margin-top:4px}
-.pbtn{width:100%;background:var(--em);color:var(--w);border:none;padding:13px;border-radius:12px;font-size:14px;font-weight:800;cursor:pointer;margin-top:4px}
-.bnav{position:fixed;bottom:0;left:0;right:0;z-index:160;background:var(--w);border-top:1px solid var(--bd);box-shadow:0 -4px 20px rgba(11,17,30,.08);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
-.bni{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.nbtn{border-radius:12px;padding:7px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--mut);font-size:11.5px;font-weight:700}
-.nbtn.a{color:var(--emd);background:var(--emt)}.nbtn.a svg{stroke:var(--em)}
-.toast{position:fixed;bottom:78px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--obs);color:var(--w);padding:9px 18px;border-radius:999px;font-size:12.5px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:300;white-space:nowrap}
-.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;background:var(--bg);color:var(--txt);line-height:1.45;padding-bottom:calc(92px + env(safe-area-inset-bottom));overflow-x:hidden}
+a{text-decoration:none;color:inherit}button,.nbtn{touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.b3d{background:linear-gradient(180deg,var(--bjh) 0%,var(--bj) 56%,var(--bjd) 100%);color:var(--prd);border:1.5px solid #C9BE96;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.92),0 4px 0 var(--bjl),0 7px 14px rgba(45,4,16,.2);transition:transform .14s var(--ease),box-shadow .14s ease,filter .14s ease;cursor:pointer}
+.b3d:active{transform:translateY(3px);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.75),0 1px 0 var(--bjl),0 2px 5px rgba(45,4,16,.16)}
+.b3d:disabled{opacity:.65;cursor:not-allowed;transform:none}
+@media(hover:hover){.b3d:hover{filter:brightness(1.03);transform:translateY(-1px)}.b3d:active{transform:translateY(3px)}}
+#bgLoader{position:fixed;inset:0;z-index:9999;background:radial-gradient(circle at 18% 0%,#A8293C 0%,#6B0926 44%,#430417 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;transition:opacity .35s ease,visibility .35s ease}
+#bgLoader.hide{opacity:0;visibility:hidden;pointer-events:none}
+.ld-ring{position:relative;width:86px;height:86px;display:flex;align-items:center;justify-content:center}
+.ld-ring::before{content:"";position:absolute;inset:0;border-radius:26px;border:3px solid rgba(237,232,208,.2);border-top-color:var(--bj);border-right-color:rgba(237,232,208,.75);animation:ldSpin 1.1s linear infinite}
+.ld-logo{width:68px;height:68px;border-radius:19px;overflow:hidden;border:2px solid var(--bj);background:var(--prd)}.ld-logo img{width:100%;height:100%;object-fit:cover;display:block}
+.ld-bar{width:140px;height:5px;border-radius:999px;background:rgba(237,232,208,.2);overflow:hidden}.ld-bar i{display:block;width:45%;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--bjd),#FFFDF3,var(--bj));animation:ldSlide 1.2s ease-in-out infinite}
+@keyframes ldSpin{to{transform:rotate(360deg)}}@keyframes ldSlide{0%{transform:translateX(-110%)}100%{transform:translateX(240%)}}
+.hd{position:sticky;top:0;z-index:120;background:radial-gradient(circle at 16% 0%,#A8293C 0%,#6E0A27 42%,#440417 100%);color:var(--w);box-shadow:0 8px 22px rgba(67,4,23,.3)}
+.hdi{max-width:780px;margin:0 auto;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.bl{display:flex;align-items:center;gap:10px;min-width:0}.logo{height:42px;width:42px;border-radius:11px;background:var(--prd);border:1.5px solid var(--bj);overflow:hidden;flex-shrink:0}.logo img{width:100%;height:100%;object-fit:cover;display:block}
+.bt{font-size:16px;font-weight:800;line-height:1.15}.bs{font-size:11px;color:rgba(237,232,208,.9);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:190px}
+.lbtn{font-size:11.5px;font-weight:800;padding:7px 12px;border-radius:999px;white-space:nowrap;box-shadow:inset 0 1.5px 0 #FFF,0 3px 0 #8F835D}.lbtn:active{box-shadow:0 1px 0 #8F835D}
+.ct{max-width:780px;margin:0 auto;padding:14px 12px 26px}
+.dash{background:radial-gradient(circle at 16% 0%,#A32638 0%,#6B0926 52%,#430417 100%);color:var(--w);border:1.5px solid rgba(237,232,208,.42);border-radius:22px;padding:16px;margin-bottom:15px;box-shadow:0 6px 0 #2A020E,0 14px 28px rgba(67,4,23,.24)}
+.shero{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.shero-logo{width:56px;height:56px;border-radius:15px;background:rgba(237,232,208,.14);border:1.5px solid var(--bj);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0}.shero-logo svg{width:31px;height:31px}
+.lpill{display:inline-block;font-size:10px;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--bj);color:var(--prd);margin-bottom:6px}.lpill.pending{background:#FEF3C7;color:#92400E}
+.owner-bar{margin-top:12px;padding-top:11px;border-top:1px solid rgba(237,232,208,.22);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ow-l{display:flex;align-items:center;gap:9px;min-width:0}.ow-avt{width:34px;height:34px;border-radius:50%;background:var(--bj);color:var(--prd);border:1.5px solid #FFF;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;overflow:hidden;flex-shrink:0}.ow-avt img{width:100%;height:100%;object-fit:cover;display:block}
+.ow-nm{font-size:12.5px;font-weight:800;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ow-em{font-size:10.5px;color:rgba(237,232,208,.85);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dstats{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:12px}@media(max-width:430px){.dstats{grid-template-columns:repeat(2,1fr)}}
+.dstat{background:rgba(255,255,255,.11);border:1px solid rgba(237,232,208,.26);border-radius:12px;padding:9px 6px;text-align:center}
+.ds-v{font-size:14.5px;font-weight:800;color:var(--bj);line-height:1.2}.ds-k{font-size:10px;font-weight:700;color:rgba(255,255,255,.86);margin-top:2px}
+.box{background:var(--w);border:1.5px solid var(--bd);border-radius:20px;padding:16px;margin-bottom:15px;box-shadow:0 4px 0 #E4D9CC,var(--sh)}
+.shd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}.stt{font-size:15.5px;font-weight:800;color:var(--prd)}.sbdg{font-size:10px;font-weight:800;color:var(--pr);background:var(--bg-p);border:1px solid #EBCFD6;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.fg{margin-bottom:12px}.fl{display:block;font-size:12px;font-weight:800;color:var(--mut);margin-bottom:5px}.fl.loc-lbl{color:var(--prd)}
+.finp,.fsel{width:100%;padding:11px 12px;border-radius:11px;border:1.5px solid var(--bd);font-size:13.5px;background:var(--bg);outline:none;color:var(--txt)}.finp:focus,.fsel:focus{border-color:var(--pr);background:var(--w)}
+.iwrap{display:flex;align-items:center;gap:8px}.iprev{position:relative;width:54px;height:46px;border-radius:11px;border:1.5px dashed var(--pr);background:var(--bg-p);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;cursor:pointer;padding:0}.iprev img{width:100%;height:100%;object-fit:cover;display:none}.up-badge{position:absolute;bottom:0;left:0;right:0;background:var(--pr);color:var(--bj);font-size:8px;font-weight:800;text-align:center;padding:1px 0}
+.loc-row{display:flex;align-items:center;gap:8px}.loc-btn{flex-shrink:0;display:inline-flex;align-items:center;gap:6px;padding:11px 14px;border-radius:12px;font-size:12.5px;font-weight:800;border:2px solid var(--pr);box-shadow:inset 0 1.5px 0 #FFF,0 4px 0 var(--pr);white-space:nowrap}.loc-btn:active{box-shadow:0 1px 0 var(--pr)}
+.loc-stat{margin-top:8px;padding:9px 11px;border-radius:11px;font-size:11.5px;line-height:1.45;background:var(--bg);border:1px solid var(--bd);color:var(--mut);display:none}.loc-stat.v{display:block}.loc-stat.ok{background:var(--okl);border-color:#86EFAC;color:var(--ok)}.loc-stat.warn{background:var(--warnl);border-color:#FCD34D;color:var(--warn)}.loc-stat.bad{background:var(--dngl);border-color:#FCA5A5;color:var(--dng)}
+.loc-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:6px}.loc-map{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:800;padding:5px 10px;border-radius:8px}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:460px){.r2{grid-template-columns:1fr}}
+.pcode-row{display:flex;gap:7px;align-items:center}.pcode-rm{border-radius:10px;padding:10px 12px;font-size:11.5px;font-weight:800;white-space:nowrap;flex-shrink:0;color:var(--dng);border-color:#FCA5A5}.pcode-hint{font-size:11px;color:var(--mut);margin-top:4px}
+.pbtn{width:100%;padding:13px;border-radius:13px;font-size:14.5px;font-weight:800;margin-top:4px;border:2px solid var(--pr);box-shadow:inset 0 1.5px 0 #FFF,0 5px 0 var(--pr),0 9px 18px rgba(107,9,38,.2)}.pbtn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--pr)}
+.ctrl-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}@media(min-width:560px){.ctrl-grid{grid-template-columns:repeat(3,1fr)}}
+.cbtn-tile{border-radius:14px;padding:12px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:800;text-align:center;min-height:76px;position:relative}
+.cbtn-tile svg{color:var(--pr)}.cbtn-tile.snd-off{border-color:#C7B8A8;opacity:.92}.cbtn-tile.snd-off svg{color:var(--mut)}
+.snd-pill{position:absolute;top:6px;right:6px;font-size:9px;font-weight:800;padding:2px 6px;border-radius:999px;background:var(--okl);color:var(--ok);border:1px solid #86EFAC}.snd-pill.off{background:var(--dngl);color:var(--dng);border-color:#FCA5A5}
+.cbtn-tile.logout{grid-column:1/-1;flex-direction:row;min-height:50px;color:var(--dng);border:1.5px solid #FCA5A5;box-shadow:inset 0 1.5px 0 #FFF,0 4px 0 #D98B8B,0 7px 14px rgba(185,28,28,.12)}.cbtn-tile.logout svg{color:var(--dng)}.cbtn-tile.logout:active{box-shadow:0 1px 0 #D98B8B}
+.ov{position:fixed;inset:0;background:rgba(36,3,13,.84);backdrop-filter:blur(5px);z-index:9500;display:none;align-items:center;justify-content:center;padding:24px 16px;overflow-y:auto}.ov.open{display:flex}
+.ov-box{position:relative;width:100%;max-width:390px;max-height:calc(100dvh - 48px);background:var(--w);border-radius:22px;border:2px solid var(--bj);overflow:visible;box-shadow:0 10px 0 rgba(42,2,14,.42),0 24px 50px rgba(0,0,0,.5);margin:auto}
+.ov-close{position:absolute;top:-15px;right:-10px;width:40px;height:40px;border-radius:50%;font-size:21px;font-weight:800;display:flex;align-items:center;justify-content:center;z-index:20;border:2px solid var(--pr)!important;box-shadow:inset 0 1.5px 0 #FFF,0 4px 0 #2A020E!important}.ov-close:active{transform:translateY(3px);box-shadow:0 1px 0 #2A020E!important}
+.ov-in{border-radius:20px;overflow-y:auto;max-height:calc(100dvh - 52px);padding:20px 18px;text-align:center}
+.ov-ico{width:56px;height:56px;border-radius:16px;background:var(--bg-p);border:1.5px solid #EBCFD6;color:var(--pr);display:flex;align-items:center;justify-content:center;margin:0 auto 11px}
+.ov-title{font-size:17.5px;font-weight:800;color:var(--prd);margin-bottom:6px}.ov-desc{font-size:13px;color:var(--mut);line-height:1.55;margin-bottom:15px}
+.ov-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ov-btn{padding:12px;border-radius:12px;font-size:13.5px;font-weight:800;width:100%}.ov-btn.pri{border:2px solid var(--pr);box-shadow:inset 0 1.5px 0 #FFF,0 4px 0 var(--pr)}.ov-btn.pri:active{box-shadow:0 1px 0 var(--pr)}
+.ov-spin{width:34px;height:34px;border-radius:50%;border:3px solid var(--bg-p);border-top-color:var(--pr);animation:ldSpin .9s linear infinite;margin:0 auto 12px}
+.prof-list{text-align:left;background:var(--bg);border:1px solid var(--bd);border-radius:13px;padding:10px 12px;margin-bottom:14px;font-size:12.5px}.prof-row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--bd)}.prof-row:last-child{border-bottom:none}.prof-k{color:var(--mut);font-weight:700}.prof-v{font-weight:800;color:var(--prd);text-align:right;word-break:break-all}
+.help-list{text-align:left;background:var(--bg);border:1px solid var(--bd);border-radius:13px;padding:11px 13px;margin-bottom:14px;font-size:12.5px;color:#472B32;line-height:1.6}.help-list li{margin-left:16px;margin-bottom:4px}
+.bnav{position:fixed;bottom:0;left:0;right:0;z-index:160;background:radial-gradient(circle at 50% 0%,#8E1D33 0%,#5C0720 65%,#430417 100%);border-top:1px solid rgba(237,232,208,.28);box-shadow:0 -6px 22px rgba(67,4,23,.26);padding:7px 8px calc(8px + env(safe-area-inset-bottom))}.bni{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.nbtn{border-radius:13px;padding:7px 4px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:800;color:var(--prd);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.9),0 3px 0 #8F835D,0 5px 10px rgba(0,0,0,.22)}.nbtn:active{transform:translateY(2px);box-shadow:0 1px 0 #8F835D}.nbtn.a{background:linear-gradient(180deg,#FFFDF3 0%,var(--bj) 70%,#E0D8B6 100%);border:2px solid #FFF;box-shadow:inset 0 1.5px 0 #FFF,0 3px 0 #A8293C,0 0 12px rgba(237,232,208,.4)}.nbtn svg{stroke:var(--prd)}
+.toast{position:fixed;bottom:86px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--prd);color:var(--bj);border:1px solid var(--bj);padding:10px 18px;border-radius:999px;font-size:12px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:9800;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.3)}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
 </head>
 <body data-page="store">
-  <header class="hd"><div class="hdi">
-    <div class="bl">
-      <div class="logo"><img src="https://iili.io/oIW0Ilj.png" alt="Logo"/></div>
-      <div><div class="bt">Baharagora Online Stores</div><div class="bs" id="vendorOwnerLabel">Store Settings</div></div>
-    </div>
-    <div class="hd-act">
-      <button type="button" class="lbtn" onclick="BOS.toggleLang()"><span id="langBtnText">English</span></button>
-      <button type="button" class="obtn" id="logoutBtn" onclick="BOS.logout()">लॉगआउट</button>
-    </div>
-  </div></header>
+<div id="bgLoader" aria-hidden="true">
+  <div class="ld-ring"><div class="ld-logo"><img src="https://iili.io/sUYeK3Si.png" alt="BG Stores"/></div></div>
+  <div style="color:#FFF;font-size:17px;font-weight:800">BG Stores</div><div class="ld-bar"><i></i></div>
+</div>
 
-  <main class="ct">
+<header class="hd"><div class="hdi">
+  <div class="bl"><div class="logo"><img src="https://iili.io/sUYeK3Si.png" alt="BG Stores"/></div><div style="min-width:0"><div class="bt">BG Stores</div><div class="bs" id="vendorOwnerLabel">Dashboard</div></div></div>
+  <button type="button" class="lbtn b3d" data-sound="button.mp3" onclick="BOS.toggleLang()"><span id="langBtnText">English</span></button>
+</div></header>
+
+<main class="ct">
+  <section class="dash">
     <div class="shero">
-      <div>
+      <div style="min-width:0">
         <span class="lpill pending" id="storeLiveBadge">दुकान रजिस्टर होना बाकी है</span>
-        <h1 style="font-size:18px;font-weight:800;margin-bottom:3px" id="heroStoreName">आपकी दुकान का नाम</h1>
-        <p style="font-size:12px;color:#CBD5E1" id="heroStoreMeta">नीचे अपनी दुकान की जानकारी भरकर लाइव करें</p>
+        <h1 style="font-size:18.5px;font-weight:800;margin-bottom:3px;line-height:1.25" id="heroStoreName">आपकी दुकान का नाम</h1>
+        <p style="font-size:12px;color:rgba(237,232,208,.9)" id="heroStoreMeta">नीचे अपनी दुकान की जानकारी भरकर लाइव करें</p>
       </div>
-      <div class="shero-logo" id="heroStoreLogo">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#6EE7B7" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-      </div>
+      <div class="shero-logo" id="heroStoreLogo"><svg viewBox="0 0 24 24" fill="none" stroke="#EDE8D0" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
     </div>
+    <div class="owner-bar">
+      <div class="ow-l"><div class="ow-avt" id="owAvt">B</div><div style="min-width:0"><div class="ow-nm" id="owName">Shop Owner</div><div class="ow-em" id="owEmail">Loading account...</div></div></div>
+      <button type="button" class="lbtn b3d" id="topProfBtn" data-sound="profile.mp3" style="font-size:10.5px;padding:5px 10px">Profile</button>
+    </div>
+    <div class="dstats">
+      <div class="dstat"><div class="ds-v" id="stProds">0</div><div class="ds-k">Products</div></div>
+      <div class="dstat"><div class="ds-v" id="stOrders">0</div><div class="ds-k">Live Orders</div></div>
+      <div class="dstat"><div class="ds-v" id="stMin">Rs. 0</div><div class="ds-k">Min Order</div></div>
+      <div class="dstat"><div class="ds-v" id="stGps">Not Set</div><div class="ds-k">Store GPS</div></div>
+    </div>
+  </section>
 
-    <div class="box">
-      <h2 class="stt" data-i18n="regStoreTitle">अपनी दुकान रजिस्टर / अपडेट करें</h2>
-      <form onsubmit="BOS.saveStore(event)">
-        <div class="fg"><label class="fl" data-i18n="lblStoreName">दुकान का नाम</label><input id="sName" class="finp" placeholder="e.g. Shaw General Store" required/></div>
+  <section class="box">
+    <div class="shd"><h2 class="stt" data-i18n="regStoreTitle">अपनी दुकान रजिस्टर / अपडेट करें</h2><span class="sbdg">Store Profile</span></div>
+    <form onsubmit="BOS.saveStore(event)">
+      <div class="fg"><label class="fl" data-i18n="lblStoreName">दुकान का नाम</label><input id="sName" class="finp" placeholder="e.g. Shaw General Store" required/></div>
 
+      <div class="fg">
+        <label class="fl" data-i18n="lblStoreLogo">दुकान का लोगो लिंक (Store Logo URL - Optional)</label>
+        <div class="iwrap">
+          <input id="sLogo" type="url" class="finp" placeholder="https://iili.io/your-store-logo.png" oninput="BOS.previewStoreLogo(this.value)" onchange="BOS.previewStoreLogo(this.value)"/>
+          <button type="button" id="pupLogoTrigger" data-chevereto-pup-trigger data-target="#sLogo" style="display:none"></button>
+          <button type="button" class="iprev" id="logoUpBtn" data-sound="button.mp3" title="Upload Logo">
+            <svg id="sLogoPrevSvg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6B0926" stroke-width="2.1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            <img id="sLogoPrevImg" alt="Store Logo"/><span class="up-badge">UPLOAD</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="fg">
+        <label class="fl loc-lbl" for="sArea">Your Store Real Location</label>
+        <div class="loc-row">
+          <input id="sArea" class="finp" placeholder="" autocomplete="off" required/>
+          <button type="button" class="loc-btn b3d" id="locBtn" data-no-sound aria-label="Set Store Real Location">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>Location</span>
+          </button>
+        </div>
+        <div class="loc-stat" id="locStatBox"></div>
+      </div>
+
+      <div class="r2">
         <div class="fg">
-          <label class="fl" data-i18n="lblStoreLogo">दुकान का लोगो लिंक (Store Logo URL - Optional)</label>
-          <div class="iwrap">
-            <input id="sLogo" type="url" class="finp" placeholder="https://iili.io/your-store-logo.png" oninput="BOS.previewStoreLogo(this.value)"/>
-            <div class="iprev">
-              <svg id="sLogoPrevSvg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-              <img id="sLogoPrevImg" alt="Store Logo"/>
-            </div>
-          </div>
+          <label class="fl" data-i18n="lblStoreCat">दुकान की कैटेगरी</label>
+          <select id="sCat" class="fsel" required>
+            <option value="Grocery">Grocery / Kirana</option>
+            <option value="Restaurant">Hotel &amp; Restaurant</option>
+            <option value="Bakery">Bakery / Sweets</option>
+            <option value="Beverages">Water &amp; Drinks</option>
+            <option value="Pharmacy">Medical / Pharmacy</option>
+            <option value="Fresh">Fresh Fruits &amp; Veggies</option>
+            <option value="Electronics">Electronics</option>
+          </select>
         </div>
+        <div class="fg"><label class="fl" data-i18n="lblStorePhone">दुकानदार मोबाइल नंबर</label><input id="sPhone" type="tel" pattern="[0-9]{10}" maxlength="10" inputmode="numeric" class="finp" placeholder="10 digit mobile" oninput="this.value=this.value.replace(/\D/g,'').slice(0,10)" required/></div>
+      </div>
 
-        <div class="r2">
-          <div class="fg">
-            <label class="fl" data-i18n="lblStoreCat">दुकान की कैटेगरी</label>
-            <select id="sCat" class="fsel" required>
-              <option value="Grocery">Grocery / Kirana</option>
-              <option value="Restaurant">Hotel &amp; Restaurant</option>
-              <option value="Bakery">Bakery / Sweets</option>
-              <option value="Beverages">Water &amp; Drinks</option>
-              <option value="Pharmacy">Medical / Pharmacy</option>
-              <option value="Fresh">Fresh Fruits &amp; Veggies</option>
-              <option value="Electronics">Electronics</option>
-            </select>
-          </div>
-          <div class="fg"><label class="fl" data-i18n="lblStorePhone">दुकानदार मोबाइल नंबर</label><input id="sPhone" type="tel" pattern="[0-9]{10}" maxlength="10" class="finp" placeholder="10 digit mobile" required/></div>
+      <div class="r2">
+        <div class="fg"><label class="fl" data-i18n="lblDelTime">डिलीवरी समय</label><input id="sTime" class="finp" value="25 mins" required/></div>
+        <div class="fg"><label class="fl" data-i18n="lblMinOrder">मिनिमम ऑर्डर (Rs. - 0 = कोई सीमा नहीं)</label><input id="sMinOrder" type="number" min="0" class="finp" value="0" placeholder="e.g. 100"/></div>
+      </div>
+
+      <div class="fg">
+        <label class="fl" data-i18n="lblPartnerCode">आपका हेल्पर / पार्टनर कोड (6-Digit)</label>
+        <div class="pcode-row">
+          <input id="sPartnerCode" type="tel" maxlength="6" inputmode="numeric" class="finp" placeholder="6-digit code" oninput="this.value=this.value.replace(/\D/g,'').slice(0,6)"/>
+          <button type="button" class="pcode-rm b3d" id="rmPartnerBtn" data-sound="button.mp3" onclick="BOS.removePartnerCode()" data-i18n="btnRemovePartner">हटाएं</button>
         </div>
-        <div class="r2">
-          <div class="fg"><label class="fl" data-i18n="lblStoreArea">बहरागोड़ा में पता (Area)</label><input id="sArea" class="finp" placeholder="e.g. Patpur, Main Road" required/></div>
-          <div class="fg"><label class="fl" data-i18n="lblDelTime">डिलीवरी समय</label><input id="sTime" class="finp" value="25 mins" required/></div>
-        </div>
-        <div class="r2">
-          <div class="fg"><label class="fl" data-i18n="lblMinOrder">मिनिमम ऑर्डर (Rs. - 0 = कोई सीमा नहीं)</label><input id="sMinOrder" type="number" min="0" class="finp" value="0" placeholder="e.g. 100"/></div>
-          <div class="fg">
-            <label class="fl" data-i18n="lblPartnerCode">आपका हेल्पर / पार्टनर कोड (6-Digit)</label>
-            <div class="pcode-row">
-              <input id="sPartnerCode" type="tel" maxlength="6" inputmode="numeric" class="finp" placeholder="6-digit code" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,6)"/>
-              <button type="button" class="pcode-rm" id="rmPartnerBtn" onclick="BOS.removePartnerCode()" data-i18n="btnRemovePartner">हटाएं</button>
-            </div>
-            <div class="pcode-hint" data-i18n="partnerCodeHint">पार्टनर का 6-अंकों का कोड डालें या खाली छोड़कर हटाएं।</div>
-          </div>
-        </div>
-        <button type="submit" class="pbtn" data-i18n="btnSaveStore">दुकान सेव / अप्रूवल के लिए भेजें</button>
-      </form>
+        <div class="pcode-hint" data-i18n="partnerCodeHint">पार्टनर का 6-अंकों का कोड डालें या खाली छोड़कर हटाएं।</div>
+      </div>
+
+      <button type="submit" class="pbtn b3d" data-sound="save.mp3" data-i18n="btnSaveStore">दुकान सेव करें (Save Store)</button>
+    </form>
+  </section>
+
+  <section class="box">
+    <div class="shd"><h2 class="stt">Account &amp; Controls</h2><span class="sbdg">Quick Menu</span></div>
+    <div class="ctrl-grid">
+      <button type="button" class="cbtn-tile b3d" id="openProfBtn" data-sound="profile.mp3">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span>Profile</span>
+      </button>
+      <button type="button" class="cbtn-tile b3d" id="sndToggleBtn" data-no-sound>
+        <span class="snd-pill" id="sndPill">ON</span>
+        <svg id="sndIco" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+        <span id="sndLbl">Sound</span>
+      </button>
+      <button type="button" class="cbtn-tile b3d" id="openHelpBtn" data-sound="help.mp3">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <span>Help</span>
+      </button>
+      <a class="cbtn-tile b3d" id="viewShopLink" href="https://baharagora-market.onrender.com/stores.html" target="_blank" rel="noopener noreferrer" data-sound="store.mp3">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        <span>View Shop</span>
+      </a>
+      <button type="button" class="cbtn-tile b3d" id="shareStoreBtn" data-sound="button.mp3">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+        <span>Share Store</span>
+      </button>
+      <a class="cbtn-tile b3d" href="orders.html" data-sound="orders.mp3">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        <span>Orders</span>
+      </a>
+      <button type="button" class="cbtn-tile logout b3d" id="logoutBtn" data-sound="logout.mp3" onclick="BOS.logout()">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        <span>Logout</span>
+      </button>
     </div>
-  </main>
+  </section>
+</main>
 
-  <div class="toast" id="toast"></div>
+<!-- Confirm Location Modal -->
+<div class="ov" id="locConfirmModal">
+  <div class="ov-box">
+    <button type="button" class="ov-close b3d" id="locConfClose" data-sound="close.mp3" aria-label="Close">×</button>
+    <div class="ov-in">
+      <div class="ov-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+      <h3 class="ov-title">Are you in your store?</h3>
+      <p class="ov-desc">Kripya apni dukaan ke andar ya gate ke paas khade hokar hi confirm karein, taaki grahak aur delivery partner sahi jagah pahunch sakein.</p>
+      <div class="ov-row">
+        <button type="button" class="ov-btn b3d pri" id="locYesBtn" data-no-sound>Yes</button>
+        <button type="button" class="ov-btn b3d" id="locNoBtn" data-sound="no.mp3">No</button>
+      </div>
+    </div>
+  </div>
+</div>
 
-  <nav class="bnav"><div class="bni">
-    <a class="nbtn" href="home.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg><span data-i18n="navHome">प्रोडक्ट्स</span></a>
-    <a class="nbtn" href="orders.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><span data-i18n="navOrders">ऑर्डर्स</span></a>
-    <a class="nbtn a" href="store.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span data-i18n="navStore">मेरी दुकान</span></a>
-  </div></nav>
+<!-- Info / Permission Coming Up Modal -->
+<div class="ov" id="locInfoModal">
+  <div class="ov-box">
+    <button type="button" class="ov-close b3d" id="locInfoClose" data-sound="close.mp3" aria-label="Close">×</button>
+    <div class="ov-in">
+      <div class="ov-spin" id="locInfoSpin"></div>
+      <h3 class="ov-title" id="locInfoTitle">Location Permission</h3>
+      <p class="ov-desc" id="locInfoDesc">Ab aapke samne ek pop-up aane wala hai. Kripya usme <strong>Allow</strong> dabakar apni dukaan ki real location save karein.</p>
+      <div class="ov-row">
+        <button type="button" class="ov-btn b3d pri" id="locGrantNowBtn" data-no-sound>Allow Location</button>
+        <button type="button" class="ov-btn b3d" id="locInfoCancelBtn" data-sound="close.mp3">Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>
 
-  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-  <script src="vendor.js?v=9"></script>
+<!-- Profile Modal -->
+<div class="ov" id="profileModal">
+  <div class="ov-box">
+    <button type="button" class="ov-close b3d" id="profClose" data-sound="close.mp3" aria-label="Close">×</button>
+    <div class="ov-in">
+      <div class="ov-ico" id="profModalAvt" style="border-radius:50%;overflow:hidden;font-size:20px;font-weight:800">B</div>
+      <h3 class="ov-title">Vendor Profile</h3>
+      <div class="prof-list" id="profDetails"></div>
+      <button type="button" class="ov-btn b3d pri" id="profDoneBtn" data-sound="close.mp3">Done</button>
+    </div>
+  </div>
+</div>
+
+<!-- Help Modal -->
+<div class="ov" id="helpModal">
+  <div class="ov-box">
+    <button type="button" class="ov-close b3d" id="helpClose" data-sound="close.mp3" aria-label="Close">×</button>
+    <div class="ov-in">
+      <div class="ov-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+      <h3 class="ov-title">Store Help Guide</h3>
+      <ul class="help-list">
+        <li>Dukaan me baithkar <strong>Location</strong> button dabayein, <strong>Yes</strong> chunein aur permission <strong>Allow</strong> karein.</li>
+        <li>Location ek baar save hone par aapke profile me permanent rahegi — kabhi bhi dobara update kar sakte hain.</li>
+        <li>Pehli baar register karne ke baad call verification complete hote hi aapki dukaan live hogi.</li>
+        <li>Sound band/chalu karne ke liye <strong>Sound</strong> button dabayein.</li>
+      </ul>
+      <div class="ov-row">
+        <button type="button" class="ov-btn b3d pri" id="helpSpeakBtn" data-no-sound>Listen</button>
+        <button type="button" class="ov-btn b3d" id="helpDoneBtn" data-sound="close.mp3">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<nav class="bnav"><div class="bni">
+  <a class="nbtn b3d" href="home.html" data-sound="home.mp3"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg><span data-i18n="navHome">प्रोडक्ट्स</span></a>
+  <a class="nbtn b3d" href="orders.html" data-sound="orders.mp3"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><span data-i18n="navOrders">ऑर्डर्स</span></a>
+  <a class="nbtn b3d a" href="store.html" data-sound="store.mp3"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span data-i18n="navStore">मेरी दुकान</span></a>
+</div></nav>
+
+<script>window.BG_SOUND_LIST=["location.mp3","information.mp3","store.mp3","home.mp3","orders.mp3","profile.mp3","help.mp3","logout.mp3","save.mp3","close.mp3","no.mp3","button.mp3"];</script>
+<script async src="https://freeimage.host/sdk/pup.js" data-url="https://freeimage.host/upload" data-auto-insert="direct-links"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="sound.js?v=1"></script>
+<script src="vendor.js?v=12"></script>
+<script>
+(()=>{
+const $=id=>document.getElementById(id),esc=s=>String(s||"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const lG=(k,d=null)=>{try{const v=localStorage.getItem(k);return v===null?d:v}catch{return d}},lS=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
+const sJSON=(k,fb)=>{try{const v=lG(k);return v?JSON.parse(v):fb}catch{return fb}};
+const validCoord=(la,ln)=>la!=null&&ln!=null&&la!==""&&ln!==""&&Number.isFinite(+la)&&Number.isFinite(+ln)&&Math.abs(+la)<=90&&Math.abs(+ln)<=180&&(+la!==0||+ln!==0);
+const isFinal=st=>{const s=String(st||"").toLowerCase();return s.includes("delivered")||s.includes("cancel")};
+const toast=m=>{window.BOS&&BOS.toast?BOS.toast(m):(()=>{const e=$("toast");if(!e)return;e.textContent=m;e.classList.add("show");setTimeout(()=>e.classList.remove("show"),2600)})()};
+
+/* Smooth Loader */
+const ldr=$("bgLoader"),t0=Date.now();
+setTimeout(()=>{ldr.classList.add("hide")},Math.max(500,850-(Date.now()-t0)));
+
+/* sound.js Safe Wrapper + Sound Controller */
+const isMuted=()=>{
+  if(window.BGSound&&typeof BGSound.isMuted==="function")return Boolean(BGSound.isMuted());
+  return lG("bg_sound_off")==="1";
+};
+const playAudio=(file,cb)=>{
+  if(isMuted()){cb&&cb();return}
+  if(window.BGSound&&typeof BGSound.play==="function"){
+    try{BGSound.play(file,cb);return}catch{}
+  }
+  cb&&cb();
+};
+const stopAudio=()=>{
+  if(window.BGSound&&typeof BGSound.stopAll==="function")try{BGSound.stopAll()}catch{}
+  if("speechSynthesis"in window)try{speechSynthesis.cancel()}catch{}
+  $("helpSpeakBtn").textContent="Listen";
+};
+const ICO_SND_ON='<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>';
+const ICO_SND_OFF='<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>';
+function syncSoundUI(){
+  const off=isMuted(),btn=$("sndToggleBtn"),pill=$("sndPill"),ico=$("sndIco");
+  btn.classList.toggle("snd-off",off);
+  pill.textContent=off?"OFF":"ON";pill.classList.toggle("off",off);
+  ico.innerHTML=off?ICO_SND_OFF:ICO_SND_ON;
+}
+$("sndToggleBtn").onclick=()=>{
+  let off=false;
+  if(window.BGSound&&typeof BGSound.toggleMute==="function"){off=Boolean(BGSound.toggleMute())}
+  else{off=!isMuted();lS("bg_sound_off",off?"1":"0")}
+  if(off)stopAudio();else playAudio("button.mp3");
+  syncSoundUI();toast(off?"Sound OFF":"Sound ON");
+};
+syncSoundUI();
+
+/* Logo Upload Button Helper (for vendor.js?v=12 compatibility) */
+let logoWatch=null,lastLogo="";
+$("logoUpBtn").onclick=()=>{
+  const tr=$("pupLogoTrigger");if(tr)tr.click();
+  if(logoWatch)clearInterval(logoWatch);lastLogo=$("sLogo").value.trim();let ticks=0;
+  logoWatch=setInterval(()=>{
+    const v=$("sLogo").value.trim();if(++ticks>240){clearInterval(logoWatch);logoWatch=null;return}
+    if(v!==lastLogo){lastLogo=v;window.BOS&&BOS.previewStoreLogo&&BOS.previewStoreLogo(v);if(v){toast("Logo link added!");clearInterval(logoWatch);logoWatch=null}}
+  },750);
+};
+
+/* Dashboard + Saved Location Renderer (Zero extra Firestore reads) */
+function renderDashAndLoc(){
+  const st=(window.BOS&&BOS.store)||sJSON("bos_store_cache",null);
+  const v=(window.BOS&&BOS.vendor)||sJSON("bos_vendor_user",null);
+  const ords=Array.isArray(window.BOS&&BOS.orders)&&BOS.orders.length?BOS.orders:sJSON("bos_orders_cache",[]);
+  const prods=(st&&Array.isArray(st.products))?st.products:[];
+  const live=ords.filter(o=>!isFinal(o.status)).length;
+  const mo=Number((st&&st.minOrder)||0);
+  const hasLoc=Boolean(st&&validCoord(st.lat,st.lng));
+
+  $("stProds").textContent=prods.length;
+  $("stOrders").textContent=live;
+  $("stMin").textContent=mo>0?`Rs. ${mo}`:"No Limit";
+  $("stGps").textContent=hasLoc?"Saved":"Not Set";
+
+  const owNm=(v&&v.ownerName)||"Shop Owner",owEm=(v&&v.email)||"";
+  $("owName").textContent=owNm;$("owEmail").textContent=owEm;
+  const av=$("owAvt");
+  if(v&&v.photo){av.innerHTML=`<img src="${esc(v.photo)}" alt="${esc(owNm)}" referrerpolicy="no-referrer" onerror="this.remove()"/>`}
+  else av.textContent=owNm.charAt(0).toUpperCase()||"B";
+
+  const shopUrl=st&&(st.id||st.uid)?`https://baharagora-market.onrender.com/store.html?id=${encodeURIComponent(st.id||st.uid)}`:"https://baharagora-market.onrender.com/stores.html";
+  $("viewShopLink").href=shopUrl;
+
+  const box=$("locStatBox");
+  if(!hasLoc){box.className="loc-stat";box.innerHTML="";return}
+  const acc=Math.round(Number(st.locationAccuracy||0)),lat=+st.lat,lng=+st.lng;
+  let cls="ok",txt=`Permanent store location saved (±${acc||0}m)`;
+  if(acc>80){cls="bad";txt=`Weak GPS (±${acc}m) — step near shop gate & tap Location to update.`}
+  else if(acc>35){cls="warn";txt=`Location saved (±${acc}m) — tap Location anytime to refine.`}
+  else if(!acc)txt="Permanent store location saved.";
+  box.className="loc-stat v "+cls;
+  box.innerHTML=`<strong>${esc(txt)}</strong><div class="loc-meta"><span>Lat: ${lat.toFixed(6)}, Lng: ${lng.toFixed(6)}</span><a class="loc-map b3d" data-sound="button.mp3" href="https://www.google.com/maps?q=${lat},${lng}" target="_blank" rel="noopener noreferrer">View Map</a></div>`;
+}
+
+if(window.BOS&&typeof BOS.renderStoreHeader==="function"){
+  const orig=BOS.renderStoreHeader.bind(BOS);
+  BOS.renderStoreHeader=function(){orig();renderDashAndLoc()};
+}
+renderDashAndLoc();
+
+/* Location Button -> location.mp3 -> "Are you in your store?" -> Yes -> information.mp3 -> GPS Save */
+const confM=$("locConfirmModal"),infoM=$("locInfoModal");
+let geoStarted=false,geoSession=0;
+const closeConf=()=>confM.classList.remove("open");
+const closeInfo=()=>{geoSession++;geoStarted=false;infoM.classList.remove("open");$("locInfoSpin").style.display="block";$("locGrantNowBtn").disabled=false};
+
+function requestAndSaveGPS(mySession){
+  if(mySession!==geoSession||geoStarted)return;
+  geoStarted=true;$("locGrantNowBtn").disabled=true;
+  if(!navigator.geolocation){
+    $("locInfoTitle").textContent="GPS Not Available";
+    $("locInfoDesc").textContent="Is phone ya browser me GPS location available nahi hai.";
+    $("locInfoSpin").style.display="none";return;
+  }
+  $("locInfoTitle").textContent="Saving Location...";
+  $("locInfoDesc").textContent="Popup me Allow dabayein — aapki dukaan ki real location profile me permanent save ho rahi hai.";
+  navigator.geolocation.getCurrentPosition(async pos=>{
+    if(mySession!==geoSession)return;
+    const lat=+pos.coords.latitude.toFixed(6),lng=+pos.coords.longitude.toFixed(6),acc=Math.round(pos.coords.accuracy||0),now=Date.now();
+    const u=(typeof firebase!=="undefined"&&firebase.auth)?firebase.auth().currentUser:null;
+    const uid=(u&&u.uid)||(window.BOS&&BOS.vendor&&BOS.vendor.uid);
+    if(!uid){closeInfo();return toast("Please login again")}
+    const typedArea=$("sArea").value.trim(),areaVal=typedArea||`GPS: ${lat.toFixed(5)}, ${lng.toFixed(5)}`;
+    const payload={id:uid,uid,lat,lng,locationAccuracy:acc,locationSetAt:now,area:areaVal};
+    try{
+      const fdb=firebase.firestore();
+      await fdb.collection("stores").doc(uid).set({...payload,updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});
+      fdb.collection("vendors").doc(uid).set({storeLat:lat,storeLng:lng,storeLocationAccuracy:acc,storeLocationUpdatedAt:now},{merge:true}).catch(()=>{});
+      if(window.BOS){BOS.store={...(BOS.store||{}),...payload};lS("bos_store_cache",JSON.stringify(BOS.store))}
+      if(!typedArea)$("sArea").value=areaVal;
+      renderDashAndLoc();closeInfo();
+      toast(acc>80?`Location saved (±${acc}m) — gate par update karein`:"Store real location permanently saved!");
+    }catch(err){
+      closeInfo();toast("Location save error: "+(err.code||"Retry"));
+    }
+  },err=>{
+    if(mySession!==geoSession)return;
+    geoStarted=false;$("locGrantNowBtn").disabled=false;$("locInfoSpin").style.display="none";
+    $("locInfoTitle").textContent=err.code===1?"Permission Blocked":"GPS Signal Not Found";
+    $("locInfoDesc").textContent=err.code===1?"Browser settings me Location permission Allow karke dobara Allow Location dabayein.":"Phone ka Location (GPS) ON karein aur dukaan ke gate ke paas aakar dobara try karein.";
+  },{enableHighAccuracy:true,timeout:15000,maximumAge:0});
+}
+
+$("locBtn").onclick=()=>{playAudio("location.mp3");confM.classList.add("open")};
+$("locConfClose").onclick=closeConf;$("locNoBtn").onclick=closeConf;
+$("locYesBtn").onclick=()=>{
+  closeConf();const mySession=++geoSession;geoStarted=false;
+  $("locInfoTitle").textContent="Location Permission";
+  $("locInfoDesc").innerHTML="Ab aapke samne ek pop-up aane wala hai. Kripya usme <strong>Allow</strong> dabakar apni dukaan ki real location save karein.";
+  $("locInfoSpin").style.display="block";$("locGrantNowBtn").disabled=false;
+  infoM.classList.add("open");
+  let fired=false;const go=()=>{if(fired||mySession!==geoSession)return;fired=true;requestAndSaveGPS(mySession)};
+  playAudio("information.mp3",go);
+  setTimeout(go,20000);
+};
+$("locGrantNowBtn").onclick=()=>{stopAudio();requestAndSaveGPS(geoSession)};
+$("locInfoClose").onclick=()=>{stopAudio();closeInfo()};
+$("locInfoCancelBtn").onclick=()=>{stopAudio();closeInfo()};
+
+/* Profile Modal */
+const profM=$("profileModal");
+function openProfile(){
+  const st=(window.BOS&&BOS.store)||sJSON("bos_store_cache",null),v=(window.BOS&&BOS.vendor)||sJSON("bos_vendor_user",null);
+  const pa=$("profModalAvt"),nm=(v&&v.ownerName)||"Shop Owner";
+  if(v&&v.photo)pa.innerHTML=`<img src="${esc(v.photo)}" alt="${esc(nm)}" style="width:100%;height:100%;object-fit:cover" referrerpolicy="no-referrer"/>`;else pa.textContent=nm.charAt(0).toUpperCase()||"B";
+  const approved=st&&st.name&&st.isApproved!==false&&st.status!=="pending";
+  const status=st&&st.name?(st.isSuspended?"Suspended":(approved?"Live":"Approval Pending")):"Not Registered";
+  const locTxt=st&&validCoord(st.lat,st.lng)?`${(+st.lat).toFixed(5)}, ${(+st.lng).toFixed(5)} (±${Math.round(Number(st.locationAccuracy||0))}m)`:"Not Set";
+  $("profDetails").innerHTML=`<div class="prof-row"><span class="prof-k">Owner</span><span class="prof-v">${esc(nm)}</span></div><div class="prof-row"><span class="prof-k">Email</span><span class="prof-v">${esc((v&&v.email)||"-")}</span></div><div class="prof-row"><span class="prof-k">Store</span><span class="prof-v">${esc((st&&st.name)||"Not Set")}</span></div><div class="prof-row"><span class="prof-k">Status</span><span class="prof-v">${esc(status)}</span></div><div class="prof-row"><span class="prof-k">Phone</span><span class="prof-v">${esc((st&&st.phone)||"-")}</span></div><div class="prof-row"><span class="prof-k">GPS Location</span><span class="prof-v">${esc(locTxt)}</span></div>`;
+  profM.classList.add("open");
+}
+$("openProfBtn").onclick=openProfile;$("topProfBtn").onclick=openProfile;
+$("profClose").onclick=()=>profM.classList.remove("open");$("profDoneBtn").onclick=()=>profM.classList.remove("open");
+profM.onclick=e=>{if(e.target===profM)profM.classList.remove("open")};
+
+/* Help Modal + TTS */
+const helpM=$("helpModal");
+const closeHelp=()=>{stopAudio();helpM.classList.remove("open")};
+$("openHelpBtn").onclick=()=>helpM.classList.add("open");
+$("helpClose").onclick=closeHelp;$("helpDoneBtn").onclick=closeHelp;
+helpM.onclick=e=>{if(e.target===helpM)closeHelp()};
+$("helpSpeakBtn").onclick=()=>{
+  if(window.BGSound&&typeof BGSound.stopAll==="function")BGSound.stopAll();
+  if(!("speechSynthesis"in window))return toast("Speech supported nahi hai");
+  if(speechSynthesis.speaking){speechSynthesis.cancel();$("helpSpeakBtn").textContent="Listen";return}
+  const u=new SpeechSynthesisUtterance("दुकान में बैठकर Location बटन दबाएं, Yes चुनें और पॉप-अप में Allow दबाएं। आपकी दुकान की लोकेशन हमेशा के लिए सेव हो जाएगी, जिसे आप बाद में अपडेट भी कर सकते हैं। साउंड बंद या चालू करने के लिए Sound बटन दबाएं।");
+  u.lang="hi-IN";u.rate=.94;u.onstart=()=>$("helpSpeakBtn").textContent="Stop";u.onend=u.onerror=()=>$("helpSpeakBtn").textContent="Listen";
+  speechSynthesis.speak(u);
+};
+
+/* Share Store */
+$("shareStoreBtn").onclick=async()=>{
+  const st=(window.BOS&&BOS.store)||sJSON("bos_store_cache",null),url=$("viewShopLink").href,title=(st&&st.name)||"BG Stores";
+  if(navigator.share){try{await navigator.share({title,text:`${title} ab Baharagora Market par online hai:`,url});return}catch{}}
+  if(navigator.clipboard){try{await navigator.clipboard.writeText(url);return toast("Store link copied!")}catch{}}
+  toast(url);
+};
+
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){profM.classList.remove("open");closeHelp();closeConf();closeInfo()}});
+document.addEventListener("visibilitychange",()=>{if(document.hidden)stopAudio()});
+addEventListener("pagehide",stopAudio);
+})();
+</script>
 </body>
 </html>
