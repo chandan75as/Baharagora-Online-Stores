@@ -1,228 +1,247 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
-  <meta name="theme-color" content="#0B111E" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="BG Stores" />
-  <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
-  <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
-  <link rel="preconnect" href="https://identitytoolkit.googleapis.com" crossorigin />
-  <link rel="preconnect" href="https://iili.io" crossorigin />
-  <link rel="manifest" href="manifest.json?v=12" />
-  <link rel="apple-touch-icon" href="https://iili.io/sUYeK3Si.png" />
-  <title>BG Stores - दुकानदार पोर्टल</title>
-  <style>
-    :root{--obs:#0B111E;--obs2:#131C2E;--emd:#064E3B;--em:#047857;--eml:#10B981;--emt:#ECFDF5;--bg:#F8FAFC;--w:#FFFFFF;--txt:#0F172A;--mut:#475569;--bd:#E2E8F0}
-    *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-    body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;background:radial-gradient(circle at top,#132A24 0%,#0B111E 44%,#F8FAFC 44%);color:var(--txt);min-height:100vh;line-height:1.55}
-    .topbar{max-width:680px;margin:0 auto;padding:16px 16px 0;display:flex;align-items:center;justify-content:space-between;color:var(--w)}
-    .brand-mini{display:flex;align-items:center;gap:8px;font-size:14.5px;font-weight:800}
-    .brand-mini img{width:30px;height:30px;border-radius:8px;object-fit:cover;background:var(--obs);border:1px solid rgba(16,185,129,.45);display:block}
-    .partner-pill{font-size:11px;font-weight:800;color:#FDE68A;background:rgba(245,158,11,.16);border:1px solid rgba(245,158,11,.4);padding:5px 11px;border-radius:999px}
-    .container{max-width:680px;margin:0 auto;padding:14px 14px 36px}
-    .inst-card{display:none;align-items:center;justify-content:space-between;gap:10px;background:var(--w);border:1.5px solid rgba(16,185,129,.55);border-radius:16px;padding:10px 12px;margin-bottom:14px;box-shadow:0 8px 20px rgba(0,0,0,.2)}
-    .inst-card.v{display:flex}.inst-l{display:flex;align-items:center;gap:10px;min-width:0}
-    .inst-ico{width:44px;height:44px;border-radius:11px;overflow:hidden;background:var(--obs);flex-shrink:0}.inst-ico img{width:100%;height:100%;object-fit:cover;display:block}
-    .inst-btn{background:var(--em);color:var(--w);border:none;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap}
-    .inst-x{width:27px;height:27px;border-radius:50%;border:none;background:#F1F5F9;color:var(--mut);font-size:12px;font-weight:800;cursor:pointer;flex-shrink:0}
-    .hero{text-align:center;color:var(--w);padding:10px 6px 22px}
-    .logo-wrap{width:118px;height:118px;margin:0 auto 14px;border-radius:26px;background:var(--obs);border:2px solid rgba(16,185,129,.55);box-shadow:0 16px 36px rgba(0,0,0,.35);overflow:hidden}
-    .logo-wrap img{width:100%;height:100%;object-fit:cover;display:block}
-    .hero-title{font-size:25px;font-weight:800;margin-bottom:6px}.hero-sub{font-size:14px;color:#CBD5E1;max-width:520px;margin:0 auto}
-    .card{background:var(--w);border-radius:24px;border:1px solid var(--bd);box-shadow:0 18px 42px rgba(11,17,30,.11);padding:22px 18px}
-    @media(min-width:600px){.card{padding:28px 26px}}
-    .mission-box{background:linear-gradient(135deg,#FFFBEB 0%,#FEF3C7 100%);border:1.5px solid rgba(217,119,6,.35);border-radius:18px;padding:16px;margin-bottom:20px}
-    .mission-head{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:800;color:#92400E;margin-bottom:6px}
-    .mission-text{font-size:13.5px;color:#78350F;line-height:1.6}
-    .sec-label{display:inline-block;font-size:11.5px;font-weight:800;color:var(--em);background:var(--emt);padding:4px 10px;border-radius:7px;margin-bottom:8px}
-    .sec-title{font-size:18px;font-weight:800;color:var(--txt);margin-bottom:14px}
-    .benefits-grid{display:grid;grid-template-columns:1fr;gap:11px;margin-bottom:22px}@media(min-width:560px){.benefits-grid{grid-template-columns:1fr 1fr}}
-    .benefit-item{background:var(--bg);border:1px solid var(--bd);border-radius:15px;padding:13px;display:flex;align-items:flex-start;gap:11px}
-    .b-icon{width:36px;height:36px;border-radius:10px;background:var(--emt);color:var(--em);display:flex;align-items:center;justify-content:center;flex-shrink:0}
-    .b-title{font-size:13.5px;font-weight:800;margin-bottom:3px}.b-desc{font-size:12px;color:var(--mut);line-height:1.45}
-    .login-box{border-top:1px solid var(--bd);padding-top:18px;text-align:center}
-    .login-prompt{font-size:13px;font-weight:700;color:var(--mut);margin-bottom:12px}
-    .google-btn{width:100%;background:var(--obs);color:var(--w);border:none;padding:14px 18px;border-radius:14px;font-size:15px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:12px;box-shadow:0 10px 24px rgba(11,17,30,.22)}
-    .google-btn:active{transform:scale(.98);background:var(--emd)}
-    .g-badge{width:26px;height:26px;background:var(--w);border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-    .status-msg{font-size:12.5px;font-weight:700;color:var(--em);margin-top:10px;min-height:18px}
-    .continue-link{display:none;margin-top:10px;width:100%;background:var(--em);color:var(--w);text-decoration:none;padding:13px;border-radius:13px;font-size:14.5px;font-weight:800}.continue-link.show{display:block}
-    .foot-note{font-size:11.5px;color:#64748B;margin-top:10px}
-    .ov{position:fixed;inset:0;background:rgba(11,17,30,.85);backdrop-filter:blur(4px);z-index:10000;display:none;align-items:center;justify-content:center;padding:18px}.ov.open{display:flex}
-    .ov-box{position:relative;width:100%;max-width:420px;background:var(--obs);border-radius:20px;border:2px solid var(--eml);overflow:visible}
-    .ov-close{position:absolute;top:-14px;right:-10px;width:38px;height:38px;border-radius:50%;background:#0F172A;color:#FFF;border:2.5px solid #FFF;font-size:20px;font-weight:800;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:20}
-  </style>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/><meta name="theme-color" content="#5B0720"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/><meta name="apple-mobile-web-app-title" content="BG Stores"/>
+<link rel="icon" type="image/png" href="https://iili.io/sUYeK3Si.png"/><link rel="apple-touch-icon" href="https://iili.io/sUYeK3Si.png"/><link rel="manifest" href="manifest.json?v=12"/>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin/><link rel="preconnect" href="https://firestore.googleapis.com" crossorigin/><link rel="preconnect" href="https://identitytoolkit.googleapis.com" crossorigin/><link rel="preconnect" href="https://iili.io" crossorigin/>
+<title>BG Stores - दुकानदार पोर्टल</title>
+<style>
+:root{--pr:#6B0926;--prd:#430417;--prl:#9E2236;--bg-p:#FBF4F6;--bg:#F7F3EE;--w:#FFF;--txt:#2B141A;--mut:#6E5A60;--bd:#E6DBD0;--bj:#EDE8D0;--bjh:#FAF7EA;--bjd:#DFD7B6;--bjl:#B5AA82;--ease:cubic-bezier(.34,1.56,.64,1);--sh:0 8px 22px rgba(67,4,23,.12)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;background:radial-gradient(circle at 18% 0%,#A8293C 0%,#6B0926 30%,#430417 47%,var(--bg) 47%);color:var(--txt);min-height:100dvh;line-height:1.55;overflow-x:hidden}
+button,a{touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.b3d{background:linear-gradient(180deg,var(--bjh) 0%,var(--bj) 56%,var(--bjd) 100%);color:var(--prd);border:1.5px solid #C9BE96;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.92),0 4px 0 var(--bjl),0 7px 14px rgba(45,4,16,.22);transition:transform .14s var(--ease),box-shadow .14s ease,filter .14s ease;cursor:pointer}
+.b3d:active{transform:translateY(3px);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.75),0 1px 0 var(--bjl),0 2px 5px rgba(45,4,16,.18)}
+.b3d:disabled{opacity:.65;cursor:not-allowed;transform:none}
+@media(hover:hover){.b3d:hover{filter:brightness(1.03);transform:translateY(-1px)}.b3d:active{transform:translateY(3px)}}
+#bgLoader{position:fixed;inset:0;z-index:9999;background:radial-gradient(circle at 18% 0%,#A8293C 0%,#6B0926 44%,#430417 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .38s ease,visibility .38s ease,transform .38s ease}
+#bgLoader.hide{opacity:0;visibility:hidden;transform:scale(1.03);pointer-events:none}
+.ld-ring{position:relative;width:96px;height:96px;display:flex;align-items:center;justify-content:center}
+.ld-ring::before{content:"";position:absolute;inset:0;border-radius:30px;border:3px solid rgba(237,232,208,.2);border-top-color:var(--bj);border-right-color:rgba(237,232,208,.75);animation:ldSpin 1.1s linear infinite}
+.ld-logo{width:76px;height:76px;border-radius:22px;overflow:hidden;border:2px solid var(--bj);box-shadow:0 12px 28px rgba(0,0,0,.38);background:var(--prd);animation:ldPulse 1.8s ease-in-out infinite}.ld-logo img{width:100%;height:100%;object-fit:cover;display:block}
+.ld-title{font-size:20px;font-weight:800;color:var(--w);letter-spacing:.3px}.ld-sub{font-size:12px;font-weight:600;color:rgba(237,232,208,.88);margin-top:-10px}
+.ld-bar{width:150px;height:5px;border-radius:999px;background:rgba(237,232,208,.2);overflow:hidden}.ld-bar i{display:block;width:45%;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--bjd),#FFFDF3,var(--bj));animation:ldSlide 1.25s ease-in-out infinite}
+@keyframes ldSpin{to{transform:rotate(360deg)}}@keyframes ldPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}@keyframes ldSlide{0%{transform:translateX(-110%)}100%{transform:translateX(240%)}}
+.topbar{max-width:680px;margin:0 auto;padding:15px 15px 0;display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--w)}
+.brand-mini{display:flex;align-items:center;gap:9px;min-width:0}.brand-mini img{width:36px;height:36px;border-radius:10px;object-fit:cover;background:var(--prd);border:1.5px solid var(--bj);box-shadow:0 3px 0 #2A020E;flex-shrink:0;display:block}
+.bm-txt{display:flex;flex-direction:column;line-height:1.15}.bm-name{font-size:15.5px;font-weight:800}.bm-sub{font-size:10.5px;font-weight:700;color:rgba(237,232,208,.9)}
+.spk-btn{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;font-size:12px;font-weight:800;white-space:nowrap;flex-shrink:0;box-shadow:inset 0 1.5px 0 #FFF,0 4px 0 #8F835D,0 8px 16px rgba(0,0,0,.28)}.spk-btn:active{box-shadow:inset 0 1px 0 #FFF,0 1px 0 #8F835D}
+.spk-btn.on{border-color:var(--pr);animation:sPul 1.1s infinite}
+@keyframes sPul{0%{box-shadow:inset 0 1.5px 0 #FFF,0 3px 0 var(--pr),0 0 0 0 rgba(237,232,208,.65)}70%{box-shadow:inset 0 1.5px 0 #FFF,0 3px 0 var(--pr),0 0 0 9px rgba(237,232,208,0)}100%{box-shadow:inset 0 1.5px 0 #FFF,0 3px 0 var(--pr),0 0 0 0 rgba(237,232,208,0)}}
+.container{max-width:680px;margin:0 auto;padding:14px 14px calc(36px + env(safe-area-inset-bottom))}
+.inst-card{display:none;align-items:center;justify-content:space-between;gap:10px;background:var(--w);border:1.5px solid var(--bj);border-radius:18px;padding:10px 12px 13px;margin-bottom:14px;box-shadow:0 4px 0 #D6CBB8,var(--sh)}.inst-card.v{display:flex}
+.inst-l{display:flex;align-items:center;gap:10px;min-width:0}.inst-ico{width:44px;height:44px;border-radius:11px;overflow:hidden;border:1px solid var(--bd);flex-shrink:0}.inst-ico img{width:100%;height:100%;object-fit:cover;display:block}
+.inst-btn{padding:8px 13px;border-radius:10px;font-size:12px;font-weight:800;white-space:nowrap}.inst-x{width:30px;height:30px;border-radius:50%;font-size:16px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.hero{text-align:center;color:var(--w);padding:10px 6px 22px}
+.logo-wrap{width:110px;height:110px;margin:0 auto 13px;border-radius:26px;background:var(--prd);border:2.5px solid var(--bj);box-shadow:0 6px 0 #2A020E,0 18px 36px rgba(0,0,0,.38);overflow:hidden}.logo-wrap img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-title{font-size:26px;font-weight:800;margin-bottom:6px;text-shadow:0 2px 4px rgba(0,0,0,.25)}.hero-sub{font-size:14px;color:rgba(237,232,208,.94);max-width:520px;margin:0 auto}
+.card{background:var(--w);border-radius:24px;border:1.5px solid var(--bd);box-shadow:0 6px 0 #DFD3C3,0 18px 42px rgba(67,4,23,.14);padding:22px 18px}@media(min-width:600px){.card{padding:28px 26px}}
+.mission-box{background:linear-gradient(180deg,var(--bjh) 0%,#F5EFD6 100%);border:1.5px solid #D8CEAA;border-left:4px solid var(--pr);border-radius:16px;padding:15px;margin-bottom:20px}
+.mission-head{display:flex;align-items:center;gap:8px;font-size:14.5px;font-weight:800;color:var(--prd);margin-bottom:6px}.mission-text{font-size:13px;color:#472B32;line-height:1.6}
+.sec-label{display:inline-block;font-size:11px;font-weight:800;color:var(--pr);background:var(--bg-p);border:1px solid #EBCFD6;padding:4px 10px;border-radius:7px;margin-bottom:8px}.sec-title{font-size:17.5px;font-weight:800;margin-bottom:14px}
+.benefits-grid{display:grid;grid-template-columns:1fr;gap:11px;margin-bottom:22px}@media(min-width:560px){.benefits-grid{grid-template-columns:1fr 1fr}}
+.benefit-item{background:var(--bg);border:1px solid var(--bd);border-radius:15px;padding:13px;display:flex;align-items:flex-start;gap:11px}.b-icon{width:36px;height:36px;border-radius:10px;background:var(--bg-p);color:var(--pr);border:1px solid #EBCFD6;display:flex;align-items:center;justify-content:center;flex-shrink:0}.b-title{font-size:13.5px;font-weight:800;margin-bottom:3px}.b-desc{font-size:12px;color:var(--mut);line-height:1.45}
+.login-box{border-top:1px solid var(--bd);padding-top:18px;text-align:center}.login-prompt{font-size:13px;font-weight:700;color:var(--mut);margin-bottom:13px}
+.google-btn{width:100%;padding:14px 16px;border-radius:14px;font-size:15px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:11px;border:2px solid var(--pr);box-shadow:inset 0 1.5px 0 #FFF,0 5px 0 var(--pr),0 10px 22px rgba(67,4,23,.22)}.google-btn:active{transform:translateY(4px);box-shadow:inset 0 1.5px 0 #FFF,0 1px 0 var(--pr)}
+.g-badge{width:26px;height:26px;background:var(--w);border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0;border:1px solid var(--bd)}
+.status-msg{font-size:12.5px;font-weight:700;color:var(--pr);margin-top:11px;min-height:18px}.foot-note{font-size:11.5px;color:var(--mut);margin-top:8px}
+.ov{position:fixed;inset:0;background:rgba(36,3,13,.86);backdrop-filter:blur(5px);z-index:9500;display:none;align-items:center;justify-content:center;padding:24px 16px;overflow-y:auto}.ov.open{display:flex}
+.ov-box{position:relative;width:100%;max-width:420px;max-height:calc(100dvh - 48px);background:var(--prd);border-radius:22px;border:2px solid var(--bj);overflow:visible;box-shadow:0 10px 0 rgba(0,0,0,.35),0 24px 50px rgba(0,0,0,.5);margin:auto}
+.ov-close{position:absolute;top:-15px;right:-10px;width:40px;height:40px;border-radius:50%;font-size:21px;font-weight:800;display:flex;align-items:center;justify-content:center;z-index:20;border:2px solid var(--pr)!important;box-shadow:inset 0 1.5px 0 #FFF,0 4px 0 #2A020E!important}.ov-close:active{transform:translateY(3px);box-shadow:0 1px 0 #2A020E!important}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--prd);color:var(--bj);border:1px solid var(--bj);padding:10px 18px;border-radius:999px;font-size:12px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:9800;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.3)}.toast.s{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
 </head>
 <body>
-  <div class="topbar">
-    <div class="brand-mini"><img src="https://iili.io/sUYeK3Si.png" alt="Logo" /><span>BG Stores</span></div>
-    <span class="partner-pill">दुकानदार पोर्टल</span>
+<div id="bgLoader" aria-hidden="true">
+  <div class="ld-ring"><div class="ld-logo"><img src="https://iili.io/sUYeK3Si.png" alt="BG Stores"/></div></div>
+  <div class="ld-title">BG Stores</div><div class="ld-sub">दुकानदार पोर्टल</div><div class="ld-bar"><i></i></div>
+</div>
+
+<div class="topbar">
+  <div class="brand-mini"><img src="https://iili.io/sUYeK3Si.png" alt="BG Stores"/><div class="bm-txt"><span class="bm-name">BG Stores</span><span class="bm-sub">दुकानदार पोर्टल</span></div></div>
+  <button type="button" class="spk-btn b3d" id="spkBtn" data-no-sound aria-label="Read Page Aloud">
+    <svg id="spkIco" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+    <span id="spkTxt">सुनें</span>
+  </button>
+</div>
+
+<main class="container">
+  <div class="inst-card" id="installBanner">
+    <div class="inst-l"><div class="inst-ico"><img src="https://iili.io/sUYeK3Si.png" alt="BG Stores"/></div><div><div style="font-size:13px;font-weight:800">BG Stores App</div><div style="font-size:11px;color:var(--mut)">होम स्क्रीन पर App इंस्टॉल करें</div></div></div>
+    <div style="display:flex;gap:7px;align-items:center"><button type="button" class="inst-btn b3d" id="instBtn" data-sound="install.mp3">Install App</button><button type="button" class="inst-x b3d" id="instX" data-sound="close.mp3" aria-label="Close">×</button></div>
   </div>
 
-  <main class="container">
-    <div class="inst-card" id="installBanner">
-      <div class="inst-l">
-        <div class="inst-ico"><img src="https://iili.io/sUYeK3Si.png" alt="BG Stores" /></div>
-        <div><div style="font-size:13px;font-weight:800;color:#0F172A">BG Stores App</div><div style="font-size:11px;color:#475569">होम स्क्रीन पर App इंस्टॉल करें</div></div>
-      </div>
-      <div style="display:flex;gap:6px;align-items:center">
-        <button type="button" class="inst-btn" onclick="triggerPwaInstall()">Install App</button>
-        <button type="button" class="inst-x" onclick="dismissPwaBanner()">×</button>
-      </div>
+  <section class="hero">
+    <div class="logo-wrap"><img src="https://iili.io/sUYeK3Si.png" alt="BG Stores Logo"/></div>
+    <h1 class="hero-title">BG Stores</h1>
+    <p class="hero-sub">बहरागोड़ा के सभी दुकानदारों का अपना डिजिटल मंच — अब अपनी दुकान को ऑनलाइन लाएं और सीधे ग्राहकों से जुड़ें।</p>
+  </section>
+
+  <section class="card">
+    <div class="mission-box">
+      <div class="mission-head"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#6B0926" stroke-width="2.3"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>इस वेबसाइट को बनाने का मुख्य उद्देश्य</span></div>
+      <p class="mission-text">भविष्य में <strong>Blinkit, Zepto या अन्य बाहरी बड़ी कंपनियाँ</strong> आकर बहरागोड़ा के स्थानीय दुकानदारों का बाज़ार और रोज़गार खराब न करें — इसी सोच के साथ <strong>Baharagora Online Stores</strong> बनाया गया है। इसका लक्ष्य बहरागोड़ा की हर छोटी-बड़ी दुकान को पहले से ऑनलाइन और मज़बूत बनाना है, ताकि हमारे शहर का पैसा और व्यापार हमारे स्थानीय दुकानदारों के पास ही रहे।</p>
     </div>
 
-    <section class="hero">
-      <div class="logo-wrap"><img src="https://iili.io/sUYeK3Si.png" alt="BG Stores Logo" /></div>
-      <h1 class="hero-title">BG Stores</h1>
-      <p class="hero-sub">बहरागोड़ा के सभी दुकानदारों का अपना डिजिटल मंच — अब अपनी दुकान को ऑनलाइन लाएं और सीधे ग्राहकों से जुड़ें।</p>
-    </section>
-
-    <section class="card">
-      <div class="mission-box">
-        <div class="mission-head">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B45309" stroke-width="2.4"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-          <span>इस वेबसाइट को बनाने का मुख्य उद्देश्य (Main Aim)</span>
-        </div>
-        <p class="mission-text">भविष्य में <strong>Blinkit, Zepto या अन्य बाहरी बड़ी कंपनियाँ</strong> आकर बहरागोड़ा के स्थानीय दुकानदारों का बाज़ार और रोज़गार खराब न करें — इसी सोच के साथ <strong>Baharagora Online Stores</strong> बनाया गया है। इसका लक्ष्य बहरागोड़ा की हर छोटी-बड़ी दुकान को पहले से ऑनलाइन और मज़बूत बनाना है, ताकि हमारे शहर का पैसा और व्यापार हमारे स्थानीय दुकानदारों के पास ही रहे।</p>
-      </div>
-
-      <span class="sec-label">दुकानदारों के लिए फायदे</span>
-      <h2 class="sec-title">अपनी दुकान को यहाँ जोड़ने से आपको क्या फायदा होगा?</h2>
-
-      <div class="benefits-grid">
-        <div class="benefit-item"><div class="b-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></div><div><div class="b-title">2 मिनट में अपनी ऑनलाइन दुकान</div><div class="b-desc">अपनी दुकान का नाम, पता और कैटेगरी जोड़कर तुरंत बहरागोड़ा के ग्राहकों के सामने लाइव करें।</div></div></div>
-        <div class="benefit-item"><div class="b-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><div><div class="b-title">पूरा मुनाफा आपका, अपने रेट पर बिक्री</div><div class="b-desc">आप खुद अपने सामान की कीमत (Rate) और स्टॉक तय करेंगे। बाहरी ऐप्स की तरह भारी कमीशन नहीं।</div></div></div>
-        <div class="benefit-item"><div class="b-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div><div><div class="b-title">घर बैठे नए ग्राहकों के ऑर्डर</div><div class="b-desc">जो ग्राहक दुकान तक नहीं आ पाते, वे भी अब आपके स्टोर से सामान मंगवाएंगे — जिससे आपकी रोज़ की बिक्री बढ़ेगी।</div></div></div>
-        <div class="benefit-item"><div class="b-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div><div><div class="b-title">मोबाइल से आसान ऑर्डर मैनेजमेंट</div><div class="b-desc">नया सामान जोड़ना, रेट बदलना और आए हुए ऑर्डर देखना सब कुछ सीधे आपके मोबाइल से आसान है।</div></div></div>
-      </div>
-
-      <div class="login-box">
-        <div class="login-prompt">अपनी दुकान रजिस्टर करने या डैशबोर्ड खोलने के लिए लॉगिन करें</div>
-        <button type="button" class="google-btn" id="vendorGoogleBtn">
-          <span class="g-badge"><svg width="17" height="17" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/><path fill="#34A853" d="M12 24c3.3 0 6.08-1.09 8.1-2.96l-3.88-3.05c-1.1.74-2.51 1.18-4.22 1.18-3.25 0-6-2.19-6.98-5.14H1.01v3.14C3.05 21.2 7.24 24 12 24z"/><path fill="#FBBC05" d="M5.02 14.03c-.25-.74-.39-1.54-.39-2.36 0-.82.14-1.62.39-2.36V6.17H1.01C.37 7.45 0 8.88 0 10.37s.37 2.92 1.01 4.2l4.01-3.14z"/><path fill="#EA4335" d="M12 4.75c1.79 0 3.41.62 4.68 1.82l3.51-3.51C18.07 1.19 15.3 0 12 0 7.24 0 3.05 2.8 1.01 6.83l4.01 3.14c.98-2.95 3.73-5.22 6.98-5.22z"/></svg></span>
-          <span>Google से लॉगिन करें (Continue with Google)</span>
-        </button>
-        <div class="status-msg" id="loginStatus"></div>
-        <a href="store.html" class="continue-link" id="goHomeBtn">आगे बढ़ें (Continue)</a>
-        <div class="foot-note">पहली बार लॉगिन करने पर दुकान रजिस्ट्रेशन (store.html) खुलेगा; रजिस्टर्ड दुकानदार सीधे डैशबोर्ड (home.html) पर पहुंचेंगे।</div>
-      </div>
-    </section>
-  </main>
-
-  <div class="ov" id="iosInstallModal" onclick="this.classList.remove('open')">
-    <div class="ov-box" style="background:#FFF;max-width:340px;padding:22px;text-align:center" onclick="event.stopPropagation()">
-      <button type="button" class="ov-close" onclick="iosInstallModal.classList.remove('open')">×</button>
-      <img src="https://iili.io/sUYeK3Si.png" style="width:66px;height:66px;border-radius:15px;margin-bottom:8px;object-fit:cover" alt="BG Stores" />
-      <h3 style="font-size:16px;font-weight:800;margin-bottom:6px;color:#0F172A">Install BG Stores</h3>
-      <p style="font-size:13px;color:#475569">Browser ka <strong>Menu (⋮)</strong> ya <strong>Share</strong> dabayein aur <strong>"Add to Home screen"</strong> chunein.</p>
+    <span class="sec-label">दुकानदारों के लिए फायदे</span>
+    <h2 class="sec-title">अपनी दुकान को यहाँ जोड़ने से आपको क्या फायदा होगा?</h2>
+    <div class="benefits-grid">
+      <div class="benefit-item"><div class="b-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></div><div><div class="b-title">2 मिनट में अपनी ऑनलाइन दुकान</div><div class="b-desc">अपनी दुकान का नाम, पता और कैटेगरी जोड़कर तुरंत बहरागोड़ा के ग्राहकों के सामने लाइव करें।</div></div></div>
+      <div class="benefit-item"><div class="b-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><div><div class="b-title">पूरा मुनाफा आपका, अपने रेट पर बिक्री</div><div class="b-desc">आप खुद अपने सामान की कीमत (Rate) और स्टॉक तय करेंगे। बाहरी ऐप्स की तरह भारी कमीशन नहीं।</div></div></div>
+      <div class="benefit-item"><div class="b-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div><div><div class="b-title">घर बैठे नए ग्राहकों के ऑर्डर</div><div class="b-desc">जो ग्राहक दुकान तक नहीं आ पाते, वे भी अब आपके स्टोर से सामान मंगवाएंगे — जिससे आपकी रोज़ की बिक्री बढ़ेगी।</div></div></div>
+      <div class="benefit-item"><div class="b-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div><div><div class="b-title">मोबाइल से आसान ऑर्डर मैनेजमेंट</div><div class="b-desc">नया सामान जोड़ना, रेट बदलना और आए हुए ऑर्डर देखना सब कुछ सीधे आपके मोबाइल से आसान है।</div></div></div>
     </div>
-  </div>
 
-  <div class="ov" id="ytPopupModal">
-    <div class="ov-box" id="ytPopupBox">
-      <button type="button" class="ov-close" onclick="closeYtPopup()" aria-label="Close">×</button>
-      <div style="border-radius:18px;overflow:hidden;background:#000">
-        <div style="position:relative;width:100%;aspect-ratio:16/9" id="ytFrameBox"></div>
-        <div style="padding:10px 14px;background:#131C2E;color:#FFF;display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700">
-          <input type="checkbox" id="ytDontShowChk" style="width:16px;height:16px;accent-color:#10B981" />
-          <label for="ytDontShowChk" style="cursor:pointer">आज फिर न दिखाएं (Don't show for today)</label>
-        </div>
-      </div>
+    <div class="login-box">
+      <div class="login-prompt">अपनी दुकान रजिस्टर करने या डैशबोर्ड खोलने के लिए लॉगिन करें</div>
+      <button type="button" class="google-btn b3d" id="vendorGoogleBtn" data-sound="select-email.mp3">
+        <span class="g-badge"><svg width="17" height="17" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/><path fill="#34A853" d="M12 24c3.3 0 6.08-1.09 8.1-2.96l-3.88-3.05c-1.1.74-2.51 1.18-4.22 1.18-3.25 0-6-2.19-6.98-5.14H1.01v3.14C3.05 21.2 7.24 24 12 24z"/><path fill="#FBBC05" d="M5.02 14.03c-.25-.74-.39-1.54-.39-2.36 0-.82.14-1.62.39-2.36V6.17H1.01C.37 7.45 0 8.88 0 10.37s.37 2.92 1.01 4.2l4.01-3.14z"/><path fill="#EA4335" d="M12 4.75c1.79 0 3.41.62 4.68 1.82l3.51-3.51C18.07 1.19 15.3 0 12 0 7.24 0 3.05 2.8 1.01 6.83l4.01 3.14c.98-2.95 3.73-5.22 6.98-5.22z"/></svg></span>
+        <span>Continue with Google</span>
+      </button>
+      <div class="status-msg" id="loginStatus"></div>
+      <div class="foot-note">पहली बार लॉगिन करने पर दुकान रजिस्ट्रेशन खुलेगा; रजिस्टर्ड दुकानदार सीधे डैशबोर्ड पर पहुंचेंगे।</div>
     </div>
-  </div>
+  </section>
+</main>
 
-  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-  <script>
-    const firebaseConfig={apiKey:"AIzaSyDJpAJnpDwmgoTKFQfPcM-_viLC_2PsIBs",authDomain:"baharagora-market.firebaseapp.com",projectId:"baharagora-market",storageBucket:"baharagora-market.firebasestorage.app",messagingSenderId:"880763988361",appId:"1:880763988361:web:987f88ff6ee4acba955958",measurementId:"G-7J2D6YGGJY"};
-    if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);
-    const auth=firebase.auth(),db=firebase.firestore();
-    try{db.enablePersistence({synchronizeTabs:true}).catch(()=>{});}catch(e){}
+<div class="ov" id="iosInstallModal"><div class="ov-box" style="background:var(--w);max-width:340px;padding:22px;text-align:center"><button type="button" class="ov-close b3d" id="iosClose" data-sound="close.mp3" aria-label="Close">×</button><img src="https://iili.io/sUYeK3Si.png" style="width:66px;height:66px;border-radius:15px;margin-bottom:8px;object-fit:cover" alt="BG Stores"/><h3 style="font-size:16px;font-weight:800;margin-bottom:6px">Install BG Stores</h3><p style="font-size:13px;color:var(--mut)">Browser ka <strong>Menu (⋮)</strong> ya <strong>Share</strong> dabayein aur <strong>"Add to Home screen"</strong> chunein.</p></div></div>
+<div class="ov" id="ytPopupModal"><div class="ov-box" id="ytPopupBox"><button type="button" class="ov-close b3d" id="ytClose" data-sound="close.mp3" aria-label="Close">×</button><div style="border-radius:20px;overflow:hidden;background:#000"><div style="position:relative;width:100%;aspect-ratio:16/9" id="ytFrameBox"></div><div style="padding:10px 14px;background:var(--prd);color:var(--bj);display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700"><input type="checkbox" id="ytDontShowChk" style="width:16px;height:16px;accent-color:#EDE8D0"/><label for="ytDontShowChk" style="cursor:pointer">आज फिर न दिखाएं</label></div></div></div></div>
+<div class="toast" id="toast"></div>
 
-    let deferredPrompt=null;
-    const isStandalone=window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true;
-    if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
-    if(!isStandalone&&sessionStorage.getItem("bos_inst_dismissed")!=="1")installBanner.classList.add("v");
-    window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e;if(!isStandalone)installBanner.classList.add("v");});
-    async function triggerPwaInstall(){if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;installBanner.classList.remove("v");}else iosInstallModal.classList.add("open");}
-    function dismissPwaBanner(){installBanner.classList.remove("v");sessionStorage.setItem("bos_inst_dismissed","1");}
+<script>window.BG_SOUND_LIST=["select-email.mp3","install.mp3","close.mp3","button.mp3"];</script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="sound.js?v=1"></script>
+<script>
+(()=>{
+const CFG={apiKey:"AIzaSyDJpAJnpDwmgoTKFQfPcM-_viLC_2PsIBs",authDomain:"baharagora-market.firebaseapp.com",projectId:"baharagora-market",storageBucket:"baharagora-market.firebasestorage.app",messagingSenderId:"880763988361",appId:"1:880763988361:web:987f88ff6ee4acba955958",measurementId:"G-7J2D6YGGJY"};
+const YT_TTL=6e5,MIN_LD=850,t0=Date.now(),$=id=>document.getElementById(id);
+const lG=(k,d=null)=>{try{const v=localStorage.getItem(k);return v===null?d:v}catch{return d}},lS=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
+const sG=k=>{try{return sessionStorage.getItem(k)}catch{return null}},sS=(k,v)=>{try{sessionStorage.setItem(k,v)}catch{}};
+const tKey=()=>{const d=new Date();return`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`};
+const getYt=u=>{if(!u)return"";const s=String(u).trim(),m=s.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);return m?m[1]:(/^[a-zA-Z0-9_-]{11}$/.test(s)?s:"")};
+const toast=m=>{const el=$("toast");el.textContent=m;el.classList.add("s");clearTimeout(toast._t);toast._t=setTimeout(()=>el.classList.remove("s"),2400)};
 
-    const getYouTubeVideoId=url=>{if(!url)return"";const m=String(url).trim().match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);return m?m[1]:(/^[a-zA-Z0-9_-]{11}$/.test(url.trim())?url.trim():"");};
-    const todayKey=()=>{const d=new Date();return`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;};
+/* Smooth Loader Control */
+const ldr=$("bgLoader");let ldDone=false,onLdHide=[];
+const hideLoader=()=>{if(ldDone)return;ldDone=true;const wait=Math.max(0,MIN_LD-(Date.now()-t0));setTimeout(()=>{ldr.classList.add("hide");onLdHide.splice(0).forEach(fn=>fn())},wait)};
+const afterLoader=fn=>ldDone&&ldr.classList.contains("hide")?fn():onLdHide.push(fn);
+setTimeout(hideLoader,2600);
 
-    let ytShownId="",ytPopupOpen=false,loggedInUser=null,nextRoute="store.html",manualLogin=false;
-    function maybeShowYtPopup(url,ratio){
-      if(!url)return;
-      const id=getYouTubeVideoId(url);
-      if(!id||id===ytShownId||localStorage.getItem("bos_yt_hide_"+id)===todayKey())return;
-      ytShownId=id;ytPopupOpen=true;
-      const isShort=ratio==="9/16";
-      ytPopupBox.style.maxWidth=isShort?"300px":"420px";
-      ytFrameBox.style.aspectRatio=isShort?"9/16":"16/9";
-      ytFrameBox.innerHTML=`<iframe src="https://www.youtube.com/embed/${id}?autoplay=1&rel=0&playsinline=1" style="width:100%;height:100%;border:0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
-      ytPopupModal.dataset.vid=id;ytPopupModal.classList.add("open");
+/* Full Page Hindi TTS Speaker */
+const spkBtn=$("spkBtn"),spkTxt=$("spkTxt"),spkIco=$("spkIco");
+const ICO_ON='<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>';
+const ICO_STOP='<rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor" stroke="none"/>';
+const setSpkUI=on=>{spkBtn.classList.toggle("on",on);spkTxt.textContent=on?"रोकें":"सुनें";spkIco.innerHTML=on?ICO_STOP:ICO_ON};
+const stopSpeak=()=>{if("speechSynthesis"in window)try{speechSynthesis.cancel()}catch{}setSpkUI(false)};
+const buildSpeechText=()=>{
+  const q=s=>document.querySelector(s),txt=el=>el?el.textContent.replace(/\s+/g," ").trim():"";
+  const parts=[txt(q(".hero-title")),txt(q(".hero-sub")),txt(q(".mission-head span")),txt(q(".mission-text")),txt(q(".sec-label")),txt(q(".sec-title"))];
+  document.querySelectorAll(".benefit-item").forEach(b=>parts.push(`${txt(b.querySelector(".b-title"))}. ${txt(b.querySelector(".b-desc"))}`));
+  parts.push(txt(q(".login-prompt")),"लॉगिन करने के लिए नीचे दिए गए Continue with Google बटन को दबाएं।",txt(q(".foot-note")));
+  return parts.filter(Boolean).join(". ");
+};
+spkBtn.addEventListener("click",()=>{
+  if(window.BGSound&&typeof BGSound.stopAll==="function")BGSound.stopAll();
+  if(!("speechSynthesis"in window))return toast("इस ब्राउज़र में आवाज़ सपोर्ट नहीं है");
+  if(speechSynthesis.speaking)return stopSpeak();
+  const text=buildSpeechText();if(!text)return;
+  const u=new SpeechSynthesisUtterance(text);u.lang="hi-IN";u.rate=.94;
+  const vs=speechSynthesis.getVoices()||[],hv=vs.find(v=>/^hi(-|_)?IN/i.test(v.lang))||vs.find(v=>/^hi/i.test(v.lang));
+  if(hv)u.voice=hv;
+  u.onstart=()=>setSpkUI(true);u.onend=u.onerror=stopSpeak;
+  try{speechSynthesis.speak(u)}catch{stopSpeak()}
+});
+document.addEventListener("visibilitychange",()=>{if(document.hidden)stopSpeak()});
+addEventListener("pagehide",stopSpeak);
+
+/* PWA Install */
+const ib=$("installBanner"),ios=$("iosInstallModal");let defP=null;
+const isSt=(window.matchMedia&&matchMedia("(display-mode:standalone)").matches)||navigator.standalone===true;
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+if(!isSt&&sG("bos_inst_dismissed")!=="1")ib.classList.add("v");
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();defP=e;if(!isSt&&sG("bos_inst_dismissed")!=="1")ib.classList.add("v")});
+addEventListener("appinstalled",()=>{defP=null;ib.classList.remove("v")});
+$("instBtn").onclick=async()=>{if(defP){defP.prompt();try{await defP.userChoice}catch{}defP=null;ib.classList.remove("v")}else ios.classList.add("open")};
+$("instX").onclick=()=>{ib.classList.remove("v");sS("bos_inst_dismissed","1")};
+$("iosClose").onclick=()=>ios.classList.remove("open");ios.onclick=e=>{if(e.target===ios)ios.classList.remove("open")};
+
+/* Offline Guard + Firebase */
+const ls=$("loginStatus"),gBtn=$("vendorGoogleBtn");
+if(typeof firebase==="undefined"){ls.textContent="इंटरनेट कनेक्शन जांचें और रिफ्रेश करें।";gBtn.disabled=true;hideLoader();return}
+if(!firebase.apps.length)firebase.initializeApp(CFG);
+const auth=firebase.auth(),db=firebase.firestore();
+try{db.enablePersistence({synchronizeTabs:true}).catch(()=>{});}catch{}
+
+/* YouTube Popup (10-min cached homeConfig, waits for loader) */
+const ym=$("ytPopupModal"),yb=$("ytPopupBox"),yf=$("ytFrameBox"),yc=$("ytDontShowChk");
+let ytId="",ytOpen=false,curUser=null,nextRoute="store.html",manual=false;
+const canShowYt=c=>{const id=getYt(c&&c.vendorYtVideoUrl);return Boolean(id&&lG("bos_yt_hide_"+id)!==tKey())};
+function showYt(url,ratio){
+  const id=getYt(url);if(!id||id===ytId||lG("bos_yt_hide_"+id)===tKey())return;
+  ytId=id;ytOpen=true;const sh=ratio==="9/16";
+  yb.style.maxWidth=sh?"min(300px,calc((100dvh - 120px)*9/16))":"420px";yf.style.aspectRatio=sh?"9/16":"16/9";
+  yf.innerHTML=`<iframe src="https://www.youtube.com/embed/${id}?autoplay=1&mute=1&rel=0&playsinline=1" style="width:100%;height:100%;border:0;display:block" allow="autoplay;encrypted-media;picture-in-picture" allowfullscreen></iframe>`;
+  yc.checked=false;ym.dataset.vid=id;ym.classList.add("open");
+}
+const closeYt=()=>{const id=ym.dataset.vid;if(id&&yc.checked)lS("bos_yt_hide_"+id,tKey());yf.innerHTML="";ym.classList.remove("open");ytOpen=false;if(curUser)location.replace(nextRoute)};
+$("ytClose").onclick=closeYt;
+document.addEventListener("keydown",e=>{if(e.key==="Escape")ios.classList.contains("open")?ios.classList.remove("open"):ytOpen&&closeYt()});
+
+let ytCfg={};try{ytCfg=JSON.parse(lG("bos_yt_cfg","{}")||"{}")}catch{}
+const hasPendingYt=canShowYt(ytCfg);
+if(hasPendingYt)afterLoader(()=>showYt(ytCfg.vendorYtVideoUrl,ytCfg.vendorYtVideoRatio));
+const yts=+(lG("bos_yt_cfg_ts","0")||0);
+if(!(lG("bos_yt_cfg")!==null&&yts>0&&Date.now()-yts<YT_TTL)){
+  db.collection("settings").doc("homeConfig").get().then(doc=>{
+    const d=doc.exists?(doc.data()||{}):{},cfg={vendorYtVideoUrl:d.vendorYtVideoUrl||"",vendorYtVideoRatio:d.vendorYtVideoRatio||"16/9"};
+    lS("bos_yt_cfg",JSON.stringify(cfg));lS("bos_yt_cfg_ts",String(Date.now()));
+    if(canShowYt(cfg))afterLoader(()=>showYt(cfg.vendorYtVideoUrl,cfg.vendorYtVideoRatio));
+  }).catch(()=>{});
+}
+
+/* Auth & Route */
+const saveVendor=u=>{
+  lS("bos_vendor_user",JSON.stringify({uid:u.uid,ownerName:u.displayName||"Baharagora Vendor",email:u.email||"",photo:u.photoURL||""}));
+  if(sG("bos_vendor_logged_"+u.uid)!=="1"){
+    sS("bos_vendor_logged_"+u.uid,"1");
+    db.collection("vendors").doc(u.uid).set({uid:u.uid,ownerName:u.displayName||"Baharagora Vendor",email:u.email||"",photo:u.photoURL||"",lastLogin:firebase.firestore.FieldValue.serverTimestamp()},{merge:true}).catch(()=>{});
+  }
+};
+const resolveRoute=async u=>{
+  const cached=lG("bos_has_store_"+u.uid);
+  try{
+    const s=await db.collection("stores").doc(u.uid).get();
+    const ok=s.exists&&Boolean(String((s.data()&&s.data().name)||"").trim());
+    lS("bos_has_store_"+u.uid,ok?"1":"0");return ok?"home.html":"store.html";
+  }catch{return cached==="1"?"home.html":"store.html"}
+};
+
+auth.onAuthStateChanged(async u=>{
+  if(!u){hideLoader();return}
+  if(manual)return;
+  curUser=u;saveVendor(u);
+  const fl=lG("bos_has_store_"+u.uid);
+  nextRoute=fl==="1"?"home.html":(fl==="0"?"store.html":await resolveRoute(u));
+  if(!hasPendingYt&&!ytOpen)afterLoader(()=>location.replace(nextRoute));
+  hideLoader();
+});
+
+gBtn.onclick=async()=>{
+  stopSpeak();gBtn.disabled=true;ls.textContent="Google अकाउंट से जुड़ रहा है...";manual=true;
+  try{
+    const res=await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()),u=res.user;
+    if(u){
+      curUser=u;saveVendor(u);nextRoute=await resolveRoute(u);
+      ls.textContent=nextRoute==="home.html"?"डैशबोर्ड खुल रहा है...":"दुकान रजिस्ट्रेशन खुल रहा है...";
+      if(!ytOpen)return location.replace(nextRoute);
     }
-    function closeYtPopup(){
-      const id=ytPopupModal.dataset.vid;
-      if(id&&ytDontShowChk.checked)localStorage.setItem("bos_yt_hide_"+id,todayKey());
-      ytFrameBox.innerHTML="";ytPopupModal.classList.remove("open");ytPopupOpen=false;
-      if(loggedInUser)window.location.replace(nextRoute);
-    }
-
-    // Show video immediately on index.html for visitors / before login
-    try{const c=JSON.parse(localStorage.getItem("bos_yt_cfg")||"{}");if(c.vendorYtVideoUrl)maybeShowYtPopup(c.vendorYtVideoUrl,c.vendorYtVideoRatio);}catch(e){}
-    db.collection("settings").doc("homeConfig").onSnapshot(doc=>{
-      if(!doc.exists)return;const d=doc.data();
-      const cfg={vendorYtVideoUrl:d.vendorYtVideoUrl||"",vendorYtVideoRatio:d.vendorYtVideoRatio||"16/9"};
-      try{localStorage.setItem("bos_yt_cfg",JSON.stringify(cfg));}catch(e){}
-      if(cfg.vendorYtVideoUrl)maybeShowYtPopup(cfg.vendorYtVideoUrl,cfg.vendorYtVideoRatio);
-    },()=>{});
-
-    async function resolveVendorRoute(user){
-      try{
-        const snap=await db.collection("stores").doc(user.uid).get();
-        const hasStore=snap.exists&&Boolean(String((snap.data()&&snap.data().name)||"").trim());
-        localStorage.setItem("bos_has_store_"+user.uid,hasStore?"1":"0");
-        return hasStore?"home.html":"store.html";
-      }catch(e){return"store.html";}
-    }
-
-    auth.onAuthStateChanged(async user=>{
-      if(!user||manualLogin)return;
-      loggedInUser=user;
-      localStorage.setItem("bos_vendor_user",JSON.stringify({uid:user.uid,ownerName:user.displayName||"Baharagora Vendor",email:user.email||"",photo:user.photoURL||""}));
-
-      // Instant zero-delay jump using cached store status (video also shows on home.html!)
-      const cachedFlag=localStorage.getItem("bos_has_store_"+user.uid);
-      if(cachedFlag==="1"&&!ytPopupOpen){window.location.replace("home.html");return;}
-      if(cachedFlag==="0"&&!ytPopupOpen){window.location.replace("store.html");return;}
-
-      nextRoute=await resolveVendorRoute(user);
-      goHomeBtn.href=nextRoute;
-      goHomeBtn.textContent=nextRoute==="home.html"?"डैशबोर्ड खोलें (home.html)":"दुकान रजिस्टर करें (store.html)";
-      goHomeBtn.classList.add("show");
-      loginStatus.textContent=nextRoute==="home.html"?"डैशबोर्ड खुल रहा है...":"स्टोर रजिस्ट्रेशन खुल रहा है...";
-      if(!ytPopupOpen)window.location.replace(nextRoute);
-    });
-
-    vendorGoogleBtn.addEventListener("click",async()=>{
-      loginStatus.textContent="Google अकाउंट से जुड़ रहा है...";manualLogin=true;
-      try{
-        const res=await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());
-        const user=res.user;
-        if(user){
-          loggedInUser=user;
-          localStorage.setItem("bos_vendor_user",JSON.stringify({uid:user.uid,ownerName:user.displayName||"Baharagora Vendor",email:user.email||"",photo:user.photoURL||""}));
-          db.collection("vendors").doc(user.uid).set({uid:user.uid,ownerName:user.displayName||"Baharagora Vendor",email:user.email||"",photo:user.photoURL||"",lastLogin:firebase.firestore.FieldValue.serverTimestamp()},{merge:true}).catch(()=>{});
-          nextRoute=await resolveVendorRoute(user);
-          goHomeBtn.href=nextRoute;goHomeBtn.classList.add("show");
-          if(!ytPopupOpen)window.location.replace(nextRoute);
-        }
-      }catch(err){manualLogin=false;loginStatus.textContent="लॉगिन नहीं हो पाया: "+(err.message||"पुनः प्रयास करें");}
-    });
-  </script>
+    gBtn.disabled=false;
+  }catch(err){manual=false;gBtn.disabled=false;ls.textContent="लॉगिन नहीं हो पाया: "+(err.message||"पुनः प्रयास करें")}
+};
+})();
+</script>
 </body>
 </html>
